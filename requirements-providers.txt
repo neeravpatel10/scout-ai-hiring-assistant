@@ -1,0 +1,9 @@
+# OPTIONAL model providers for the Models page (Settings -> Models). Install only the ones you use:
+#   python -m pip install -r requirements-providers.txt        (or one line, e.g. langchain-openai==1.7.3)
+# Checked on 2026-11-27 with  uv pip install --dry-run -r requirements.txt -r requirements-providers.txt :
+# they resolve with langchain-core==1.7.4 and move none of the pins in requirements.txt (they only add their SDKs).
+# Already in requirements.txt: langchain-google-genai (Gemini) and langchain-ollama (local).
+langchain-openai==1.7.3        # OpenAI, and any OpenAI-compatible base URL (e.g. OpenRouter)
+langchain-anthropic==1.7.9     # Anthropic Claude
+langchain-groq==1.2.0          # Groq
+langchain-mistralai==1.1.6     # Mistral AI

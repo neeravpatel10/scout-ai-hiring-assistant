@@ -1,0 +1,1506 @@
+{
+ "A-09": {
+  "app_id": "A-09",
+  "name": "Meghna Das",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Python",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "Django",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "PostgreSQL",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 85,
+  "notice_days": 30,
+  "summary": "A-09 is a strong fit for the Backend Engineer role with solid Django and PostgreSQL experience.",
+  "strengths": [
+   {
+    "text": "Extensive experience building Django REST APIs in a professional role.",
+    "evidence": "Django REST APIs; PostgreSQL; deployments on AWS"
+   },
+   {
+    "text": "Hands-on experience with PostgreSQL databases.",
+    "evidence": "PostgreSQL"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "No mention of Docker containerization experience.",
+    "evidence": ""
+   },
+   {
+    "text": "No message queue experience listed.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 3,
+   "reason": "Lacks containerization and message queue experience required for scaling."
+  },
+  "reward": {
+   "score": 8,
+   "reason": "Strong background in Django development and building REST APIs."
+  },
+  "interview_questions": [
+   "How have you scaled Django REST APIs to handle high traffic volumes?",
+   "What is your experience with background workers or asynchronous task queues in Python?",
+   "How do you approach containerizing a Django and PostgreSQL application for deployment?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.0,
+  "job_version": 1
+ },
+ "A-01": {
+  "app_id": "A-01",
+  "name": "Riya Menon",
+  "role": "Data Analyst",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "wrote SQL in BigQuery every day",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "cleaned trip data with Python and pandas.",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "built Tableau dashboards for 1.2M monthly orders",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "ran 14 A/B tests on checkout.",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "cleaned trip data with Python and pandas.",
+    "source": "work"
+   }
+  ],
+  "model_overall": 95,
+  "notice_days": 30,
+  "summary": "A-01 is a strong fit for the Data Analyst role at Tiffin Trail with relevant experience in SQL, Python, Tableau, and logistics data.",
+  "strengths": [
+   {
+    "text": "Extensive experience building Tableau dashboards for high-volume orders.",
+    "evidence": "built Tableau dashboards for 1.2M monthly orders"
+   },
+   {
+    "text": "Daily hands-on SQL experience using BigQuery.",
+    "evidence": "wrote SQL in BigQuery every day"
+   },
+   {
+    "text": "Practical background in logistics and trip data analysis.",
+    "evidence": "cleaned trip data with Python and pandas."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "No specific mention of Looker or Metabase, though Tableau is covered.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 2,
+   "reason": "Notice period is 30 days."
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Direct experience with high-volume orders and delivery trip data."
+  },
+  "interview_questions": [
+   "Can you describe how you designed your Tableau dashboards for QuickBasket?",
+   "How did you structure your A/B tests during your time at QuickBasket?",
+   "What specific methods did you use for cleaning trip data at CityRide?"
+  ],
+  "job_id": "data_analyst",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 7.2,
+  "job_version": 1
+ },
+ "A-02": {
+  "app_id": "A-02",
+  "name": "Karthik Iyer",
+  "role": "Data Analyst",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Power BI",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   }
+  ],
+  "model_overall": 30,
+  "notice_days": 0,
+  "summary": "A-02 is a fresh graduate with Power BI skills but lacks the required SQL and Python programming experience for the Data Analyst role.",
+  "strengths": [
+   {
+    "text": "A-02 lists Power BI as a skill.",
+    "evidence": "Power BI"
+   },
+   {
+    "text": "A-02 is available immediately.",
+    "evidence": "immediate"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "A-02 does not mention SQL.",
+    "evidence": ""
+   },
+   {
+    "text": "A-02 does not mention Python.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 8,
+   "reason": "Missing both primary technical requirements of SQL and Python."
+  },
+  "reward": {
+   "score": 3,
+   "reason": "Has immediate availability and familiarity with Power BI."
+  },
+  "interview_questions": [
+   "How would you extract data for Tiffin Trail if you do not know SQL?",
+   "Can you describe your experience with Power BI in creating operational dashboards?",
+   "How do you plan to handle delivery and logistics data analysis without prior background in it?"
+  ],
+  "job_id": "data_analyst",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 4.8,
+  "job_version": 1
+ },
+ "A-03": {
+  "app_id": "A-03",
+  "name": "Sneha Kulkarni",
+  "role": "Data Analyst",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "wrote SQL queries in PostgreSQL daily",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "automated the weekly report with a Python script",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "built the ops dashboard in Metabase",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "planned routes for 60 riders",
+    "source": "work"
+   }
+  ],
+  "model_overall": 90,
+  "notice_days": 15,
+  "summary": "A-03 is a strong fit for the Data Analyst role at Tiffin Trail, bringing relevant SQL, Python, dashboard, and delivery logistics experience.",
+  "strengths": [
+   {
+    "text": "Extensive practical SQL experience writing daily queries.",
+    "evidence": "wrote SQL queries in PostgreSQL daily to build delivery-time reports"
+   },
+   {
+    "text": "Demonstrated dashboard creation skills using Metabase.",
+    "evidence": "built the ops dashboard in Metabase"
+   },
+   {
+    "text": "Direct background in delivery and logistics operations.",
+    "evidence": "planned routes for 60 riders"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "No explicit mention of A/B testing experience.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 2,
+   "reason": "Operations background means analytics skills were self-taught on the job."
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Direct experience with delivery logistics and the exact required tech stack."
+  },
+  "interview_questions": [
+   "Can you describe how you designed and structured the ops dashboard in Metabase?",
+   "How did you use your Python scripts to automate your weekly reporting tasks?",
+   "What metrics did you track when planning routes for delivery riders?"
+  ],
+  "job_id": "data_analyst",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.2,
+  "job_version": 1
+ },
+ "A-04": {
+  "app_id": "A-04",
+  "name": "Arjun Rao",
+  "role": "Data Analyst",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "SQL",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Power BI",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "ParcelPoint Logistics",
+    "source": "work"
+   }
+  ],
+  "model_overall": 60,
+  "notice_days": 60,
+  "summary": "A-04 is a BI analyst with strong logistics and SQL experience, but lacks Python skills for the Data Analyst role.",
+  "strengths": [
+   {
+    "text": "Has relevant logistics data experience.",
+    "evidence": "BI analyst for a logistics company."
+   },
+   {
+    "text": "Shows practical SQL experience.",
+    "evidence": "SQL reports on 20,000 shipments a day"
+   },
+   {
+    "text": "Proficient in Power BI dashboards.",
+    "evidence": "Power BI dashboards for the regional"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "No Python experience is listed in the application.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 3,
+   "reason": "60 days"
+  },
+  "reward": {
+   "score": 7,
+   "reason": "SQL reports on 20,000 shipments a day"
+  },
+  "interview_questions": [
+   "How do you perform data analysis tasks typically handled by Python using your current toolset?",
+   "Can you describe how you built the Power BI dashboards for regional heads at your previous company?",
+   "How would you approach analyzing kitchen performance and delivery times using SQL?"
+  ],
+  "job_id": "data_analyst",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 4.9,
+  "job_version": 1
+ },
+ "A-05": {
+  "app_id": "A-05",
+  "name": "Fatima Sheikh",
+  "role": "Data Analyst",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "SQL models in Snowflake",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "demand forecasts in Python",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Looker dashboards used by 40 kitchens",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "A/B tested store layouts.",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   }
+  ],
+  "model_overall": 90,
+  "notice_days": 30,
+  "summary": "A-05 is a strong candidate for the Data Analyst role with solid experience in SQL, Python, Looker, and A/B testing, though lacking direct logistics data experience.",
+  "strengths": [
+   {
+    "text": "Extensive experience building demand forecasts in Python.",
+    "evidence": "demand forecasts in Python"
+   },
+   {
+    "text": "Hands-on expertise developing Looker dashboards for multiple kitchens.",
+    "evidence": "Looker dashboards used by 40 kitchens"
+   },
+   {
+    "text": "Background in conducting A/B tests in a commercial setting.",
+    "evidence": "A/B tested store layouts."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "No explicit mention of delivery or logistics data experience.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 2,
+   "reason": "Notice period of 30 days is standard."
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Strong relevant experience in food-tech/demand forecasting and core tech stack."
+  },
+  "interview_questions": [
+   "Can you describe how you designed and monitored your A/B tests at RetailEdge?",
+   "How have you handled large-scale kitchen demand forecasting using Snowflake and Python?",
+   "How would you apply your analytics experience to optimize Tiffin Trail's delivery times?"
+  ],
+  "job_id": "data_analyst",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.0,
+  "job_version": 1
+ },
+ "A-06": {
+  "app_id": "A-06",
+  "name": "Vikram Singh",
+  "role": "Data Analyst",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "work"
+   }
+  ],
+  "model_overall": 5,
+  "notice_days": 45,
+  "summary": "A-06 is a marketing analyst lacking the core technical requirements of SQL, Python, and dashboard tools for this data analyst position.",
+  "strengths": [
+   {
+    "text": "Has experience in analytics roles.",
+    "evidence": "Marketing Analyst, AdNest (2022-now)"
+   },
+   {
+    "text": "Familiar with reporting metrics.",
+    "evidence": "Google Analytics reports"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Lacks SQL experience.",
+    "evidence": ""
+   },
+   {
+    "text": "Lacks Python experience.",
+    "evidence": ""
+   },
+   {
+    "text": "Lacks dashboard tool experience.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 9,
+   "reason": "Missing all core technical requirements including SQL and Python."
+  },
+  "reward": {
+   "score": 1,
+   "reason": "Has some baseline marketing reporting background."
+  },
+  "interview_questions": [
+   "How do you plan to handle large datasets without SQL?",
+   "What experience do you have with data visualization tools?",
+   "Can you describe your familiarity with Python for data analysis?"
+  ],
+  "job_id": "data_analyst",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.2,
+  "job_version": 1
+ },
+ "A-07": {
+  "app_id": "A-07",
+  "name": "Nikhil Joshi",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Python",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "FastAPI",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "PostgreSQL",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "Docker",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   }
+  ],
+  "model_overall": 90,
+  "notice_days": 30,
+  "summary": "A-07 is a strong fit for the Backend Engineer role with relevant FastAPI, Python, and PostgreSQL experience.",
+  "strengths": [
+   {
+    "text": "Extensive experience building FastAPI services for high-volume orders.",
+    "evidence": "FastAPI services for 50k orders a day"
+   },
+   {
+    "text": "Proficiency with SQL databases and containerization.",
+    "evidence": "PostgreSQL and Redis; Docker on AWS."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "No mention of a message queue such as Kafka, RabbitMQ, or Celery.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 2,
+   "reason": "NOTICE PERIOD: 30 days"
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Backend Engineer, MealMate (2021-now): FastAPI services for 50k orders a day"
+  },
+  "interview_questions": [
+   "How do you handle high concurrency and scaling using FastAPI for order management?",
+   "Can you describe your experience implementing database migrations and query optimization in PostgreSQL?",
+   "How would you design an asynchronous task processing workflow without using a traditional message queue?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 4.8,
+  "job_version": 1
+ },
+ "A-08": {
+  "app_id": "A-08",
+  "name": "Ananth Krishnan",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "some Python",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "MySQL",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 40,
+  "notice_days": 60,
+  "summary": "A-08 is a Java developer transitioning to Python with foundational SQL skills but lacks production Python framework experience.",
+  "strengths": [
+   {
+    "text": "The applicant has foundational relational database experience with MySQL.",
+    "evidence": "MySQL"
+   },
+   {
+    "text": "The candidate has started working with Python.",
+    "evidence": "some Python"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "The applicant lacks experience with a Python web framework such as FastAPI, Django or Flask.",
+    "evidence": ""
+   },
+   {
+    "text": "The resume shows minimal exposure to production Python beyond simple scripts.",
+    "evidence": "Python scripts for test data."
+   }
+  ],
+  "risk": {
+   "score": 6,
+   "reason": "Java developer moving towards Python."
+  },
+  "reward": {
+   "score": 4,
+   "reason": "Spring Boot services in Java"
+  },
+  "interview_questions": [
+   "What Python web frameworks have you experimented with outside of work?",
+   "How would you design a REST API using FastAPI or Flask based on your Spring Boot background?",
+   "Can you describe your experience writing Python scripts for test data generation?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.0,
+  "job_version": 1
+ },
+ "A-10": {
+  "app_id": "A-10",
+  "name": "Rahul Verma",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Python",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "Flask",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "SQLite",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 75,
+  "notice_days": 0,
+  "summary": "A-10 is a fresher applicant with relevant Python, Flask, and SQLite side project experience and an immediate availability.",
+  "strengths": [
+   {
+    "text": "Shows practical Python experience through side projects.",
+    "evidence": "Fresher who builds side projects in Python."
+   },
+   {
+    "text": "Has hands-on experience with the Flask web framework.",
+    "evidence": "Project: a Flask app for my hostel's laundry queue, with SQLite (2025)."
+   },
+   {
+    "text": "Familiar with SQLite for database management.",
+    "evidence": "Project: a Flask app for my hostel's laundry queue, with SQLite (2025)."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Lacks professional work experience as a backend engineer.",
+    "evidence": "Fresher who builds side projects in Python."
+   },
+   {
+    "text": "Does not mention Docker containerization skills.",
+    "evidence": ""
+   },
+   {
+    "text": "Does not list experience with message queues like Kafka, RabbitMQ, or Celery.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 4,
+   "reason": "Fresher who builds side projects in Python."
+  },
+  "reward": {
+   "score": 8,
+   "reason": "immediate"
+  },
+  "interview_questions": [
+   "How did you handle concurrency and database locks when building your hostel laundry queue app with SQLite?",
+   "Can you explain the architecture of your Telegram bot and how you managed state?",
+   "How would you approach scaling our order and courier APIs for 40 partner kitchens?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.2,
+  "job_version": 1
+ },
+ "A-11": {
+  "app_id": "A-11",
+  "name": "Priyanka Nair",
+  "role": "Customer Support Lead",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Customer Support Team Lead, LunchLoop (2021-now)",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "led a team of 12 agents",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Zendesk",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "Support lead from food delivery.",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "Hindi",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 95,
+  "notice_days": 30,
+  "summary": "A-11 is a strong fit for the Customer Support Lead role with relevant food delivery leadership experience and Zendesk proficiency.",
+  "strengths": [
+   {
+    "text": "A-11 has direct food delivery background.",
+    "evidence": "Support lead from food delivery."
+   },
+   {
+    "text": "A-11 has team leadership experience.",
+    "evidence": "led a team of 12 agents"
+   },
+   {
+    "text": "A-11 is skilled in Zendesk.",
+    "evidence": "Zendesk"
+   }
+  ],
+  "gaps": [],
+  "risk": {
+   "score": 1,
+   "reason": "30 days"
+  },
+  "reward": {
+   "score": 9,
+   "reason": "raised CSAT from 78% to 91%"
+  },
+  "interview_questions": [
+   "How did you manage to raise CSAT from 78% to 91% at LunchLoop?",
+   "What strategies do you use to lead a team of 12 agents handling high daily chat volumes?",
+   "How do you handle escalations regarding late food deliveries?"
+  ],
+  "job_id": "support_lead",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 4.9,
+  "job_version": 1
+ },
+ "A-12": {
+  "app_id": "A-12",
+  "name": "Siddharth Pillai",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   }
+  ],
+  "model_overall": 10,
+  "notice_days": 15,
+  "summary": "A-12 is not a fit for the Backend Engineer position as their background is exclusively in PHP and WordPress development.",
+  "strengths": [
+   {
+    "text": "The candidate has professional web development experience.",
+    "evidence": "Web Developer, PixelShop (2025-now): WordPress sites and PHP plugins."
+   },
+   {
+    "text": "The candidate can start relatively soon with a short notice period.",
+    "evidence": "15 days"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "The candidate lacks experience in Python.",
+    "evidence": ""
+   },
+   {
+    "text": "The candidate does not list any Python web frameworks like FastAPI, Django or Flask.",
+    "evidence": ""
+   },
+   {
+    "text": "The candidate lacks experience with SQL databases.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 9,
+   "reason": "The candidate has entirely a PHP background and completely lacks Python and backend database experience required for the role."
+  },
+  "reward": {
+   "score": 1,
+   "reason": "Offers quick availability with a 15 day notice period."
+  },
+  "interview_questions": [
+   "How do you plan to transition from PHP and WordPress development to building APIs in Python?",
+   "Can you describe your experience with relational SQL databases despite not listing them on your resume?",
+   "What is your familiarity with asynchronous task queues or background workers in web applications?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.0,
+  "job_version": 1
+ },
+ "A-13": {
+  "app_id": "A-13",
+  "name": "Zoya Khan",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Python",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "FastAPI",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "PostgreSQL",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "Kubernetes",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "Kafka",
+    "source": "work"
+   }
+  ],
+  "model_overall": 95,
+  "notice_days": 45,
+  "summary": "A-13 is a strong fit for the Backend Engineer role with direct experience in Python, FastAPI, PostgreSQL, and Kafka.",
+  "strengths": [
+   {
+    "text": "Shows strong experience with Python and FastAPI in a professional setting.",
+    "evidence": "FastAPI and Kafka for courier tracking"
+   },
+   {
+    "text": "Brings hands-on knowledge of PostgreSQL for database management.",
+    "evidence": "PostgreSQL"
+   },
+   {
+    "text": "Has relevant event-driven systems background with Kafka.",
+    "evidence": "Backend engineer for event-driven systems."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Docker is not explicitly mentioned as a standalone skill, though Kubernetes is present.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 2,
+   "reason": "Notice period is 45 days."
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Direct backend experience with FastAPI and PostgreSQL matches the tech stack well."
+  },
+  "interview_questions": [
+   "Can you describe how you structured your FastAPI applications at RouteRunner?",
+   "How have you integrated Kafka for event-driven courier tracking in past projects?",
+   "What is your experience with Docker alongside your Kubernetes usage?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.0,
+  "job_version": 1
+ },
+ "A-14": {
+  "app_id": "A-14",
+  "name": "Imran Qureshi",
+  "role": "Customer Support Lead",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Freshdesk",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "CartKart",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 35,
+  "notice_days": 30,
+  "summary": "A-14 has relevant experience with Freshdesk and e-commerce but lacks team leadership experience and the required duration of customer support.",
+  "strengths": [
+   {
+    "text": "Has experience using Freshdesk for customer support.",
+    "evidence": "Support Agent, CartKart (2023-now): chat and email support in Freshdesk; 60 chats a day."
+   },
+   {
+    "text": "Has background in e-commerce support.",
+    "evidence": "Support Agent, CartKart (2023-now): chat and email support in Freshdesk; 60 chats a day."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Does not meet the three years of customer support experience requirement.",
+    "evidence": ""
+   },
+   {
+    "text": "Lacks experience leading a support team.",
+    "evidence": ""
+   },
+   {
+    "text": "Does not mention proficiency in Kannada or Hindi.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 8,
+   "reason": "The applicant has only been in their current role since 2023 and has no prior leadership experience."
+  },
+  "reward": {
+   "score": 3,
+   "reason": "Familiarity with Freshdesk and e-commerce support provides a baseline understanding of ticketing workflows."
+  },
+  "interview_questions": [
+   "How would you approach transitioning from an individual contributor support agent role to leading a team of 10 agents?",
+   "Can you describe any informal experience you have had in coaching or guiding junior support colleagues?",
+   "How do you plan to manage high chat volumes based on your experience handling sixty chats a day?"
+  ],
+  "job_id": "support_lead",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.2,
+  "job_version": 1
+ },
+ "A-15": {
+  "app_id": "A-15",
+  "name": "Nikhil Joshi",
+  "role": "Backend Engineer (Python)",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Python",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "FastAPI",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "PostgreSQL",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "Docker",
+    "source": "skills_list"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "Celery",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 100,
+  "notice_days": 30,
+  "summary": "A-15 is an exceptional fit for the Backend Engineer role, demonstrating extensive professional experience with all must-have and nice-to-have technical requirements.",
+  "strengths": [
+   {
+    "text": "A-15 has hands-on professional experience building FastAPI services at scale.",
+    "evidence": "FastAPI services for 50k orders a day"
+   },
+   {
+    "text": "A-15 is proficient with PostgreSQL for database management.",
+    "evidence": "PostgreSQL and Redis"
+   },
+   {
+    "text": "A-15 brings valuable experience with Docker and Celery.",
+    "evidence": "Celery workers for order emails; Docker on AWS."
+   }
+  ],
+  "gaps": [],
+  "risk": {
+   "score": 1,
+   "reason": "30 days"
+  },
+  "reward": {
+   "score": 10,
+   "reason": "FastAPI services for 50k orders a day; PostgreSQL and Redis; Celery workers for order emails; Docker on AWS."
+  },
+  "interview_questions": [
+   "Can you describe how you optimized your FastAPI services to handle high traffic volumes efficiently during peak hours?",
+   "How have you structured your PostgreSQL database schemas and handled migrations for high-throughput food delivery applications?",
+   "What strategies do you use with Celery and Redis to ensure reliable background task execution and error handling?"
+  ],
+  "job_id": "backend_engineer",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 4.9,
+  "job_version": 1
+ },
+ "A-16": {
+  "app_id": "A-16",
+  "name": "Deepa Reddy",
+  "role": "Customer Support Lead",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Support Agent, GreenBasket (2020-2022)",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "Support Team Lead, GreenBasket (2022-now): led a support team of 9",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Freshdesk",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "GreenBasket",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "Kannada, Hindi",
+    "source": "work"
+   }
+  ],
+  "model_overall": 95,
+  "notice_days": 15,
+  "summary": "A-16 is a strong fit for the Customer Support Lead role with relevant leadership experience at GreenBasket and proficiency in Freshdesk, Kannada, and Hindi.",
+  "strengths": [
+   {
+    "text": "Extensive leadership experience in support operations.",
+    "evidence": "Support Team Lead, GreenBasket (2022-now): led a support team of 9"
+   },
+   {
+    "text": "Familiarity with the required helpdesk tool.",
+    "evidence": "Freshdesk"
+   },
+   {
+    "text": "Speaks the required regional languages.",
+    "evidence": "Kannada, Hindi"
+   },
+   {
+    "text": "Background in e-commerce sector.",
+    "evidence": "GreenBasket"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Total support duration is exactly four years, which sits close to the minimum threshold.",
+    "evidence": "Support Agent, GreenBasket (2020-2022)"
+   }
+  ],
+  "risk": {
+   "score": 1,
+   "reason": "Short notice period of 15 days minimizes transition risk."
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Direct team lead experience in a similar e-commerce domain with matching language and tool skills."
+  },
+  "interview_questions": [
+   "How did you manage ticket queues and SLAs during peak hours at GreenBasket?",
+   "Can you describe your approach to training new support agents?",
+   "How do you handle escalations regarding delayed deliveries and customer refunds?"
+  ],
+  "job_id": "support_lead",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.2,
+  "job_version": 1
+ },
+ "A-17": {
+  "app_id": "A-17",
+  "name": "Joseph D'Souza",
+  "role": "Customer Support Lead",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "other"
+   }
+  ],
+  "model_overall": 10,
+  "notice_days": 30,
+  "summary": "A-17 is a retail store manager lacking customer support experience, helpdesk tool proficiency, team leadership in support, and relevant industry background.",
+  "strengths": [
+   {
+    "text": "Has experience managing staff in a retail environment.",
+    "evidence": "Store Manager, UrbanWear (2022-now): ran a store with 8 staff"
+   },
+   {
+    "text": "Has a stated notice period of 30 days.",
+    "evidence": "Notice period\n30 days"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Does not have 3+ years in customer support.",
+    "evidence": ""
+   },
+   {
+    "text": "Does not mention experience with Zendesk or Freshdesk.",
+    "evidence": ""
+   },
+   {
+    "text": "Has no background in food delivery or e-commerce.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 9,
+   "reason": "Retail store manager background lacks the specific high-volume digital support and helpdesk tool experience required."
+  },
+  "reward": {
+   "score": 1,
+   "reason": "General retail management background shows team leadership skills."
+  },
+  "interview_questions": [
+   "How would you handle managing 1,200 chat tickets a day coming from disgruntled lunch customers?",
+   "What experience do you have using helpdesk tools such as Zendesk or Freshdesk?",
+   "Can you describe your experience leading a customer support team rather than retail store staff?"
+  ],
+  "job_id": "support_lead",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.0,
+  "job_version": 1
+ },
+ "A-18": {
+  "app_id": "A-18",
+  "name": "Lakshmi Subramanian",
+  "role": "Customer Support Lead",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Zendesk",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "BookNest",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "not_met",
+    "evidence": "",
+    "source": "skills_list"
+   }
+  ],
+  "model_overall": 30,
+  "notice_days": 30,
+  "summary": "A-18 lacks the necessary years of experience and leadership background required for the Customer Support Lead role.",
+  "strengths": [
+   {
+    "text": "Familiar with Zendesk helpdesk tool.",
+    "evidence": "Zendesk chat support."
+   },
+   {
+    "text": "Has background in e-commerce customer support.",
+    "evidence": "BookNest"
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Does not meet the 3+ years experience requirement.",
+    "evidence": "2024-now"
+   },
+   {
+    "text": "Lacks experience leading a support team.",
+    "evidence": ""
+   },
+   {
+    "text": "Does not list Kannada or Hindi skills.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 8,
+   "reason": "The applicant only has very recent experience starting in 2024 and no management background."
+  },
+  "reward": {
+   "score": 2,
+   "reason": "Has direct familiarity with Zendesk and e-commerce support."
+  },
+  "interview_questions": [
+   "How would you approach leading a team of 10 agents handling high-volume daily chat?",
+   "Can you describe your experience managing escalations and refunds in your previous role?",
+   "What strategies do you use to maintain high customer satisfaction scores under pressure?"
+  ],
+  "job_id": "support_lead",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 5.1,
+  "job_version": 1
+ },
+ "A-20": {
+  "app_id": "A-20",
+  "name": "Kavya Shetty",
+  "role": "Customer Support Lead",
+  "requirements": [
+   {
+    "req_id": "r1",
+    "verdict": "met",
+    "evidence": "Support Team Lead, BoxChef (2020-now)",
+    "source": "work"
+   },
+   {
+    "req_id": "r2",
+    "verdict": "met",
+    "evidence": "led a support team of 15 agents",
+    "source": "work"
+   },
+   {
+    "req_id": "r3",
+    "verdict": "met",
+    "evidence": "Freshdesk",
+    "source": "work"
+   },
+   {
+    "req_id": "r4",
+    "verdict": "met",
+    "evidence": "Support lead for a meal-kit company.",
+    "source": "work"
+   },
+   {
+    "req_id": "r5",
+    "verdict": "met",
+    "evidence": "Kannada, Hindi, English.",
+    "source": "work"
+   }
+  ],
+  "model_overall": 95,
+  "notice_days": 15,
+  "summary": "A-20 is a strong fit for the Customer Support Lead role with extensive team leadership experience in a meal-kit company and proficiency in Freshdesk and regional languages.",
+  "strengths": [
+   {
+    "text": "Has direct experience as a support team lead.",
+    "evidence": "led a support team of 15 agents"
+   },
+   {
+    "text": "Proficient in the required helpdesk tool Freshdesk.",
+    "evidence": "Freshdesk"
+   },
+   {
+    "text": "Brings relevant industry experience from a meal-kit company.",
+    "evidence": "Support lead for a meal-kit company."
+   },
+   {
+    "text": "Fluent in Kannada and Hindi.",
+    "evidence": "Kannada, Hindi, English."
+   }
+  ],
+  "gaps": [
+   {
+    "text": "Exact daily ticket volume handled previously is not stated.",
+    "evidence": ""
+   }
+  ],
+  "risk": {
+   "score": 1,
+   "reason": "Notice period is specified as 15 days which requires a short transition time."
+  },
+  "reward": {
+   "score": 9,
+   "reason": "Matches all must-have and nice-to-have requirements directly from relevant industry background."
+  },
+  "interview_questions": [
+   "How did you manage high chat volumes during peak hours in your previous role at BoxChef?",
+   "Can you describe your experience with training and performance management for a team of 15 agents?",
+   "How do you handle customer escalations regarding delayed deliveries and refund requests?"
+  ],
+  "job_id": "support_lead",
+  "blind": true,
+  "scored_by": "gemini-3.5-flash-lite",
+  "seconds": 4.8,
+  "job_version": 1
+ }
+}
