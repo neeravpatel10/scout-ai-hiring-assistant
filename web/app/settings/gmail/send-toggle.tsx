@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { api } from "@/lib/api";
+import { RECRUITER_ONLY, useIsRecruiter } from "@/lib/auth";
 import { message, useApi } from "@/lib/use-api";
 
 /** "Really send approved replies": off = outbox files only. Process-wide in the API, until it restarts. */
 export function SendToggle({ onChange }: { onChange: () => void }) {
   const q = useApi("settings", api.settings);
   const [busy, setBusy] = useState(false);
+  const recruiter = useIsRecruiter();
   const [error, setError] = useState<string>();
   const on = q.data?.send_mode === "gmail";
 
@@ -27,7 +29,7 @@ export function SendToggle({ onChange }: { onChange: () => void }) {
   return (
     <div>
       <div className="flex items-center gap-4">
-        <button type="button" role="switch" aria-checked={on} aria-label="Really send approved replies" onClick={flip} disabled={busy || !q.data}
+        <button type="button" role="switch" aria-checked={on} aria-label="Really send approved replies" onClick={flip} disabled={busy || !q.data || !recruiter} title={recruiter ? undefined : RECRUITER_ONLY}
           className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-50 ${on ? "bg-amber-500" : "bg-slate-300"}`}>
           <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${on ? "left-7" : "left-1"}`} />
         </button>

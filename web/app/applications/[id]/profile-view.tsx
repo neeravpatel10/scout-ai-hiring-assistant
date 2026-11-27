@@ -3,15 +3,19 @@ import Link from "next/link";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { Async } from "@/components/action";
 import { StageBadge } from "@/components/marks";
+import { breakdownText, MATCH_DEFINITION, REWARD_TIP, RISK_TIP } from "@/components/match";
 import { Badge, LiveBadge, PageTitle, Panel, Stat } from "@/components/ui";
 import { api } from "@/lib/api";
+import { useIsRecruiter } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import { Points, Requirements, RiskReward } from "./evidence";
 import { EmailsPanel, ErasePanel, NotesPanel } from "./side-panels";
+import { ScoreBox } from "./score-box";
 import { StagePanel } from "./stage-panel";
 
 export function ProfileView({ id }: { id: string }) {
   const q = useApi(`profile:${id}`, () => api.profile(id));
+  const recruiter = useIsRecruiter();
   return (
     <Async q={q} what="Loading the profile">
       {(p) => {
@@ -31,10 +35,11 @@ export function ProfileView({ id }: { id: string }) {
             </PageTitle>
 
             <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5">
-              <Stat label="Code score (0-100)" value={c.score ?? "–"} />
-              <Stat label="Model score (0-100)" value={c.model_overall ?? "–"} hint="kept only to compare" />
-              <Stat label="Risk (0-10)" value={p.risk?.score ?? "–"} />
-              <Stat label="Reward (0-10)" value={p.reward?.score ?? "–"} />
+              <div className="md:col-span-2" title={MATCH_DEFINITION}>
+                <Stat label="Match %" value={c.score === null ? "–" : `${c.score}%`} hint={c.score === null ? undefined : breakdownText(c)} />
+              </div>
+              <div title={RISK_TIP}><Stat label="Risk (0-10)" value={p.risk?.score ?? "–"} hint="0 = low" /></div>
+              <div title={REWARD_TIP}><Stat label="Reward (0-10)" value={p.reward?.score ?? "–"} hint="upside" /></div>
               <Stat label="Notice (days)" value={c.notice_days ?? "–"} />
             </div>
 
@@ -51,6 +56,7 @@ export function ProfileView({ id }: { id: string }) {
 
             <div className="space-y-6">
               <RiskReward risk={p.risk} reward={p.reward} />
+              {p.requirements.length > 0 && <ScoreBox reqs={p.requirements} modelOverall={c.model_overall} />}
               {p.requirements.length > 0 && <Requirements reqs={p.requirements} />}
               <div className="grid gap-6 lg:grid-cols-2">
                 <Points title="Strengths" points={p.strengths} />
@@ -68,7 +74,7 @@ export function ProfileView({ id }: { id: string }) {
                 <NotesPanel p={p} onDone={q.reload} />
                 <EmailsPanel p={p} onDone={q.reload} />
               </div>
-              <ErasePanel p={p} />
+              {recruiter && <ErasePanel p={p} />}
             </div>
           </>
         );

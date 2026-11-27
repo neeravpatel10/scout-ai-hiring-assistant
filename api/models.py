@@ -94,6 +94,13 @@ class Card(BaseModel):
     stale: bool
     stage: str
     live: bool
+    # the Match % (= score) explained: requirements met WITH a checked quote, and their points (weights)
+    must_met: int = 0
+    must_total: int = 0
+    nice_met: int = 0
+    nice_total: int = 0
+    points_met: int = 0
+    points_total: int = 0
 
 
 class Ranking(BaseModel):

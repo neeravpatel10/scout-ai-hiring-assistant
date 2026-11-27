@@ -8,7 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 API_PORT="${SCOUT_API_PORT:-8077}"
-export NEXT_PUBLIC_API_URL="http://127.0.0.1:$API_PORT/api"     # the web app calls this API
+export SCOUT_API_PORT="$API_PORT"          # next.config.ts forwards /api/* to this port (same origin: the login cookie works)
+export NEXT_PUBLIC_API_URL="/api"
 
 PY="${SCOUT_PYTHON:-}"
 dir="$PWD"
@@ -43,5 +44,6 @@ trap stop INT TERM EXIT
 echo ""
 echo "Scout API  http://127.0.0.1:$API_PORT/docs"
 echo "Scout web  http://localhost:3000"
+echo "Demo logins: ananya / demo-recruiter (recruiter), farhan / demo-manager (hiring manager)"
 echo "Ctrl+C stops both."
 wait

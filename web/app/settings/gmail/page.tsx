@@ -5,6 +5,7 @@ import { ActionButton, Async } from "@/components/action";
 import { SETTINGS_CHANGED } from "@/components/header";
 import { PageTitle, Panel } from "@/components/ui";
 import { api } from "@/lib/api";
+import { useIsRecruiter } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 import { SendToggle } from "./send-toggle";
 import { TokenCard } from "./token-card";
@@ -16,9 +17,11 @@ function Tick({ done }: { done: boolean | null }) {
 export default function GmailSettings() {
   const q = useApi("gmail", api.gmailStatus);
   const [file, setFile] = useState<File | null>(null);
+  const recruiter = useIsRecruiter();
   return (
     <>
       <PageTitle title="Gmail connection" sub="Set up, connect and check Gmail without a terminal. Keys are never shown." />
+      {!recruiter && <p className="mb-6 rounded-lg border border-line bg-white px-4 py-3 text-muted">Gmail settings are recruiter only: you can see the status, not change it.</p>}
       <Async q={q} what="Loading the Gmail status">
         {(s) => (
           <div className="space-y-6">
@@ -44,7 +47,7 @@ export default function GmailSettings() {
                 <label className="sr-only" htmlFor="creds">credentials.json</label>
                 <input id="creds" type="file" accept=".json,application/json" className="rounded-lg border border-slate-300 bg-white px-3 py-2"
                   onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-                <ActionButton label="Save credentials.json" variant="primary" icon={<Upload size={18} aria-hidden />} disabled={!file}
+                <ActionButton recruiterOnly label="Save credentials.json" variant="primary" icon={<Upload size={18} aria-hidden />} disabled={!file}
                   run={async () => { await api.gmailCredentials(file!); return "Saved. Next: Connect Gmail (read)."; }} onDone={q.reload} />
               </div>
             </Panel>
@@ -57,7 +60,7 @@ export default function GmailSettings() {
             </section>
             <Panel title="4. Check and send">
               <div className="mb-5">
-                <ActionButton label="Check inbox now" disabled={!s.read}
+                <ActionButton recruiterOnly label="Check inbox now" disabled={!s.read}
                   run={async () => `${(await api.gmailCheck()).new.length} new application(s).`} />
               </div>
               <SendToggle onChange={() => window.dispatchEvent(new Event(SETTINGS_CHANGED))} />

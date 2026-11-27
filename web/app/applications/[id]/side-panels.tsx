@@ -44,8 +44,8 @@ export function EmailsPanel({ p, onDone }: { p: Profile; onDone: () => void }) {
         {!p.emails.length && <li className="text-muted">No emails drafted.</li>}
       </ul>
       <div className="flex flex-wrap gap-3">
-        <ActionButton label="Draft an invite" run={async () => `Draft ${(await api.draftEmail(id, "invite")).id} waits in Approvals.`} onDone={onDone} />
-        <ActionButton label="Draft a rejection" run={async () => `Draft ${(await api.draftEmail(id, "reject")).id} waits in Approvals.`} onDone={onDone} />
+        <ActionButton recruiterOnly label="Draft an invite" run={async () => `Draft ${(await api.draftEmail(id, "invite")).id} waits in Approvals.`} onDone={onDone} />
+        <ActionButton recruiterOnly label="Draft a rejection" run={async () => `Draft ${(await api.draftEmail(id, "reject")).id} waits in Approvals.`} onDone={onDone} />
       </div>
       <h3 className="mt-5 mb-2 font-semibold">LaTeX profile</h3>
       <ActionButton label={`Download profile.tex (1 model call${p.live ? ", local" : ""})`} icon={<FileDown size={18} aria-hidden />}
@@ -64,7 +64,7 @@ export function ErasePanel({ p }: { p: Profile }) {
       <p className="mb-3">Deletes every application, file, note and vector of <b>{p.candidate.display_name}</b>. The audit log keeps one row saying it happened. This cannot be undone.</p>
       <label className="mb-2 block text-sm font-medium" htmlFor="erase">Type <code className="rounded bg-slate-100 px-1">{word}</code> to confirm</label>
       <input id="erase" className={`${FIELD} mb-3 max-w-xs font-mono`} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
-      <ActionButton label="Erase permanently" variant="danger" icon={<Trash2 size={18} aria-hidden />} disabled={typed.trim() !== word}
+      <ActionButton recruiterOnly label="Erase permanently" variant="danger" icon={<Trash2 size={18} aria-hidden />} disabled={typed.trim() !== word}
         run={async () => { await api.erase(p.candidate.id); }} onDone={() => router.push(`/jobs/${p.card.job_id}`)} />
     </Panel>
   );

@@ -7,7 +7,8 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $apiPort = if ($env:SCOUT_API_PORT) { [int]$env:SCOUT_API_PORT } else { 8077 }
-$env:NEXT_PUBLIC_API_URL = "http://127.0.0.1:$apiPort/api"     # the web app calls this API
+$env:SCOUT_API_PORT = "$apiPort"            # next.config.ts forwards /api/* to this port (same origin: the login cookie works)
+$env:NEXT_PUBLIC_API_URL = "/api"
 
 $py = $env:SCOUT_PYTHON
 $dir = $root
@@ -31,6 +32,7 @@ $web = Start-Process -FilePath 'npm.cmd' -ArgumentList 'run', 'dev' -WorkingDire
 Write-Host ""
 Write-Host "Scout API  http://127.0.0.1:$apiPort/docs" -ForegroundColor Cyan
 Write-Host "Scout web  http://localhost:3000" -ForegroundColor Cyan
+Write-Host "Demo logins: ananya / demo-recruiter (recruiter), farhan / demo-manager (hiring manager)" -ForegroundColor Cyan
 Write-Host "Ctrl+C stops both." -ForegroundColor Cyan
 try {
     while (-not $api.HasExited -and -not $web.HasExited) { Start-Sleep -Seconds 1 }

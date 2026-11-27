@@ -1,6 +1,8 @@
 import type * as T from "./types";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8077/api";
+// Same origin: next.config.ts rewrites /api/* to the Scout API, so the httpOnly session cookie is sent with every call.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+const UNREACHABLE = "The Scout API is not reachable. Start it with start.ps1 (or uvicorn on SCOUT_API_PORT, default 8077).";
 
 /** The API's own error text ({"detail": "..."}), so a 422 reads "a reason is required to move to rejected". */
 export class ApiError extends Error {
@@ -14,12 +16,19 @@ async function call<R>(path: string, init?: RequestInit): Promise<R> {
   try {
     res = await fetch(API_URL + path, { cache: "no-store", ...init });
   } catch {
-    throw new ApiError(`The Scout API is not reachable at ${API_URL}. Start it with start.ps1 (or uvicorn).`, 0);
+    throw new ApiError(UNREACHABLE, 0);
+  }
+  if (res.status === 401 && !path.startsWith("/auth/login") && typeof window !== "undefined") {
+    // the session ended (8 h) or never existed: back to the login page, then here again
+    // a full load on purpose: this runs outside React, and the login page must start clean
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/login?next=${encodeURIComponent(location.pathname)}`);
   }
   const isJson = res.headers.get("content-type")?.includes("application/json");
   const body = isJson ? await res.json() : await res.text();
   if (!res.ok) {
-    const detail = isJson && typeof body?.detail === "string" ? body.detail : `HTTP ${res.status}`;
+    // the rewrite answers 500 with an HTML page when nothing listens on the API port
+    const detail = isJson && typeof body?.detail === "string" ? body.detail : res.status >= 500 ? UNREACHABLE : `HTTP ${res.status}`;
     throw new ApiError(detail, res.status);
   }
   return body as R;
@@ -37,6 +46,11 @@ const post = <R>(path: string, body?: unknown) => send<R>("POST", path, body ?? 
 const enc = encodeURIComponent;
 
 export const api = {
+  me: () => get<T.User>("/auth/me"),
+  demoUsers: () => get<T.DemoUser[]>("/auth/demo-users"),
+  login: (username: string, password: string) => post<T.User>("/auth/login", { username, password }),
+  logout: () => post<unknown>("/auth/logout"),
+
   settings: () => get<T.Settings>("/settings"),
   setSendMode: (mode: "outbox" | "gmail") => send<T.Settings>("PUT", "/settings/send-mode", { mode }),
 
@@ -73,8 +87,9 @@ export const api = {
   profileTex: (id: string) => get<string>(`/applications/${enc(id)}/profile.tex`),
   erase: (candidateId: string) => send<T.Erased>("DELETE", `/candidates/${enc(candidateId)}`),
 
-  compare: (job_id: string, question: string, session_id?: string) =>
-    post<T.CompareAnswer>("/compare", { job_id, question, session_id }),
+  compareTable: (job_id: string, app_ids?: string[]) => post<T.CompareTable>("/compare/table", { job_id, app_ids }),
+  compare: (job_id: string, question: string, session_id?: string, app_ids?: string[]) =>
+    post<T.CompareAnswer>("/compare", { job_id, question, session_id, app_ids }),
   drafts: (status: "pending" | "all") => get<T.Draft[]>(`/drafts?status=${status}`),
   approve: (id: string) => post<T.Decision>(`/drafts/${enc(id)}/approve`),
   reject: (id: string) => post<T.Decision>(`/drafts/${enc(id)}/reject`),

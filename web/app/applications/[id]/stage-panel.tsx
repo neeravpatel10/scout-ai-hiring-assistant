@@ -5,6 +5,7 @@ import { StageBadge } from "@/components/marks";
 import { Panel } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { Profile } from "@/lib/types";
+import { MANAGER_STAGES, useIsRecruiter } from "@/lib/auth";
 import { REJECT_REASONS, STAGES } from "@/lib/use-api";
 
 const FIELD = "rounded-lg border border-slate-300 bg-white px-3 py-2";
@@ -12,6 +13,8 @@ const FIELD = "rounded-lg border border-slate-300 bg-white px-3 py-2";
 /** Move a stage. Rejected and withdrawn need a reason (the API refuses without one, and so does this form). */
 export function StagePanel({ p, onDone }: { p: Profile; onDone: () => void }) {
   const [to, setTo] = useState(p.stage);
+  const recruiter = useIsRecruiter();
+  const allowed = recruiter ? STAGES : MANAGER_STAGES; // hiring managers move people only up to interview
   const [why, setWhy] = useState("");
   const [other, setOther] = useState("");
   const needsReason = to === "rejected" || to === "withdrawn";
@@ -23,7 +26,7 @@ export function StagePanel({ p, onDone }: { p: Profile; onDone: () => void }) {
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">Move to
           <select className={FIELD} value={to} onChange={(e) => setTo(e.target.value)}>
-            {STAGES.map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}
+            {(allowed.includes(p.stage) ? allowed : [p.stage, ...allowed]).map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}
           </select>
         </label>
         {needsReason && (

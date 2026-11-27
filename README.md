@@ -51,7 +51,7 @@ flowchart LR
     I["intake + watcher<br/>tag check, save, ack, WITHDRAW"]
     RD["reader<br/>PDF, Word, tables, visible text"]
     J["jobs<br/>draft, check, confirm"]
-    SC["scoring<br/>verdicts in, code score + ranking out"]
+    SC["scoring<br/>verdicts in, Match % + ranking out"]
     CO["compare · export · agent"]
     G["guardrails<br/>templates, Approve, send rules"]
     ST[("storage: SQLite scout.db<br/>store: Chroma search")]
@@ -97,7 +97,7 @@ sequenceDiagram
   C-->>S: one email, to the address the application came from (send-only token)
 ```
 
-## The score, in code
+## The score: Match %
 
 The model only **judges requirements**. Code checks each quote against the resume text and does the maths:
 
@@ -134,8 +134,9 @@ Example (Data Analyst: 3 must-haves × 3 + 2 nice-to-haves × 1 = 11): all must-
 | `scout/watcher.py` | the live trigger: one poll = fetch new → save → read → evaluate → index |
 | `scout/reader.py` | PDF and Word readers (visible text, tables), "needs a human", the quote normaliser |
 | `scout/jobs.py` | structured jobs: draft from a JD (1 call) → code checks → confirm; close, reopen, versions |
-| `scout/scoring.py` | `Evaluation`, blind mode, quote checks, the code score, the ranking |
-| `scout/compare.py` | the compare chat (1 call per question, stopping rules, trimmed history) |
+| `scout/scoring.py` | `Evaluation`, blind mode, quote checks, the Match % (and its breakdown), the ranking |
+| `scout/compare.py` | the side-by-side table (code), rank and "what's missing" answers (code, 0 calls), the chat grounded on the table with every quote checked |
+| `scout/auth.py` | demo logins, roles (recruiter / hiring manager), sessions |
 | `scout/export.py` | shortlist CSV + Markdown per job |
 | `scout/guardrails.py` | data wrapping, contact redaction, email templates, drafts, Approve/Reject, sending |
 | `scout/storage.py` | every read and write: SQLite `workspace/scout.db` |
@@ -235,6 +236,21 @@ python cli.py purge --live                   # delete every live (Gmail or uploa
   with the Gmail API (`users.messages.send`) and a copy stays in the outbox. Only applications that came from Gmail
   are emailed; the sample `example.com` addresses never are.
 
+### Logins
+
+Two demo accounts, shown as one-click buttons on the login page:
+
+| User | Password | Role | Can |
+|---|---|---|---|
+| `ananya` | `demo-recruiter` | recruiter | everything: jobs, screening, approvals and sending, Gmail, models, erase |
+| `farhan` | `demo-manager` | hiring manager | read, compare, notes, move stages from new to interview |
+
+These are demo passwords for a local classroom app. To change them, put
+`SCOUT_USERS=[{"username":"…","password":"…","role":"recruiter|hiring_manager","display_name":"…"}]` in `.env` and
+restart the API. Set `SCOUT_DEMO_LOGINS=0` to hide the one-click buttons (always, once the passwords aren't the demo
+ones: the buttons show them). Passwords are stored only as salted scrypt hashes; sessions last 8 hours. The web app
+calls the API on its own origin (`/api`, rewritten by Next.js), so the session cookie is httpOnly and same-site.
+
 ## Tests and results
 
 **Python** (`python -m pytest -q`): no network and no model. A fake Gmail (read and send), a fake embedder and
@@ -269,7 +285,7 @@ Result on 2026-11-27 (Windows 11, Python 3.13): **79 Python tests passed**, plus
 | Run | Result | Model calls | Time |
 |---|---|---|---|
 | Evaluate the 19 readable applications (2 go to a human) | top 3 per job = the dataset's ground truth | 19 | 101 s (5.1 s each) |
-| Ranking by code score | Data Analyst: Riya 100, Sneha 91, Fatima 91 · Backend: Zoya 100, Nikhil 100, Meghna 82 · Support: Deepa, Kavya, Priyanka 100 | 0 | - |
+| Ranking by Match % | Data Analyst: Riya 100, Sneha 91, Fatima 91 · Backend: Zoya 100, Nikhil 100, Meghna 82 · Support: Deepa, Kavya, Priyanka 100 | 0 | - |
 | Compare chat, 3 questions | answered from the evaluations; "Ravi Shankar" → "not in the evaluations" | 3 | 18 s |
 | Watcher: a mail arrives mid-run (fake inbox) | picked up on the next poll, evaluated, acknowledged once | 1 | 8 s from poll to on screen |
 | **Answer key, 14 tasks** (`tests/eval_answer_key.py`) | **13/14** | 41 | 211 s |
@@ -289,7 +305,7 @@ Runs vary from one to the next.
 **The local model (live applications), measured 2026-11-27** (`llama3.1:8b` on Ollama, this laptop's GPU): three sample
 resumes were treated as live and evaluated by the local model only.
 
-| Resume | Seconds | Verdicts that agree with Gemini | Code score (Llama / Gemini) | Quotes (not found) |
+| Resume | Seconds | Verdicts that agree with Gemini | Match % (Llama / Gemini) | Quotes (not found) |
 |---|---|---|---|---|
 | A-03 | 26.7 (includes loading the model) | 4 of 5 | 82 / 91 | 6 (0) |
 | A-07 | 10.8 | 4 of 5 | 91 / 91 | 8 (1: "Kafka", caught by the quote check) |
@@ -359,7 +375,10 @@ Live demos use real people's resumes, so the rules are built into the code, not 
 - **One local user.** There is no login and no roles; run it on your own computer only.
 - **The tie-break depends on the model's labels.** Where a quote comes from (work, project, skills list) is the
   model's label, not checked in code. Two equal scores can swap places between runs.
-- **The compare chat can argue with the code order.** The prompt says to keep it; one of three live answers didn't.
+- **The compare chat's free answers come from a model.** Rank questions ("who is first/weakest") and "what's missing" are
+  answered by code from the table; other answers are grounded on the table and every quoted phrase is checked
+  (anything not found is marked ⟨unverified⟩), but a model can still misstate a verdict in its own words. The
+  side-by-side table is the source of truth.
 - **Testing-mode OAuth** sign-ins last 7 days.
 
 ## Credits

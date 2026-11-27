@@ -34,10 +34,10 @@ export function TokenCard({ kind, s, onDone }: { kind: "read" | "send"; s: Gmail
           <label className="flex items-center gap-2">
             <input type="checkbox" className="size-5 accent-accent" checked={sure} onChange={(e) => setSure(e.target.checked)} /> Yes, remove this permission
           </label>
-          <ActionButton label="Disconnect" disabled={!sure} run={async () => { await api.gmailDisconnect(kind); }} onDone={onDone} />
+          <ActionButton recruiterOnly label="Disconnect" disabled={!sure} run={async () => { await api.gmailDisconnect(kind); }} onDone={onDone} />
         </div>
       ) : (
-        <ActionButton label={button} busyLabel="A Google sign-in tab opened in your browser. Sign in and click Allow (up to 3 minutes)…" variant="primary" icon={<LogIn size={18} aria-hidden />} disabled={!s.credentials}
+        <ActionButton recruiterOnly label={button} busyLabel="A Google sign-in tab opened in your browser. Sign in and click Allow (up to 3 minutes)…" variant="primary" icon={<LogIn size={18} aria-hidden />} disabled={!s.credentials}
           run={async () => { await api.gmailConnect(kind); return "Done."; }} onDone={onDone} />
       )}
       {!t && !s.credentials && <p className="mt-2 text-sm text-muted">Upload credentials.json first.</p>}

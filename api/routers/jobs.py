@@ -3,13 +3,14 @@ Nothing the model drafted is used before Confirm."""
 import tempfile
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from scout import jobs as J, pipeline, storage
 from scout.jobs import Job
 from scout.scoring import rank
 
 from .. import state
+from .auth import audit, recruiter
 from ..convert import need_job, to_card
 from ..models import ConfirmBody, DraftResult, Flag, JobRow, Ranking
 
@@ -55,7 +56,7 @@ DRAFT_BODY = {"requestBody": {"required": True, "content": {
 
 
 @router.post("/jobs/draft", openapi_extra=DRAFT_BODY)
-async def draft(request: Request) -> DraftResult:
+async def draft(request: Request, user: dict = Depends(recruiter("add jobs"))) -> DraftResult:
     """JSON {text} or a multipart file (pdf / docx / txt / md). 1 model call (sample data: no person's text)."""
     if request.headers.get("content-type", "").startswith("multipart/"):
         file = (await request.form()).get("file")
@@ -77,21 +78,25 @@ async def draft(request: Request) -> DraftResult:
 
 
 @router.post("/jobs/confirm")
-def confirm(body: ConfirmBody) -> Job:
-    return J.confirm_job(body.draft, confirmed_by="recruiter")          # no title / no must-have: ValueError -> 422
+def confirm(body: ConfirmBody, user: dict = Depends(recruiter("add or change jobs"))) -> Job:
+    job = J.confirm_job(body.draft, confirmed_by=user["username"])     # no title / no must-have: ValueError -> 422
+    audit(user, "job_confirmed", f"job:{job.id}", {"version": job.version})
+    return job
 
 
 @router.post("/jobs/{job_id}/close")
-def close(job_id: str) -> Job:
+def close(job_id: str, user: dict = Depends(recruiter("close jobs"))) -> Job:
     need_job(job_id)
     J.close_job(job_id)
+    audit(user, "job_closed", f"job:{job_id}")
     return need_job(job_id)
 
 
 @router.post("/jobs/{job_id}/reopen")
-def reopen(job_id: str) -> Job:
+def reopen(job_id: str, user: dict = Depends(recruiter("reopen jobs"))) -> Job:
     need_job(job_id)
     J.reopen_job(job_id)
+    audit(user, "job_reopened", f"job:{job_id}")
     return need_job(job_id)
 
 

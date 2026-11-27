@@ -1,6 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { RECRUITER_ONLY, useIsRecruiter } from "@/lib/auth";
 import { message } from "@/lib/use-api";
 import { ErrorBox, Loading } from "./ui";
 
@@ -29,8 +30,9 @@ export function buttonClass(variant: Variant = "secondary") {
 }
 
 /** A button that runs an API call: a spinner while it runs, the API's error text if it fails, an optional result line. */
-export function ActionButton({ label, busyLabel, run, variant = "secondary", disabled, icon, onDone }: {
+export function ActionButton({ label, busyLabel, run, variant = "secondary", disabled, icon, onDone, recruiterOnly }: {
   label: string;
+  recruiterOnly?: boolean; // a hiring manager sees it disabled, with a "Recruiter only" tooltip
   busyLabel?: string; // shown while it runs, for slow calls (a Gmail sign-in waits up to 3 minutes)
   run: () => Promise<string | void>;
   variant?: Variant;
@@ -40,6 +42,8 @@ export function ActionButton({ label, busyLabel, run, variant = "secondary", dis
 }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const isRecruiter = useIsRecruiter();
+  const locked = recruiterOnly && !isRecruiter;
 
   async function click() {
     setBusy(true);
@@ -56,8 +60,8 @@ export function ActionButton({ label, busyLabel, run, variant = "secondary", dis
   }
 
   return (
-    <span className="inline-flex flex-col gap-1">
-      <button type="button" className={buttonClass(variant)} onClick={click} disabled={disabled || busy}>
+    <span className="inline-flex flex-col gap-1" title={locked ? RECRUITER_ONLY : undefined}>
+      <button type="button" className={buttonClass(variant)} onClick={click} disabled={disabled || busy || locked}>
         {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : icon}
         {busy && busyLabel ? busyLabel : label}
       </button>

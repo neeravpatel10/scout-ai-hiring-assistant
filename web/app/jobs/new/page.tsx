@@ -39,7 +39,7 @@ export default function NewJob() {
         <textarea id="jd" className={FIELD} rows={7} value={text} onChange={(e) => setText(e.target.value)} />
         <label className="mt-3 mb-1 block text-sm font-medium" htmlFor="jdfile">…or upload it (PDF, Word, .txt, .md)</label>
         <input id="jdfile" type="file" accept=".pdf,.docx,.txt,.md" className={`${FIELD} mb-4`} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        <ActionButton label="Draft the job (1 model call)" variant="primary" icon={<Sparkles size={18} aria-hidden />}
+        <ActionButton recruiterOnly label="Draft the job (1 model call)" variant="primary" icon={<Sparkles size={18} aria-hidden />}
           disabled={!text.trim() && !file} run={draft} />
       </Panel>
 
@@ -55,7 +55,7 @@ export default function NewJob() {
           <p className="mb-2 text-muted"><b>Must</b> ticked = a gate: a candidate without it is not ranked. Weight 3 = most important.</p>
           <ReqTable key={round} rows={rows} flags={result.flags} onChange={setRows} />
           <div className="mt-6">
-            <ActionButton label="Confirm and open the job" variant="primary"
+            <ActionButton recruiterOnly label="Confirm and open the job" variant="primary"
               disabled={!title.trim()}
               run={async () => {
                 const job = await api.confirmJob({ ...result.draft, title: title.trim(), requirements: rows.filter((r) => r.text.trim()) });

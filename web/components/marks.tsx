@@ -3,7 +3,9 @@ import type { Req } from "@/lib/types";
 import { Badge, type Tone } from "./ui";
 
 /** ✓ = met with a quote found in the application, ? = unclear, ✗ = not met (or a quote code could not find). */
-export function markOf(r: Req): "met" | "unclear" | "not" {
+type Markable = Pick<Req, "text" | "verified" | "verdict">;
+
+export function markOf(r: Markable): "met" | "unclear" | "not" {
   return r.verified ? "met" : r.verdict === "unclear" ? "unclear" : "not";
 }
 
@@ -13,7 +15,7 @@ const MARK = {
   not: { Icon: X, cls: "text-red-600", word: "not met or quote not found" },
 };
 
-export function Mark({ r, size = 20 }: { r: Req; size?: number }) {
+export function Mark({ r, size = 20 }: { r: Markable; size?: number }) {
   const { Icon, cls, word } = MARK[markOf(r)];
   return (
     <span title={`${r.text}: ${word}`} className={cls}>

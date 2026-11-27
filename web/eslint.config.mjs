@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".e2e/**", // the e2e build and workspace (tests/start-web.mjs, tests/start-api.mjs)
   ]),
 ]);
 

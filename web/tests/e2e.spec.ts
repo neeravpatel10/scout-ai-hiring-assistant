@@ -1,27 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { FULL_EMAIL, loaded, login, PHONE, seed, watchErrors } from "./helpers";
 
-// Runs against the API in fake mode (no model calls) on a fresh workspace, seeded with the sample mailbox.
-const API = `http://127.0.0.1:${process.env.SCOUT_E2E_API_PORT ?? "8077"}/api`;
-const FULL_EMAIL = /[A-Za-z0-9._%+-]*[A-Za-z0-9]@[A-Za-z0-9-]+\.[A-Za-z]{2,}/; // a mask (r***@x.com) does not match
-const PHONE = /\+?\d{2}[\s-]?\d{5}[\s-]?\d{5}|\b\d{10}\b/; // +91 90000 11111, 9000011111 (not timestamps)
-
-test.beforeAll(async ({ request }) => {
-  expect((await request.post(`${API}/inbox/check`, { data: { source: "sample" } })).ok()).toBeTruthy();
-  expect((await request.post(`${API}/screen`, { data: {} })).ok()).toBeTruthy(); // saved ones cost 0 calls
-});
-
-/** Collect console errors and uncaught page errors for one test. */
-function watchErrors(page: Page) {
-  const errors: string[] = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (e) => errors.push(e.message));
-  return errors;
-}
-
-async function loaded(page: Page) {
-  await expect(page.getByRole("status").filter({ hasText: "Loading" })).toHaveCount(0, { timeout: 15_000 });
-  await expect(page.locator("main").getByRole("alert")).toHaveCount(0); // (Next.js has its own route-announcer alert)
-}
+// The recruiter's flows, against the API in fake mode (no model calls) on a fresh workspace.
+test.beforeAll(async ({ request }) => seed(request));
+test.beforeEach(async ({ page }) => login(page, "Recruiter"));
 
 const PAGES = ["/", "/inbox", "/jobs", "/jobs/new", "/jobs/data_analyst", "/applications/A-01", "/compare",
   "/approvals", "/export", "/audit", "/settings/gmail"];
@@ -74,6 +56,7 @@ test("move a stage: rejected needs a reason", async ({ page }) => {
   await page.getByLabel("Reason (required)").selectOption("weaker than shortlist");
   await move.click();
   await expect(page.getByRole("row").filter({ hasText: "weaker than shortlist" })).toContainText("rejected");
+  await expect(page.getByRole("row").filter({ hasText: "weaker than shortlist" })).toContainText("ananya"); // the actor
 });
 
 test("add a job: draft, edit the requirements, confirm", async ({ page }) => {

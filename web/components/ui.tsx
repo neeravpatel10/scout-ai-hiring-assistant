@@ -72,7 +72,7 @@ export function Bar({ value, max, label, tone = "accent" }: { value: number | nu
       <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-200">
         <div className={`h-full rounded-full ${fill}`} style={{ width: `${Math.min(100, (value / max) * 100)}%` }} />
       </div>
-      <span className="w-12 text-right text-sm tabular-nums">{max === 100 ? value : `${value}/${max}`}</span>
+      <span className="w-12 text-right text-sm tabular-nums">{max === 100 ? `${value}%` : `${value}/${max}`}</span>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Async } from "@/components/action";
 import { MustMarks, StageBadge } from "@/components/marks";
+import { Explained, MATCH_DEFINITION, MatchCell, REWARD_TIP, RISK_TIP } from "@/components/match";
 import { Bar, Badge, Empty, ErrorBox, LiveBadge, PageTitle, Panel, Stat } from "@/components/ui";
 import { api } from "@/lib/api";
 import type { Card } from "@/lib/types";
@@ -28,7 +29,7 @@ export function RankingView({ id }: { id: string }) {
     <>
       <PageTitle
         title={job.data ? `Ranking: ${job.data.title}` : "Ranking"}
-        sub="Ranked by code: must-haves are gates, then the code score, then more checked quotes, then shorter notice."
+        sub="Ranked by code: must-haves are gates, then Match %, then more checked quotes, then shorter notice."
       >
         {job.data && <Badge tone={job.data.status === "open" ? "green" : "gray"}>{job.data.status} · v{job.data.version}</Badge>}
       </PageTitle>
@@ -36,7 +37,7 @@ export function RankingView({ id }: { id: string }) {
       <div className="mb-6 grid grid-cols-3 gap-4">
         <Stat label="Ranked" value={ranking.data?.ranked.length} />
         <Stat label="Not ranked (a person decides)" value={ranking.data?.others.length} />
-        <Stat label="Top code score (0-100)" value={ranking.data ? top ?? "–" : undefined} />
+        <Stat label="Top Match %" value={ranking.data ? (top === undefined || top === null ? "–" : `${top}%`) : undefined} hint="requirement points met with a checked quote" />
       </div>
       <Async q={ranking} what="Loading the ranking">
         {({ ranked, others }) => (
@@ -47,9 +48,9 @@ export function RankingView({ id }: { id: string }) {
                   <table className="w-full text-left" aria-label="Ranked candidates">
                     <thead className="text-sm text-muted">
                       <tr>
-                        <th className={TH}>Rank</th><th className={TH}>Candidate</th><th className={TH}>Code score</th>
-                        <th className={TH}>Model score</th><th className={TH}>Must-haves</th><th className={TH}>Risk</th>
-                        <th className={TH}>Reward</th><th className={TH}>Notice (days)</th><th className={TH}>Stage</th><th className={TH}>Flags</th>
+                        <th className={TH}>Rank</th><th className={TH}>Candidate</th><th className={TH}><Explained label="Match %" tip={MATCH_DEFINITION} /></th>
+                        <th className={TH}>Must-haves</th><th className={TH}><Explained label="Risk" tip={RISK_TIP} /></th>
+                        <th className={TH}><Explained label="Reward" tip={REWARD_TIP} /></th><th className={TH}>Notice (days)</th><th className={TH}>Stage</th><th className={TH}>Flags</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -57,8 +58,7 @@ export function RankingView({ id }: { id: string }) {
                         <tr key={c.app_id} className="border-t border-line align-middle">
                           <td className="py-3 pr-4 text-xl font-semibold tabular-nums">{c.rank}</td>
                           <td className="pr-4"><Name c={c} /></td>
-                          <td className="pr-4"><Bar value={c.score} max={100} label="Code score" /></td>
-                          <td className="pr-4 tabular-nums">{c.model_overall ?? "–"}</td>
+                          <td className="pr-4"><MatchCell c={c} /></td>
                           <td className="pr-4"><MustMarks must={c.must} /></td>
                           <td className="pr-4"><Bar value={c.risk} max={10} label="Risk" tone="red" /></td>
                           <td className="pr-4"><Bar value={c.reward} max={10} label="Reward" tone="green" /></td>
@@ -79,14 +79,14 @@ export function RankingView({ id }: { id: string }) {
               {others.length ? (
                 <table className="w-full text-left" aria-label="Not ranked">
                   <thead className="text-sm text-muted">
-                    <tr><th className={TH}>Candidate</th><th className={TH}>Why not ranked</th><th className={TH}>Code score</th><th className={TH}>Stage</th></tr>
+                    <tr><th className={TH}>Candidate</th><th className={TH}>Why not ranked</th><th className={TH}><Explained label="Match %" tip={MATCH_DEFINITION} /></th><th className={TH}>Stage</th></tr>
                   </thead>
                   <tbody>
                     {others.map((c) => (
                       <tr key={c.app_id} className="border-t border-line">
                         <td className="py-3 pr-4"><Name c={c} /></td>
                         <td className="pr-4">{c.reason ?? c.flags.join("; ")}</td>
-                        <td className="pr-4"><Bar value={c.score} max={100} label="Code score" /></td>
+                        <td className="pr-4"><MatchCell c={c} /></td>
                         <td className="pr-4"><StageBadge stage={c.stage} /></td>
                       </tr>
                     ))}

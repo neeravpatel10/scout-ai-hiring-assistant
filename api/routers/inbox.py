@@ -3,13 +3,14 @@ live watcher (a background thread in this process).  Live text (gmail, upload) o
 to state.llm(live=True), the local model."""
 from datetime import datetime
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from scout import settings as S, storage, watcher
 from scout.intake import check_inbox, local_messages, upload_message
 from scout.scoring import evaluate_new, load_evaluations
 
 from .. import state
+from .auth import audit, recruiter
 from ..convert import need_job
 from ..models_ops import InboxCheck, InboxResult, ScreenResult, Uploaded, WatcherBody, WatcherState
 
@@ -34,7 +35,7 @@ def check(source: str) -> InboxResult:
 
 
 @router.post("/inbox/check")
-def inbox_check(body: InboxCheck) -> InboxResult:
+def inbox_check(body: InboxCheck, user: dict = Depends(recruiter("check the inbox"))) -> InboxResult:
     return check(body.source)
 
 
@@ -57,14 +58,15 @@ def screen(ids: list[str]) -> ScreenResult:
 
 
 @router.post("/screen")
-def screen_new() -> ScreenResult:
+def screen_new(user: dict = Depends(recruiter("screen applications"))) -> ScreenResult:
     """Screen every application with no saved evaluation (1 model call each; saved ones cost 0)."""
     done = load_evaluations()
     return screen([a["id"] for a in storage.load_index() if a["id"] not in done])
 
 
 @router.post("/inbox/upload")
-def upload(file: UploadFile = File(...), name: str = Form(...), job_id: str = Form(...)) -> Uploaded:
+def upload(file: UploadFile = File(...), name: str = Form(...), job_id: str = Form(...),
+           user: dict = Depends(recruiter("upload resumes"))) -> Uploaded:
     """A resume (PDF or .docx) uploaded by the recruiter: taken in and screened on the local model (it is live)."""
     job = need_job(job_id)
     if not (file.filename or "").lower().endswith((".pdf", ".docx")) or not name.strip():
@@ -74,6 +76,7 @@ def upload(file: UploadFile = File(...), name: str = Form(...), job_id: str = Fo
         raise HTTPException(409, "this file was uploaded before" if got["seen_before"] else
                             (got["skipped"] or ["the job is not open"])[0])
     app_id = got["new"][0]
+    audit(user, "resume_uploaded", f"app:{app_id}")
     r = screen([app_id])
     state.record({"new": [app_id], "evaluated": r.evaluated, "needs_human": r.needs_human, "errors": r.errors})
     note = r.needs_human.get(app_id) or r.errors.get(app_id) or ""
@@ -91,7 +94,7 @@ def get_watcher() -> WatcherState:
 
 
 @router.post("/watcher")
-def set_watcher(body: WatcherBody) -> WatcherState:
+def set_watcher(body: WatcherBody, user: dict = Depends(recruiter("switch the watcher"))) -> WatcherState:
     """On: check every POLL_SECONDS (Gmail when a read token exists, else the sample late/ folder). Off: stop."""
     if body.live:
         state.start(lambda: check(state.watcher_source()))

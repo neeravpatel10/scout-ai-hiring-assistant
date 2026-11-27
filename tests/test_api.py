@@ -37,6 +37,12 @@ class FakeLLM(FakeChat):
         return self.scorer
 
 
+def login(client, username, password):
+    r = client.post("/api/auth/login", json={"username": username, "password": password})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
 class Client(TestClient):
     """A TestClient that keeps every response body, for the contact-details scan."""
     bodies: list[str] = []
@@ -58,6 +64,7 @@ def api(home):
     state.CACHE.update({("llm", False): cloud, ("llm", True): local, "store": None})
     Client.bodies = []
     with Client(app) as client:
+        login(client, "ananya", "demo-recruiter")
         yield client, cloud, local
     state.stop()
     state.CACHE.clear()
@@ -213,7 +220,7 @@ def test_live_applications_only_reach_the_local_model(api, home, monkeypatch):
     again = client.post("/api/inbox/upload", data={"name": "Test Person", "job_id": "support_lead"},
                         files={"file": ("cv.docx", resume, DOCX)})
     assert again.status_code == 409
-    ask = client.post("/api/compare", json={"job_id": "support_lead", "question": "Who is strongest?"}).json()
+    ask = client.post("/api/compare", json={"job_id": "support_lead", "question": "Compare them on must-haves."}).json()
     assert ask["local"] is True and len(local.calls) == 1 and not cloud.calls
     more = client.post("/api/compare", json={"job_id": "support_lead", "question": "Why?", "session_id": ask["session_id"]})
     assert more.json()["session_id"] == ask["session_id"] and len(local.calls) == 2
@@ -297,7 +304,9 @@ def test_scout_model_fake_runs_the_whole_flow_with_builder_gs_fakes(api, monkeyp
                      files={"file": ("cv.docx", resume, DOCX)}).json()
     assert up["screened"] is True, up
     ask = client.post("/api/compare", json={"job_id": "support_lead", "question": "Who first?"}).json()
-    assert ask["local"] is True and "fake" in ask["answer"]
+    assert ask["local"] is True and ask["answered_by"] == "code" and "is first" in ask["answer"]
+    ask = client.post("/api/compare", json={"job_id": "support_lead", "question": "Compare them."}).json()
+    assert ask["answered_by"] == "model" and "fake" in ask["answer"]
     assert client.get(f"/api/applications/{up['app_id']}/profile.tex").status_code == 200
     assert client.post("/api/jobs/draft", json={"text": JD}).json()["draft"]["source_text"] == JD
     ranked = client.get("/api/jobs/backend_engineer/ranking").json()["ranked"]
@@ -311,3 +320,86 @@ def test_ids_with_long_digit_runs_are_not_redacted():
                  "summary": "call +91 90000 11111", "app_id": "x y +91 90000 11111"})
     assert out["job_id"] == "barista_1795766689382" and out["id"] == "A-1795766689382"
     assert "[phone]" in out["summary"] and "[phone]" in out["app_id"]     # an id with spaces is not a plain id
+
+
+# ---------------- v3: a compare that can be trusted, a score people understand ----------------
+def test_compare_table_follows_the_code_ranking_with_exact_labels(api):
+    from scout.compare import CompareChat
+    from scout.jobs import get_job
+    from scout.scoring import rank
+    client, cloud, _ = api
+    screened(client)
+    t = client.post("/api/compare/table", json={"job_id": "data_analyst"}).json()
+    ranked = rank("data_analyst")[0]
+    assert [c["app_id"] for c in t["candidates"]] == [c["app"]["id"] for c in ranked], "table order = rank order"
+    assert [c["rank"] for c in t["candidates"]] == list(range(1, len(ranked) + 1))
+    job = get_job("data_analyst")
+    assert [r["must"] for r in t["requirements"]] == sorted((r.must for r in job.requirements), reverse=True)
+    assert {(r["text"], r["must"]) for r in t["requirements"]} == {(r.text, r.must) for r in job.requirements}
+    for c in t["candidates"]:
+        assert c["match"] == round(100 * c["points_met"] / c["points_total"])
+        assert all(q["quote"] is None or q["verdict"] != "missing" for q in c["requirements"])
+    chosen = [t["candidates"][-1]["app_id"], "A-02"]
+    two = client.post("/api/compare/table", json={"job_id": "data_analyst", "app_ids": chosen}).json()
+    assert [c["app_id"] for c in two["candidates"]][0] == chosen[0] and len(two["candidates"]) == 2
+    system = CompareChat(cloud, "data_analyst").system
+    for r in job.requirements:
+        assert f"[{'MUST-HAVE' if r.must else 'NICE-TO-HAVE'}, weight {r.weight}] {r.text}:" in system
+
+
+def test_weakest_is_answered_by_code_with_rank_tie_breaks(api):
+    from scout.scoring import rank
+    client, cloud, _ = api
+    screened(client)
+    ranked = rank("data_analyst")[0]
+    r = client.post("/api/compare", json={"job_id": "data_analyst", "question": "Who is the weakest and why?"}).json()
+    assert r["answered_by"] == "code" and not cloud.calls, "0 model calls"
+    assert r["answer"].startswith(f"{ranked[-1]['app']['name']} ({ranked[-1]['app']['id']}) is last")
+    assert f"Match {ranked[-1]['score']}%" in r["answer"]
+    top = client.post("/api/compare", json={"job_id": "data_analyst", "question": "Who should we interview first?"}).json()
+    assert top["answered_by"] == "code" and f"({ranked[0]['app']['id']}) is first" in top["answer"]
+
+
+def test_an_invented_quote_is_marked_unverified(api):
+    client, cloud, _ = api
+    screened(client)
+    t = client.post("/api/compare/table", json={"job_id": "data_analyst"}).json()
+    real = next(q["quote"] for q in t["candidates"][0]["requirements"] if q["quote"])
+    invented = "daily hands-on SQL experience using BigQuery"
+    cloud.answers = [f'Both are strong: "{real}" and "{invented}".']
+    r = client.post("/api/compare", json={"job_id": "data_analyst", "question": "Compare the top two on must-haves"}).json()
+    assert r["answered_by"] == "model" and len(cloud.calls) == 1
+    assert r["unverified"] == [invented] and f"⟨unverified: {invented}⟩" in r["answer"]
+    assert f'"{real}"' in r["answer"], "a checked quote keeps its quote marks"
+
+
+def test_match_breakdown_on_a_hand_computed_example(api):
+    from scout.intake import check_inbox, upload_message
+    from scout.jobs import add_job
+    from scout.scoring import card, evaluate_new
+    client, _, local = api
+    add_job("Test Analyst", ["Python", "SQL"], ["Excel"])                # weights 3, 3, 1 = 7 points
+    resume = word_file("Test Person", "Python every day. Excel reports for the finance team.")
+    app_id = check_inbox([upload_message("Test Person", "Test Analyst", "cv.docx", resume)])["new"][0]
+    local.scorer.table[app_id] = lambda: make_eval(app_id, 70, 0, ["Python", "", "Excel"])
+    evaluate_new(local, only=[app_id])
+    c = card(storage.app_by_id(app_id), local.scorer.table[app_id]())
+    assert (c["must_met"], c["must_total"], c["nice_met"], c["nice_total"]) == (1, 2, 1, 1)
+    assert (c["points_met"], c["points_total"], c["score"]) == (4, 7, 57)           # 3 + 1 of 7 = 57%
+    api_card = client.get(f"/api/applications/{app_id}").json()["card"]
+    assert (api_card["points_met"], api_card["points_total"], api_card["score"]) == (4, 7, 57)
+    assert api_card["rank"] is None and "SQL" in api_card["reason"], "a missing must-have: not ranked, whatever the %"
+
+
+def test_compare_gaps_are_answered_by_code():
+    """A model once said a met nice-to-have was missing: 'missing' questions come from the table, 0 calls."""
+    from scout.compare import gaps_answer
+    t = {"candidates": [{"rank": 1, "name": "Riya", "app_id": "A-01", "requirements": [
+            {"text": "SQL", "must": True, "verdict": "met", "quote": "wrote SQL"},
+            {"text": "A/B testing", "must": False, "verdict": "met", "quote": "ran 14 A/B tests"}]},
+        {"rank": 2, "name": "Sneha", "app_id": "A-03", "requirements": [
+            {"text": "SQL", "must": True, "verdict": "met", "quote": "SQL queries"},
+            {"text": "A/B testing", "must": False, "verdict": "not_met", "quote": None}]}]}
+    out = gaps_answer("Which important requirements are the top candidates missing?", t)
+    assert "Riya (A-01): nothing missing" in out and "A/B testing (nice-to-have: not met)" in out
+    assert gaps_answer("Who should we interview first?", t) is None

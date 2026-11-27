@@ -141,7 +141,8 @@ def cmd_compare(args):
         sys.exit(f"No single open job matches {args.job!r}: see python cli.py status")
     chat = CompareChat(S.make_llm(), job.id)
     for q in args.question or iter(lambda: input("\nyou> ").strip() or "quit", "quit"):
-        print(f"\nQ: {q}\nScout: {chat.ask(q)}")
+        a = chat.answer(q)                  # rank and "what's missing" questions are answered by code (0 calls)
+        print(f"\nQ: {q}\nScout ({a['answered_by']}): {a['answer']}")
 
 
 def cmd_approvals(args):

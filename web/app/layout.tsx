@@ -1,6 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Header } from "@/components/header";
-import { Sidebar } from "@/components/sidebar";
+import { Shell } from "@/components/shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,13 +12,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full">
-        <div className="shrink-0 border-r border-line bg-white">
-          <Sidebar />
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Header />
-          <main className="mx-auto w-full max-w-7xl flex-1 px-8 py-8">{children}</main>
-        </div>
+        {/* the path is runtime data under Cache Components: the shell picks login vs app after prerendering */}
+        <Suspense fallback={null}>
+          <Shell>{children}</Shell>
+        </Suspense>
       </body>
     </html>
   );

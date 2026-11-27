@@ -1,70 +1,59 @@
 "use client";
-import { useState, type FormEvent } from "react";
-import { Cpu, Loader2, Send } from "lucide-react";
-import { buttonClass } from "@/components/action";
-import { Badge, ErrorBox, Empty, PageTitle, Panel } from "@/components/ui";
+import { useState } from "react";
+import { Async } from "@/components/action";
+import { ErrorBox, PageTitle, Panel } from "@/components/ui";
 import { api } from "@/lib/api";
-import { message, useApi } from "@/lib/use-api";
+import { useApi } from "@/lib/use-api";
+import { Chat } from "./chat";
+import { Picker } from "./picker";
+import { SideBySide } from "./side-by-side";
 
-type Turn = { role: "you" | "scout"; text: string; local?: boolean };
-
-/** Ask about one job's candidates. Answers come only from the saved evaluations (1 model call per question). */
+/** Pick a job and candidates -> a side-by-side table built by code (0 model calls) -> a chat grounded in that table. */
 export default function Compare() {
   const jobs = useApi("jobs", api.jobs);
   const [picked, setPicked] = useState("");
   const jobId = picked || jobs.data?.find((j) => j.status === "open")?.id || "";
-  const [chats, setChats] = useState<Record<string, { session?: string; turns: Turn[] }>>({});
-  const chat = chats[jobId] ?? { turns: [] };
-  const [question, setQuestion] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string>();
-
-  async function ask(e: FormEvent) {
-    e.preventDefault();
-    const q = question.trim();
-    if (!q || !jobId) return;
-    setBusy(true);
-    setError(undefined);
-    try {
-      const r = await api.compare(jobId, q, chat.session);
-      setChats((c) => ({ ...c, [jobId]: { session: r.session_id, turns: [...chat.turns, { role: "you", text: q }, { role: "scout", text: r.answer, local: r.local }] } }));
-      setQuestion("");
-    } catch (err) {
-      setError(message(err));
-    } finally {
-      setBusy(false);
-    }
-  }
+  const ranking = useApi(`ranking:${jobId}`, () => (jobId ? api.ranking(jobId) : Promise.resolve({ ranked: [], others: [] })));
+  const [chosen, setChosen] = useState<Record<string, string[]>>({});
+  const ids = chosen[jobId] ?? ranking.data?.ranked.slice(0, 3).map((c) => c.app_id) ?? [];
+  const key = ids.join(",");
+  const table = useApi(`table:${jobId}:${key}`, () =>
+    ids.length ? api.compareTable(jobId, ids) : Promise.resolve({ job_id: jobId, title: "", order_rule: "", requirements: [], candidates: [], ties: [] }));
 
   return (
     <>
-      <PageTitle title="Compare" sub="Ask who to interview first, or compare two candidates. Answers use only the saved evaluations." />
-      <Panel>
+      <PageTitle title="Compare" sub="Side by side, in rank order. Every quote in the table was checked against the resume." />
+      {jobs.error && <ErrorBox error={jobs.error} onRetry={jobs.reload} />}
+      <Panel className="mb-6">
         <label className="mb-4 flex flex-wrap items-center gap-3 font-medium">Job
           <select className="rounded-lg border border-slate-300 bg-white px-3 py-2" value={jobId} onChange={(e) => setPicked(e.target.value)}>
             {jobs.data?.map((j) => <option key={j.id} value={j.id}>{j.title}</option>)}
           </select>
         </label>
-        {jobs.error && <ErrorBox error={jobs.error} onRetry={jobs.reload} />}
-        <div className="mb-4 space-y-3" aria-live="polite">
-          {chat.turns.map((t, i) => (
-            <div key={i} className={`max-w-3xl rounded-xl px-4 py-3 ${t.role === "you" ? "ml-auto bg-accent text-white" : "bg-slate-100"}`}>
-              <p className="whitespace-pre-wrap">{t.text}</p>
-              {t.local && <div className="mt-2"><Badge tone="green"><Cpu size={14} aria-hidden /> answered on the local model</Badge></div>}
-            </div>
-          ))}
-          {!chat.turns.length && <Empty>No questions yet for this job.</Empty>}
-        </div>
-        {error && <ErrorBox error={error} />}
-        <form onSubmit={ask} className="flex gap-3">
-          <label htmlFor="q" className="sr-only">Your question</label>
-          <input id="q" className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" value={question}
-            onChange={(e) => setQuestion(e.target.value)} placeholder="Who should we interview first, and why?" />
-          <button type="submit" className={buttonClass("primary")} disabled={busy || !question.trim() || !jobId}>
-            {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Send size={18} aria-hidden />} Ask
-          </button>
-        </form>
+        <Async q={ranking} what="Loading the candidates">
+          {(r) => <Picker cards={[...r.ranked, ...r.others]} ids={ids} onChange={(next) => setChosen((c) => ({ ...c, [jobId]: next }))} />}
+        </Async>
       </Panel>
+      {ids.length > 0 && (
+        <>
+          <Panel title="Side by side" className="mb-6">
+            <Async q={table} what="Building the table">
+              {(t) => (
+                <>
+                  <SideBySide table={t} />
+                  <p className="mt-4 text-muted"><b className="text-ink">Order:</b> {t.order_rule}</p>
+                  {t.ties.map((tie) => (
+                    <p key={tie.app_ids.join()} className="text-muted">Tied at {tie.match}%: {tie.rule}.</p>
+                  ))}
+                </>
+              )}
+            </Async>
+          </Panel>
+          <Panel title="Ask about them">
+            <Chat key={`${jobId}:${key}`} jobId={jobId} appIds={ids} />
+          </Panel>
+        </>
+      )}
     </>
   );
 }

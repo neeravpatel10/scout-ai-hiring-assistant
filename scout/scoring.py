@@ -188,14 +188,24 @@ def score(reqs: list[dict]) -> int:
     return round(100 * sum(r["weight"] for r in reqs if r["verified"]) / total) if total else 0
 
 
+def breakdown(reqs: list[dict]) -> dict:
+    """How the Match % (the code score) is made: requirements met WITH a checked quote, by kind, and their points
+    (each requirement's weight). score() = round(100 x points_met / points_total)."""
+    must, nice = [r for r in reqs if r["must"]], [r for r in reqs if not r["must"]]
+    return {"must_met": sum(r["verified"] for r in must), "must_total": len(must),
+            "nice_met": sum(r["verified"] for r in nice), "nice_total": len(nice),
+            "points_met": sum(r["weight"] for r in reqs if r["verified"]), "points_total": sum(r["weight"] for r in reqs)}
+
+
 def card(app: dict, ev: Evaluation | None) -> dict:
     """Everything shown about one candidate, checked in code. Keys: app, ev, flags, reqs (every requirement:
     id, text, must, weight, verdict, evidence, source, checked, verified), must (the must-have rows), score (code),
-    model_overall, strengths / gaps (invented quotes removed), evidence_strength, bad_quotes, stale."""
+    model_overall, strengths / gaps (invented quotes removed), evidence_strength, bad_quotes, stale, and the Match %
+    breakdown: must_met, must_total, nice_met, nice_total, points_met, points_total."""
     flags, job = reader_flags(app["id"]), get_job(app["job_id"])
     if ev is None or job is None:
         return {"app": app, "ev": ev, "flags": flags, "reqs": [], "must": [], "score": None, "model_overall": None,
-                "strengths": [], "gaps": [], "evidence_strength": 0, "bad_quotes": [], "stale": False}
+                "strengths": [], "gaps": [], "evidence_strength": 0, "bad_quotes": [], "stale": False} | breakdown([])
     text, by_id = model_text(app["id"]), {v.req_id: v for v in ev.requirements}
     reqs = []
     for r in job.requirements:
@@ -217,7 +227,7 @@ def card(app: dict, ev: Evaluation | None) -> dict:
     strength = sum(SOURCE_POINTS.get(r["source"], 1) for r in reqs if r["must"] and r["verified"])
     return {"app": app, "ev": ev, "flags": flags, "reqs": reqs, "must": [r for r in reqs if r["must"]],
             "score": score(reqs), "model_overall": ev.model_overall, "strengths": keep(ev.strengths),
-            "gaps": keep(ev.gaps), "evidence_strength": strength, "bad_quotes": check_evidence(ev, text), "stale": stale}
+            "gaps": keep(ev.gaps), "evidence_strength": strength, "bad_quotes": check_evidence(ev, text), "stale": stale} | breakdown(reqs)
 
 
 def rank(job_id: str, evaluations: dict[str, Evaluation] | None = None) -> tuple[list[dict], list[dict]]:

@@ -375,6 +375,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/compare/table": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Compare Table
+         * @description The side-by-side table, made by code (0 model calls): rank order, Match % and its breakdown, checked quotes.
+         */
+        post: operations["compare_table_api_compare_table_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/compare": {
         parameters: {
             query?: never;
@@ -386,7 +406,8 @@ export interface paths {
         put?: never;
         /**
          * Compare
-         * @description One chat per session_id (made on the first question). Local model if ANY application of the job is live.
+         * @description One chat per session_id (and job + candidate choice). Rank questions are answered by code; the rest by the
+         *     model on the table only, every quoted span checked. Local model if ANY application of the job is live.
          */
         post: operations["compare_api_compare_post"];
         delete?: never;
@@ -617,6 +638,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Login */
+        post: operations["login_api_auth_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Logout */
+        post: operations["logout_api_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_api_auth_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/demo-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Demo Users
+         * @description The one-click demo logins (with their passwords), only while SCOUT_DEMO_LOGINS=1 (the default).
+         */
+        get: operations["demo_users_api_auth_demo_users_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -718,6 +810,36 @@ export interface components {
             stage: string;
             /** Live */
             live: boolean;
+            /**
+             * Must Met
+             * @default 0
+             */
+            must_met: number;
+            /**
+             * Must Total
+             * @default 0
+             */
+            must_total: number;
+            /**
+             * Nice Met
+             * @default 0
+             */
+            nice_met: number;
+            /**
+             * Nice Total
+             * @default 0
+             */
+            nice_total: number;
+            /**
+             * Points Met
+             * @default 0
+             */
+            points_met: number;
+            /**
+             * Points Total
+             * @default 0
+             */
+            points_total: number;
         };
         /** CompareAnswer */
         CompareAnswer: {
@@ -727,6 +849,13 @@ export interface components {
             session_id: string;
             /** Local */
             local: boolean;
+            /**
+             * Answered By
+             * @enum {string}
+             */
+            answered_by: "code" | "model";
+            /** Unverified */
+            unverified: string[];
         };
         /** CompareBody */
         CompareBody: {
@@ -736,6 +865,23 @@ export interface components {
             question: string;
             /** Session Id */
             session_id?: string | null;
+            /** App Ids */
+            app_ids?: string[] | null;
+        };
+        /** CompareTable */
+        CompareTable: {
+            /** Job Id */
+            job_id: string;
+            /** Title */
+            title: string;
+            /** Order Rule */
+            order_rule: string;
+            /** Requirements */
+            requirements: components["schemas"]["TableReq"][];
+            /** Candidates */
+            candidates: components["schemas"]["TableCandidate"][];
+            /** Ties */
+            ties: components["schemas"]["Tie"][];
         };
         /** ConfirmBody */
         ConfirmBody: {
@@ -754,6 +900,19 @@ export interface components {
             /** Result */
             result: string;
             draft: components["schemas"]["Draft"];
+        };
+        /** DemoUser */
+        DemoUser: {
+            /** Username */
+            username: string;
+            /** Display Name */
+            display_name: string;
+            /** Role */
+            role: string;
+            /** Password */
+            password: string;
+            /** Can */
+            can: string;
         };
         /** Draft */
         Draft: {
@@ -1153,6 +1312,13 @@ export interface components {
              */
             quote: string;
         };
+        /** LoginBody */
+        LoginBody: {
+            /** Username */
+            username: string;
+            /** Password */
+            password: string;
+        };
         /** Note */
         Note: {
             /** Id */
@@ -1361,6 +1527,87 @@ export interface components {
             /** Url */
             url: string;
         };
+        /** TableBody */
+        TableBody: {
+            /** Job Id */
+            job_id: string;
+            /** App Ids */
+            app_ids?: string[] | null;
+        };
+        /** TableCandidate */
+        TableCandidate: {
+            /** App Id */
+            app_id: string;
+            /** Name */
+            name: string;
+            /** Rank */
+            rank: number | null;
+            /** Reason */
+            reason: string | null;
+            /** Match */
+            match: number | null;
+            /** Points Met */
+            points_met: number;
+            /** Points Total */
+            points_total: number;
+            /** Must Met */
+            must_met: number;
+            /** Must Total */
+            must_total: number;
+            /** Nice Met */
+            nice_met: number;
+            /** Nice Total */
+            nice_total: number;
+            /** Evidence Strength */
+            evidence_strength: number;
+            /** Notice Days */
+            notice_days: number | null;
+            /** Risk */
+            risk: number | null;
+            /** Reward */
+            reward: number | null;
+            /** Flags */
+            flags: string[];
+            /** Requirements */
+            requirements: components["schemas"]["TableCell"][];
+        };
+        /** TableCell */
+        TableCell: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+            /** Must */
+            must: boolean;
+            /** Weight */
+            weight: number;
+            /** Verdict */
+            verdict: string;
+            /** Quote */
+            quote: string | null;
+            /** Verified */
+            verified: boolean;
+        };
+        /** TableReq */
+        TableReq: {
+            /** Id */
+            id: string;
+            /** Text */
+            text: string;
+            /** Must */
+            must: boolean;
+            /** Weight */
+            weight: number;
+        };
+        /** Tie */
+        Tie: {
+            /** Match */
+            match: number;
+            /** App Ids */
+            app_ids: string[];
+            /** Rule */
+            rule: string;
+        };
         /** TokenStatus */
         TokenStatus: {
             /** Scopes */
@@ -1393,6 +1640,15 @@ export interface components {
              * @default
              */
             note: string;
+        };
+        /** User */
+        User: {
+            /** Username */
+            username: string;
+            /** Display Name */
+            display_name: string;
+            /** Role */
+            role: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -2064,6 +2320,39 @@ export interface operations {
             };
         };
     };
+    compare_table_api_compare_table_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TableBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompareTable"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     compare_api_compare_post: {
         parameters: {
             query?: never;
@@ -2432,6 +2721,101 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InboxResult"];
+                };
+            };
+        };
+    };
+    login_api_auth_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    logout_api_auth_logout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    me_api_auth_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+        };
+    };
+    demo_users_api_auth_demo_users_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoUser"][];
                 };
             };
         };

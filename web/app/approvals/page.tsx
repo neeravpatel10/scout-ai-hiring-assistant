@@ -43,9 +43,9 @@ export default function Approvals() {
                           <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-slate-50 p-3 font-sans text-base">{d.body}</pre>
                         </details>
                         <div className="mt-3 flex flex-wrap gap-3">
-                          <ActionButton label="Approve" variant="primary" icon={<Check size={18} aria-hidden />}
+                          <ActionButton recruiterOnly label="Approve" variant="primary" icon={<Check size={18} aria-hidden />}
                             run={async () => (await api.approve(d.id)).result} onDone={done} />
-                          <ActionButton label="Reject" icon={<X size={18} aria-hidden />}
+                          <ActionButton recruiterOnly label="Reject" icon={<X size={18} aria-hidden />}
                             run={async () => (await api.reject(d.id)).result} onDone={done} />
                         </div>
                       </li>

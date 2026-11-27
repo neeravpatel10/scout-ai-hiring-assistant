@@ -7,6 +7,8 @@ from scout.guardrails import load_drafts, mask, redact_contacts
 from scout.jobs import get_job
 from scout.scoring import rank
 
+BREAKDOWN = ("must_met", "must_total", "nice_met", "nice_total", "points_met", "points_total")
+
 from . import state
 from .models import Card, Factor, Point, Req
 from .models_ops import Candidate, Draft, Profile
@@ -28,6 +30,7 @@ def to_card(c: dict) -> Card:
                 model_overall=c.get("model_overall"), must=[Req(**r) for r in c.get("must", [])],
                 risk=ev.risk.score if ev else None, reward=ev.reward.score if ev else None,
                 notice_days=ev.notice_days if ev else None, evidence_strength=c.get("evidence_strength", 0),
+                **{k: c.get(k, 0) for k in BREAKDOWN},
                 flags=[clean(f) for f in c.get("flags", [])], stale=bool(c.get("stale")),
                 stage=app.get("stage") or pipeline.stage(app["id"]), live=state.is_live(app))
 

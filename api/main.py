@@ -3,7 +3,9 @@
     uvicorn api.main:app --host 127.0.0.1 --port 8077      (from the project folder; start.ps1 / start.sh do it)
     http://127.0.0.1:8077/docs  the endpoints;  /openapi.json  the source of the frontend's types
 
-Local only: binds 127.0.0.1 (port SCOUT_API_PORT, default 8077), no login, CORS only for the web app on port 3000. Every JSON response passes through
+Local only: binds 127.0.0.1 (port SCOUT_API_PORT, default 8077), CORS only for the web app on port 3000.
+Every route except /api/health and /api/auth/* needs a login (cookie scout_session): 401 without, 403 for a role
+that may not do it (routers/auth.py). Every JSON response passes through
 redact_contacts on the way out: no email address or phone number can leave, whatever an endpoint returns."""
 import re
 import sys
@@ -12,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fastapi import FastAPI, Request  # noqa: E402
+from fastapi import Depends, FastAPI, Request  # noqa: E402
 from fastapi.exceptions import RequestValidationError  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
@@ -20,7 +22,7 @@ from fastapi.responses import JSONResponse  # noqa: E402
 from scout.guardrails import redact_contacts  # noqa: E402
 
 from . import state  # noqa: E402
-from .routers import gmail, inbox, jobs, ops, people  # noqa: E402
+from .routers import auth, gmail, inbox, jobs, ops, people  # noqa: E402
 
 ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]     # people type either
 
@@ -54,7 +56,7 @@ async def lifespan(app):
     state.stop()                    # the watcher thread ends with the server
 
 
-app = FastAPI(title="Scout API", version="2.0", default_response_class=RedactedJSON, lifespan=lifespan)
+app = FastAPI(title="Scout API", version="3.0", default_response_class=RedactedJSON, lifespan=lifespan)
 
 
 @app.exception_handler(ValueError)
@@ -79,7 +81,8 @@ async def json_500(request: Request, call_next):
 
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
 for router in (jobs.router, inbox.router, people.router, ops.router, gmail.router):
-    app.include_router(router, prefix="/api")
+    app.include_router(router, prefix="/api", dependencies=[Depends(auth.signed_in)])
+app.include_router(auth.router, prefix="/api")
 
 
 @app.get("/api/health")

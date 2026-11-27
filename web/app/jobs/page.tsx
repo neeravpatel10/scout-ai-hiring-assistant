@@ -4,14 +4,16 @@ import { Plus } from "lucide-react";
 import { ActionButton, Async, buttonClass } from "@/components/action";
 import { Badge, Empty, PageTitle, Panel } from "@/components/ui";
 import { api } from "@/lib/api";
+import { useIsRecruiter } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
 
 export default function Jobs() {
   const jobs = useApi("jobs", api.jobs);
+  const recruiter = useIsRecruiter();
   return (
     <>
       <PageTitle title="Jobs" sub="A closed job takes no new applications. Reopen it any time.">
-        <Link href="/jobs/new" className={buttonClass("primary")}><Plus size={18} aria-hidden /> Add a job</Link>
+        {recruiter && <Link href="/jobs/new" className={buttonClass("primary")}><Plus size={18} aria-hidden /> Add a job</Link>}
       </PageTitle>
       <Panel>
         <Async q={jobs} what="Loading jobs">
@@ -40,9 +42,9 @@ export default function Jobs() {
                       <td className="pr-4 text-sm text-muted">{j.confirmed_at ? j.confirmed_at.slice(0, 16).replace("T", " ") : "seed job"}</td>
                       <td className="py-2">
                         {j.status === "open" ? (
-                          <ActionButton label="Close" run={() => api.closeJob(j.id).then(() => {})} onDone={jobs.reload} />
+                          <ActionButton recruiterOnly label="Close" run={() => api.closeJob(j.id).then(() => {})} onDone={jobs.reload} />
                         ) : (
-                          <ActionButton label="Reopen" run={() => api.reopenJob(j.id).then(() => {})} onDone={jobs.reload} />
+                          <ActionButton recruiterOnly label="Reopen" run={() => api.reopenJob(j.id).then(() => {})} onDone={jobs.reload} />
                         )}
                       </td>
                     </tr>
