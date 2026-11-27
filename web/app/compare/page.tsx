@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Async } from "@/components/action";
-import { ErrorBox, PageTitle, Panel } from "@/components/ui";
+import { ErrorBox, PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 import { Chat } from "./chat";
@@ -26,7 +26,7 @@ export default function Compare() {
       {jobs.error && <ErrorBox error={jobs.error} onRetry={jobs.reload} />}
       <Panel className="mb-6">
         <label className="mb-4 flex flex-wrap items-center gap-3 font-medium">Job
-          <select className="rounded-lg border border-slate-300 bg-white px-3 py-2" value={jobId} onChange={(e) => setPicked(e.target.value)}>
+          <select className="rounded-lg border border-input bg-card px-3 py-2" value={jobId} onChange={(e) => setPicked(e.target.value)}>
             {jobs.data?.map((j) => <option key={j.id} value={j.id}>{j.title}</option>)}
           </select>
         </label>
@@ -41,9 +41,9 @@ export default function Compare() {
               {(t) => (
                 <>
                   <SideBySide table={t} />
-                  <p className="mt-4 text-muted"><b className="text-ink">Order:</b> {t.order_rule}</p>
+                  <p className="mt-4 text-muted-foreground"><b className="text-foreground">Order:</b> {t.order_rule}</p>
                   {t.ties.map((tie) => (
-                    <p key={tie.app_ids.join()} className="text-muted">Tied at {tie.match}%: {tie.rule}.</p>
+                    <p key={tie.app_ids.join()} className="text-muted-foreground">Tied at {tie.match}%: {tie.rule}.</p>
                   ))}
                 </>
               )}

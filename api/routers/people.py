@@ -2,6 +2,7 @@
 """
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import PlainTextResponse
+from pydantic import BaseModel
 
 from scout import pipeline, storage
 from scout.auth import MANAGER_STAGES
@@ -13,6 +14,20 @@ from ..convert import draft_out, need_app, profile
 from ..models_ops import Draft, DraftKind, Erased, NoteBody, Profile, StageBody
 
 router = APIRouter(tags=["applications"])
+
+
+class Stages(BaseModel):
+    stages: list[str]               # the board's columns, in order
+    reject_reasons: list[str]       # rejected needs one of these (or "other: ..."); withdrawn needs any reason
+    manager_stages: list[str]       # a hiring manager may move only among these
+    need_reason: list[str]
+
+
+@router.get("/stages")
+def stages() -> Stages:
+    """What the pipeline board needs to draw its columns and check a drop before calling POST .../stage."""
+    return Stages(stages=pipeline.STAGES, reject_reasons=pipeline.REJECT_REASONS, manager_stages=list(MANAGER_STAGES),
+                  need_reason=["rejected", "withdrawn"])
 
 
 @router.get("/applications/{app_id}")
@@ -64,6 +79,5 @@ def erase(candidate_id: str, user: dict = Depends(recruiter("erase candidates"))
     if not storage.get_candidate(candidate_id):
         raise HTTPException(404, f"no candidate {candidate_id}")
     state.SESSIONS.clear()          # compare chats hold evaluations in memory: drop them with the person
-    out = pipeline.erase_candidate(candidate_id)
-    audit(user, "candidate_erased", f"candidate:{candidate_id}", {"applications": out["applications"]})
+    out = pipeline.erase_candidate(candidate_id, actor=user["username"])
     return Erased(**out)

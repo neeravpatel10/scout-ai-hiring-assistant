@@ -3,7 +3,7 @@ import { useState } from "react";
 import { CheckCircle2, Circle, ExternalLink, Upload } from "lucide-react";
 import { ActionButton, Async } from "@/components/action";
 import { SETTINGS_CHANGED } from "@/components/header";
-import { PageTitle, Panel } from "@/components/ui";
+import { PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";
 import { useIsRecruiter } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
@@ -11,7 +11,7 @@ import { SendToggle } from "./send-toggle";
 import { TokenCard } from "./token-card";
 
 function Tick({ done }: { done: boolean | null }) {
-  return done ? <CheckCircle2 size={20} className="shrink-0 text-emerald-600" aria-label="done" /> : <Circle size={20} className="shrink-0 text-slate-400" aria-hidden />;
+  return done ? <CheckCircle2 size={20} className="shrink-0 text-emerald-600" aria-label="done" /> : <Circle size={20} className="shrink-0 text-muted-foreground" aria-hidden />;
 }
 
 export default function GmailSettings() {
@@ -21,7 +21,7 @@ export default function GmailSettings() {
   return (
     <>
       <PageTitle title="Gmail connection" sub="Set up, connect and check Gmail without a terminal. Keys are never shown." />
-      {!recruiter && <p className="mb-6 rounded-lg border border-line bg-white px-4 py-3 text-muted">Gmail settings are recruiter only: you can see the status, not change it.</p>}
+      {!recruiter && <p className="mb-6 rounded-lg border border-border bg-card px-4 py-3 text-muted-foreground">Gmail settings are recruiter only: you can see the status, not change it.</p>}
       <Async q={q} what="Loading the Gmail status">
         {(s) => (
           <div className="space-y-6">
@@ -31,7 +31,7 @@ export default function GmailSettings() {
                   <li key={step.url} className="flex items-start gap-3">
                     <Tick done={i === s.steps.length - 1 ? s.credentials : null} />
                     <span><b>Step {i + 1}.</b>{" "}
-                      <a href={step.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
+                      <a href={step.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
                         {step.what} <ExternalLink size={14} aria-label="(opens a new tab)" />
                       </a>
                     </span>
@@ -45,7 +45,7 @@ export default function GmailSettings() {
               {s.credentials && <p className="mb-3 font-medium text-emerald-700">credentials.json is saved (a Desktop-app client). Upload again to replace it.</p>}
               <div className="flex flex-wrap items-start gap-3">
                 <label className="sr-only" htmlFor="creds">credentials.json</label>
-                <input id="creds" type="file" accept=".json,application/json" className="rounded-lg border border-slate-300 bg-white px-3 py-2"
+                <input id="creds" type="file" accept=".json,application/json" className="rounded-lg border border-input bg-card px-3 py-2"
                   onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
                 <ActionButton recruiterOnly label="Save credentials.json" variant="primary" icon={<Upload size={18} aria-hidden />} disabled={!file}
                   run={async () => { await api.gmailCredentials(file!); return "Saved. Next: Connect Gmail (read)."; }} onDone={q.reload} />

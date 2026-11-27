@@ -16,19 +16,16 @@ export type DraftResult = S["DraftResult"];
 export type Req = S["Req"];
 export type Factor = S["Factor"];
 export type Point = S["Point"];
-// v3 (contract section 3): until F regenerates api-types.ts, the breakdown fields are added by hand here.
-export type Breakdown = {
-  must_met: number; must_total: number; nice_met: number; nice_total: number; points_met: number; points_total: number;
-};
-export type Card = S["Card"] & Breakdown;
-export type Ranking = { ranked: Card[]; others: Card[] };
+export type Card = S["Card"];
+export type Breakdown = Pick<Card, "must_met" | "must_total" | "nice_met" | "nice_total" | "points_met" | "points_total">;
+export type Ranking = S["Ranking"];
 export type Draft = S["Draft"];
 export type Decision = S["Decision"];
 export type HistoryRow = S["StageEvent"];
 export type NoteRow = S["Note"];
-export type Profile = Omit<S["Profile"], "card"> & { card: Card };
+export type Profile = S["Profile"];
 export type Erased = S["Erased"];
-export type CompareAnswer = S["CompareAnswer"] & { answered_by: "code" | "model"; unverified: string[] };
+export type CompareAnswer = S["CompareAnswer"];
 export type InboxResult = S["InboxResult"];
 export type Uploaded = S["Uploaded"];
 export type ScreenResult = S["ScreenResult"];
@@ -39,20 +36,28 @@ export type Exported = S["Exported"];
 export type TokenStatus = S["TokenStatus"];
 export type GmailStatus = S["GmailStatus"];
 
-// v3 login (contract section 1), hand-written until api-types.ts is regenerated.
 export type Role = "recruiter" | "hiring_manager";
-export type User = { username: string; display_name: string; role: Role };
-export type DemoUser = User & { password: string; can?: string };
+export type User = S["User"]; // role: "recruiter" | "hiring_manager" (see Role)
+export type DemoUser = S["DemoUser"];
+export type TableReq = S["TableReq"];
+export type TableCell = S["TableCell"];
+export type TableCandidate = S["TableCandidate"];
+export type Tie = S["Tie"];
+export type CompareTable = S["CompareTable"];
 
-// v3 compare table (contract section 2; api/models_ops.py CompareTable): code only, 0 model calls.
-export type TableReq = { id: string; text: string; must: boolean; weight: number };
-export type TableCell = TableReq & { verdict: string; quote: string | null; verified: boolean }; // quote: CHECKED only
-export type TableCandidate = Breakdown & {
-  app_id: string; name: string; rank: number | null; reason: string | null; match: number | null;
-  evidence_strength: number; notice_days: number | null; risk: number | null; reward: number | null;
-  flags: string[]; requirements: TableCell[];
-};
-export type Tie = { match: number; app_ids: string[]; rule: string };
-export type CompareTable = {
-  job_id: string; title: string; order_rule: string; requirements: TableReq[]; candidates: TableCandidate[]; ties: Tie[];
-};
+// v4 (scout_v4_contract.md): models, templates, bias, stages.
+export type KeyStatus = S["KeyStatus"];
+export type Provider = S["Provider"];
+export type Slot = S["Slot"];
+export type SlotPair = S["Pair"];
+export type ModelConfig = S["ModelConfig"];
+export type TestResult = S["TestResult"];
+export type OllamaList = S["OllamaList"];
+export type Template = S["Template"];
+export type Preview = S["Preview"];
+export type NamePair = S["NamePair"];
+export type PairsInfo = S["PairsInfo"];
+export type BiasVariant = S["Variant"];
+export type BiasRow = S["Row"];
+export type BiasRun = S["Run"];
+export type Stages = S["Stages"];

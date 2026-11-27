@@ -4,7 +4,7 @@ import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { Async } from "@/components/action";
 import { StageBadge } from "@/components/marks";
 import { breakdownText, MATCH_DEFINITION, REWARD_TIP, RISK_TIP } from "@/components/match";
-import { Badge, LiveBadge, PageTitle, Panel, Stat } from "@/components/ui";
+import { Badge, LiveBadge, PageTitle, Panel, Stat } from "@/components/common";
 import { api } from "@/lib/api";
 import { useIsRecruiter } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
@@ -22,7 +22,7 @@ export function ProfileView({ id }: { id: string }) {
         const c = p.card;
         return (
           <>
-            <Link href={`/jobs/${c.job_id}`} className="mb-3 inline-flex items-center gap-1 text-accent hover:underline">
+            <Link href={`/jobs/${c.job_id}`} className="mb-3 inline-flex items-center gap-1 text-primary hover:underline">
               <ArrowLeft size={16} aria-hidden /> Ranking for {c.role}
             </Link>
             <PageTitle
@@ -52,7 +52,7 @@ export function ProfileView({ id }: { id: string }) {
                 ))}
               </ul>
             )}
-            {p.summary && <p className="mb-6 text-xl italic text-slate-700">{p.summary}</p>}
+            {p.summary && <p className="mb-6 text-xl italic text-foreground/85">{p.summary}</p>}
 
             <div className="space-y-6">
               <RiskReward risk={p.risk} reward={p.reward} />

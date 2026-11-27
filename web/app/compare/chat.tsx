@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Code2, Cpu, Loader2, Send, Sparkles } from "lucide-react";
 import { buttonClass } from "@/components/action";
 import { modelLabel } from "@/components/header";
-import { Badge, ErrorBox, Empty } from "@/components/ui";
+import { Badge, ErrorBox, Empty } from "@/components/common";
 import { api } from "@/lib/api";
 import type { CompareAnswer, Settings } from "@/lib/types";
 import { message, useApi } from "@/lib/use-api";
@@ -61,8 +61,8 @@ export function Chat({ jobId, appIds }: { jobId: string; appIds: string[] }) {
       <div className="mb-4 space-y-4" aria-live="polite" aria-label="Answers">
         {turns.map((t, i) => (
           <div key={i} className="space-y-2">
-            <div className="ml-auto max-w-3xl rounded-xl bg-accent px-4 py-3 text-white">{t.question}</div>
-            <div className="max-w-3xl rounded-xl bg-slate-100 px-4 py-3" data-testid="answer">
+            <div className="ml-auto max-w-3xl rounded-xl bg-primary px-4 py-3 text-primary-foreground">{t.question}</div>
+            <div className="max-w-3xl rounded-xl bg-muted px-4 py-3" data-testid="answer">
               <Answer text={t.reply.answer} />
               <div className="mt-2 flex flex-wrap gap-2">
                 <AnsweredBy r={t.reply} s={settings} />
@@ -77,12 +77,12 @@ export function Chat({ jobId, appIds }: { jobId: string; appIds: string[] }) {
       <div className="mb-3 flex flex-wrap gap-2" aria-label="Suggested questions">
         {CHIPS.map((c) => (
           <button key={c} type="button" disabled={busy} onClick={() => ask(c)}
-            className="rounded-full border border-accent/30 bg-accent-soft px-3 py-1 text-accent hover:bg-indigo-100 disabled:opacity-50">{c}</button>
+            className="rounded-full border border-primary/30 bg-primary-soft px-3 py-1 text-primary hover:bg-primary/15 disabled:opacity-50">{c}</button>
         ))}
       </div>
       <form onSubmit={submit} className="flex gap-3">
         <label htmlFor="q" className="sr-only">Your question</label>
-        <input id="q" className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" value={question}
+        <input id="q" className="flex-1 rounded-lg border border-input bg-card px-3 py-2" value={question}
           onChange={(e) => setQuestion(e.target.value)} placeholder="Who should we interview first, and why?" />
         <button type="submit" className={buttonClass("primary")} disabled={busy || !question.trim()}>
           {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Send size={18} aria-hidden />} Ask

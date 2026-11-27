@@ -10,7 +10,7 @@ from scout.jobs import Job
 from scout.scoring import rank
 
 from .. import state
-from .auth import audit, recruiter
+from .auth import recruiter
 from ..convert import need_job, to_card
 from ..models import ConfirmBody, DraftResult, Flag, JobRow, Ranking
 
@@ -80,23 +80,20 @@ async def draft(request: Request, user: dict = Depends(recruiter("add jobs"))) -
 @router.post("/jobs/confirm")
 def confirm(body: ConfirmBody, user: dict = Depends(recruiter("add or change jobs"))) -> Job:
     job = J.confirm_job(body.draft, confirmed_by=user["username"])     # no title / no must-have: ValueError -> 422
-    audit(user, "job_confirmed", f"job:{job.id}", {"version": job.version})
     return job
 
 
 @router.post("/jobs/{job_id}/close")
 def close(job_id: str, user: dict = Depends(recruiter("close jobs"))) -> Job:
     need_job(job_id)
-    J.close_job(job_id)
-    audit(user, "job_closed", f"job:{job_id}")
+    J.close_job(job_id, actor=user["username"])
     return need_job(job_id)
 
 
 @router.post("/jobs/{job_id}/reopen")
 def reopen(job_id: str, user: dict = Depends(recruiter("reopen jobs"))) -> Job:
     need_job(job_id)
-    J.reopen_job(job_id)
-    audit(user, "job_reopened", f"job:{job_id}")
+    J.reopen_job(job_id, actor=user["username"])
     return need_job(job_id)
 
 

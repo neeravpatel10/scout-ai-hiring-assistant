@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
 const web = path.resolve(import.meta.dirname, "..");
-const project = path.resolve(web, "..");
+const project = process.env.SCOUT_PROJECT_DIR ?? path.resolve(web, ".."); // the Scout folder that holds api/
 const home = path.join(web, ".e2e", "home");
 const secrets = path.join(web, ".e2e", "secrets");
 rmSync(home, { recursive: true, force: true });

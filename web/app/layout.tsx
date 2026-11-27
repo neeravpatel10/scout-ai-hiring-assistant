@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { Providers } from "@/components/providers";
 import { Shell } from "@/components/shell";
 import "./globals.css";
 
@@ -10,12 +11,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full">
-        {/* the path is runtime data under Cache Components: the shell picks login vs app after prerendering */}
-        <Suspense fallback={null}>
-          <Shell>{children}</Shell>
-        </Suspense>
+    // next-themes sets the theme class on <html> before React hydrates
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className="min-h-full">
+        <Providers>
+          {/* the path is runtime data under Cache Components: the shell picks login vs app after prerendering */}
+          <Suspense fallback={null}>
+            <Shell>{children}</Shell>
+          </Suspense>
+        </Providers>
       </body>
     </html>
   );

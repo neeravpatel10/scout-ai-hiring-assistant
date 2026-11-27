@@ -18,6 +18,7 @@ Environment variables (all optional; put them in .env):
 """
 import logging
 import os
+import warnings
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
 logging.getLogger("google_genai.models").setLevel(logging.ERROR)
 logging.getLogger("pypdf").setLevel(logging.ERROR)       # broken PDFs are reported by the reader, not logged
+warnings.filterwarnings("ignore", message=".*uses fixed sampling defaults.*")   # Gemini 3 ignores temperature=0: fine
 
 DATA = Path(os.getenv("SCOUT_DATA", ROOT / "data" / "tiffin_trail"))
 SECRETS = Path(os.getenv("SCOUT_SECRETS", ROOT))
@@ -85,19 +87,14 @@ def _counter():
 
 
 def make_llm(live: bool = False):
-    """The chat model: Gemini by default, the local Llama with SCOUT_MODEL=ollama, a fake with SCOUT_MODEL=fake.
-    live=True (a real person's application): the local Llama, unless SCOUT_LIVE_MODEL=gemini was chosen."""
+    """The chat model for sample text, or (live=True) for a real person's application. Which provider and model is
+    the Models page's config (scout/providers.py, defaults from SCOUT_MODEL / SCOUT_LIVE_MODEL); SCOUT_MODEL=fake
+    forces the fake model everywhere."""
+    from . import providers
     if BACKEND == "fake":
         from .fakes import FakeLLM
         return FakeLLM()
-    if BACKEND == "ollama" or (live and LIVE_MODEL != "gemini"):
-        from langchain_ollama import ChatOllama
-        return ChatOllama(model="llama3.1:8b", temperature=0, num_ctx=NUM_CTX, callbacks=[_counter()],
-                          client_kwargs={"timeout": 300})   # a hung Ollama becomes an error, not a request that never ends
-    from langchain_core.rate_limiters import InMemoryRateLimiter
-    from langchain_google_genai import ChatGoogleGenerativeAI
-    return ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", timeout=60, max_retries=2, callbacks=[_counter()],
-                                  rate_limiter=InMemoryRateLimiter(requests_per_second=0.2))   # 12/min: under the free tier's 15
+    return providers.chat_model(providers.config()["chat"]["live" if live else "sample"])
 
 
 class OllamaEmbedClient:
@@ -114,14 +111,12 @@ class OllamaEmbedClient:
 
 
 def embed_client(live: bool = False):
-    """(client, embedding model name) for the handbook search and the resume store. live=True: local, like make_llm."""
+    """(client, embedding model name) for the handbook search and the resume store, from the same config."""
+    from . import providers
     if BACKEND == "fake":
         from .fakes import FakeEmbed
         return FakeEmbed(), "fake"
-    if BACKEND == "ollama" or (live and LIVE_MODEL != "gemini"):
-        return OllamaEmbedClient(), "nomic-embed-text"
-    from google import genai
-    return genai.Client(), "gemini-embedding-001"
+    return providers.embed_client(providers.config()["embed"]["live" if live else "sample"])
 
 
 # ---------------- the privacy rule: a real person's text only ever goes to a local model ----------------
@@ -147,10 +142,17 @@ def any_live() -> bool:
     return any(a.get("source") in LIVE_SOURCES for a in storage.load_index())
 
 
+def _opted_in(model) -> bool:
+    """A person accepted (Models page, audited) that live resumes go to this model's cloud provider."""
+    from . import providers
+    return providers.live_cloud_allowed(model)
+
+
 def assert_cloud_ok(app_ids, model=None) -> None:
     """The guard, called right before every model call that carries application text: raises PrivacyError if any of
     app_ids is live and the model is not local (unless SCOUT_LIVE_MODEL=gemini was chosen explicitly)."""
-    if (model is not None and is_local(model)) or LIVE_MODEL == "gemini":
+    if (model is not None and is_local(model)) or LIVE_MODEL == "gemini" or (
+            model is not None and _opted_in(model)):
         return
     if live := live_ids(app_ids):
         raise PrivacyError(f"live application(s) {sorted(live)} may only go to a local model, not {type(model).__name__}")

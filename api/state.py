@@ -44,6 +44,13 @@ def gmail(kind: str):
     return CACHE[("gmail", kind)]
 
 
+def forget_models() -> None:
+    """The model config changed: the next call makes its models again (no restart). Chats hold a model: dropped too."""
+    for k in [k for k in CACHE if k == "store" or (isinstance(k, tuple) and k[0] == "llm")]:
+        CACHE.pop(k, None)
+    SESSIONS.clear()
+
+
 def forget_gmail() -> None:
     """A new or removed token: the next Gmail call builds its service again from the files."""
     for key in [k for k in CACHE if isinstance(k, tuple) and k[0] == "gmail"] + ["gmail_address"]:

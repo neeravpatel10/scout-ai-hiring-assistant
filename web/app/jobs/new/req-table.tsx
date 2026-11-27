@@ -3,7 +3,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { buttonClass } from "@/components/action";
 import type { Flag, Requirement } from "@/lib/types";
 
-const CELL = "w-full rounded-md border border-slate-300 bg-white px-2 py-1.5";
+const CELL = "w-full rounded-md border border-input bg-card px-2 py-1.5";
 const KINDS = ["skill", "experience", "education", "language", "other"];
 
 export function blankReq(n: number): Requirement {
@@ -18,7 +18,7 @@ export function ReqTable({ rows, flags, onChange }: { rows: Requirement[]; flags
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left" aria-label="Requirements">
-        <thead className="text-sm text-muted">
+        <thead className="text-sm text-muted-foreground">
           <tr>
             <th className="py-2 pr-2">Requirement</th><th className="pr-2">Must</th><th className="pr-2">Weight</th>
             <th className="pr-2">Kind</th><th className="pr-2">Synonyms (comma-separated)</th><th className="pr-2">Flags</th><th><span className="sr-only">Delete</span></th>
@@ -28,13 +28,13 @@ export function ReqTable({ rows, flags, onChange }: { rows: Requirement[]; flags
           {rows.map((r, i) => {
             const mine = flags.filter((f) => f.req_id === r.id);
             return (
-              <tr key={r.id || i} className="border-t border-line align-top">
+              <tr key={r.id || i} className="border-t border-border align-top">
                 <td className="min-w-72 py-2 pr-2">
                   <input aria-label={`Requirement ${i + 1}`} className={CELL} value={r.text} onChange={(e) => set(i, { text: e.target.value })} />
-                  {r.jd_quote && <div className="mt-1 text-sm text-muted italic">JD: “{r.jd_quote}”</div>}
+                  {r.jd_quote && <div className="mt-1 text-sm text-muted-foreground italic">JD: “{r.jd_quote}”</div>}
                 </td>
                 <td className="py-3 pr-2 text-center">
-                  <input type="checkbox" aria-label={`Must-have ${i + 1}`} className="size-5 accent-accent" checked={r.must} onChange={(e) => set(i, { must: e.target.checked })} />
+                  <input type="checkbox" aria-label={`Must-have ${i + 1}`} className="size-5 accent-primary" checked={r.must} onChange={(e) => set(i, { must: e.target.checked })} />
                 </td>
                 <td className="py-2 pr-2">
                   <select aria-label={`Weight ${i + 1}`} className={CELL} value={r.weight} onChange={(e) => set(i, { weight: Number(e.target.value) })}>
@@ -56,7 +56,7 @@ export function ReqTable({ rows, flags, onChange }: { rows: Requirement[]; flags
                   ))}
                 </td>
                 <td className="py-2">
-                  <button type="button" aria-label={`Delete requirement ${i + 1}`} className="rounded-md p-2 text-slate-500 hover:bg-red-50 hover:text-red-700"
+                  <button type="button" aria-label={`Delete requirement ${i + 1}`} className="rounded-md p-2 text-muted-foreground hover:bg-red-50 hover:text-red-700"
                     onClick={() => onChange(rows.filter((_, k) => k !== i))}>
                     <Trash2 size={18} aria-hidden />
                   </button>

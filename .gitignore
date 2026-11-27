@@ -19,3 +19,6 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Model API keys saved from the Models page
+scout_keys.json

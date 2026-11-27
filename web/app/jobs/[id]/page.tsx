@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Loading } from "@/components/ui";
+import { Loading } from "@/components/common";
 import { RankingView } from "./ranking-view";
 
 // Params are runtime data under Cache Components: read them inside Suspense (Next.js 16 dynamic-routes docs).

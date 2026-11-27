@@ -1,7 +1,7 @@
 "use client";
 import { Async } from "@/components/action";
 import { FunnelBar } from "@/components/funnel";
-import { Empty, PageTitle, Panel } from "@/components/ui";
+import { Empty, PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/use-api";
 
@@ -21,7 +21,7 @@ export default function Audit() {
             <ul className="grid gap-6 md:grid-cols-2">
               {rows.map((j) => (
                 <li key={j.id}>
-                  <div className="mb-2 font-semibold">{j.title} <span className="font-normal text-muted">({j.applicants} applicants)</span></div>
+                  <div className="mb-2 font-semibold">{j.title} <span className="font-normal text-muted-foreground">({j.applicants} applicants)</span></div>
                   <FunnelBar jobId={j.id} big />
                 </li>
               ))}
@@ -34,18 +34,18 @@ export default function Audit() {
           {(rows) => rows.length ? (
             <div className="max-h-[36rem] overflow-auto">
               <table className="w-full text-left" aria-label="Audit log">
-                <thead className="sticky top-0 bg-white text-sm text-muted">
+                <thead className="sticky top-0 bg-card text-sm text-muted-foreground">
                   <tr><th className="py-2 pr-4">#</th><th className="pr-4">When</th><th className="pr-4">Who</th><th className="pr-4">Action</th><th className="pr-4">On</th><th>Detail</th></tr>
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.id} className="border-t border-line">
-                      <td className="py-1.5 pr-4 tabular-nums text-muted">{r.id}</td>
+                    <tr key={r.id} className="border-t border-border">
+                      <td className="py-1.5 pr-4 tabular-nums text-muted-foreground">{r.id}</td>
                       <td className="pr-4 tabular-nums whitespace-nowrap">{r.at}</td>
                       <td className="pr-4">{r.actor}</td>
                       <td className="pr-4 font-medium">{r.action}</td>
                       <td className="pr-4 font-mono text-sm">{r.entity}</td>
-                      <td className="text-sm text-muted">{detail(r.detail)}</td>
+                      <td className="text-sm text-muted-foreground">{detail(r.detail)}</td>
                     </tr>
                   ))}
                 </tbody>

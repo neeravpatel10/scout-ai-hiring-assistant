@@ -97,6 +97,26 @@ export const api = {
   exportUrl: (jobId: string, ext: "csv" | "md") => `${API_URL}/export/${enc(jobId)}.${ext}`,
   audit: (limit = 200) => get<T.AuditRow[]>(`/audit?limit=${limit}`),
 
+  providers: () => get<T.Provider[]>("/models/providers"),
+  modelConfig: () => get<T.ModelConfig>("/models/config"),
+  saveModelConfig: (chat: T.SlotPair, embed: T.SlotPair, accept_live_cloud: boolean) =>
+    send<T.ModelConfig>("PUT", "/models/config", { chat, embed, accept_live_cloud }),
+  saveKey: (provider: string, key: string) => send<T.KeyStatus>("PUT", `/models/keys/${enc(provider)}`, { key }),
+  deleteKey: (provider: string) => send<T.KeyStatus>("DELETE", `/models/keys/${enc(provider)}`),
+  testModel: (body: { provider: string; model: string; kind: "chat" | "embed"; key?: string; base_url?: string | null }) =>
+    post<T.TestResult>("/models/test", body),
+  ollamaModels: () => get<T.OllamaList>("/models/ollama"),
+
+  templates: () => get<T.Template[]>("/templates"),
+  saveTemplate: (kind: string, subject: string, body: string) => send<T.Template>("PUT", `/templates/${enc(kind)}`, { subject, body }),
+  previewTemplate: (kind: string, subject: string, body: string) => post<T.Preview>(`/templates/${enc(kind)}/preview`, { subject, body }),
+  resetTemplate: (kind: string) => post<T.Template>(`/templates/${enc(kind)}/reset`),
+
+  biasPairs: () => get<T.PairsInfo>("/bias/pairs"),
+  biasRun: (job_id: string, app_ids: string[], pairs: string[]) => post<T.BiasRun>("/bias/run", { job_id, app_ids, pairs }),
+  biasRuns: () => get<T.BiasRun[]>("/bias/runs"),
+  biasRunOne: (id: string) => get<T.BiasRun>(`/bias/runs/${enc(id)}`),
+
   gmailStatus: () => get<T.GmailStatus>("/gmail/status"),
   gmailCredentials: (file: File) => {
     const form = new FormData();

@@ -22,7 +22,7 @@ from fastapi.responses import JSONResponse  # noqa: E402
 from scout.guardrails import redact_contacts  # noqa: E402
 
 from . import state  # noqa: E402
-from .routers import auth, gmail, inbox, jobs, ops, people  # noqa: E402
+from .routers import auth, bias, gmail, inbox, jobs, models, ops, people, templates  # noqa: E402
 
 ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]     # people type either
 
@@ -56,7 +56,7 @@ async def lifespan(app):
     state.stop()                    # the watcher thread ends with the server
 
 
-app = FastAPI(title="Scout API", version="3.0", default_response_class=RedactedJSON, lifespan=lifespan)
+app = FastAPI(title="Scout API", version="4.0", default_response_class=RedactedJSON, lifespan=lifespan)
 
 
 @app.exception_handler(ValueError)
@@ -80,7 +80,8 @@ async def json_500(request: Request, call_next):
 
 
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["*"], allow_headers=["*"])
-for router in (jobs.router, inbox.router, people.router, ops.router, gmail.router):
+for router in (jobs.router, inbox.router, people.router, ops.router, gmail.router, models.router, templates.router,
+               bias.router):
     app.include_router(router, prefix="/api", dependencies=[Depends(auth.signed_in)])
 app.include_router(auth.router, prefix="/api")
 

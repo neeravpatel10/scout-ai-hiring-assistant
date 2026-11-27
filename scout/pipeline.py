@@ -145,7 +145,7 @@ def audit_log(limit: int = 200) -> list[dict]:
 
 
 # ---------------- erasure ----------------
-def erase_candidate(candidate_id: str) -> dict:
+def erase_candidate(candidate_id: str, actor: str = "recruiter") -> dict:
     """Delete a person everywhere: their rows (cascade), the saved emails and resumes, LaTeX profiles, outbox copies,
     the exports (they name people; rebuilt in one click) and their vectors in the resume store.
     Message ids stay in `seen` (opaque ids), so the same email is not taken in again. The audit log keeps one row
@@ -172,7 +172,7 @@ def erase_candidate(candidate_id: str) -> dict:
     with transaction() as db:
         db.execute("DELETE FROM candidates WHERE id = ?", (candidate_id,))   # cascades to applications and below
         _audit(db, "candidate_erased", f"candidate:{candidate_id}",
-               {"applications": app_ids, "files": files, "store": store == "deleted"}, "recruiter")
+               {"applications": app_ids, "files": files, "store": store == "deleted"}, actor)
     return {"candidate": candidate_id, "applications": app_ids, "files": files, "store": store}
 
 

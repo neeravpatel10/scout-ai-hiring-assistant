@@ -19,7 +19,10 @@ router = APIRouter(tags=["ops"])
 
 @router.get("/settings")
 def settings() -> Settings:
-    return Settings(company=S.COMPANY, model=S.MODEL_NAME, live_model=S.LIVE_MODEL_NAME,
+    from scout import providers
+    cfg = providers.config()["chat"]
+    name = lambda slot: "fake" if S.BACKEND == "fake" else slot["model"]
+    return Settings(company=S.COMPANY, model=name(cfg["sample"]), live_model=name(cfg["live"]),
                     send_mode=S.SEND_MODE, blind=S.BLIND, poll_seconds=S.POLL_SECONDS, tag=S.TAG,
                     recruiter=S.RECRUITER)
 

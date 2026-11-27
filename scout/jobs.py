@@ -230,10 +230,10 @@ def check_draft(draft: JobDraft, source_text: str = "") -> list[dict]:
     return flags
 
 
-def _audit(action: str, job: Job) -> None:
+def _audit(action: str, job: Job, actor: str = "scout") -> None:
     try:                                   # shortcut: no audit row when pipeline.py is missing or fails; never blocks
         from . import pipeline
-        pipeline.audit(action, f"job:{job.id}", {"version": job.version})
+        pipeline.audit(action, f"job:{job.id}", {"version": job.version}, actor=actor)
     except Exception:
         pass
 
@@ -268,7 +268,7 @@ def confirm_job(draft_or_job: JobDraft, confirmed_by: str = "recruiter") -> Job:
         "created_at": prev.created_at if prev and prev.created_at else now})
     job.text = _render(job)
     _save(job)
-    _audit("job_confirmed", job)
+    _audit("job_confirmed", job, actor=confirmed_by)       # the person who confirmed it
     return job
 
 
@@ -281,21 +281,21 @@ def add_job(title: str, must_haves: list[str], nice_to_haves: list[str] | None =
     return confirm_job(JobDraft(title=title.strip(), description=about.strip(), requirements=reqs), S.RECRUITER)
 
 
-def _set_status(job_id: str, status: str, action: str) -> None:
+def _set_status(job_id: str, status: str, action: str, actor: str) -> None:
     if (job := get_job(job_id)) is None:
         raise KeyError(f"no job {job_id!r}")
     job = job.model_copy(update={"status": status})
     _save(job)
-    _audit(action, job)
+    _audit(action, job, actor)
 
 
-def close_job(job_id: str) -> None:
+def close_job(job_id: str, actor: str = "scout") -> None:
     """Stop taking applications: intake and find_job no longer see it; its applications and scores stay."""
-    _set_status(job_id, "closed", "job_closed")
+    _set_status(job_id, "closed", "job_closed", actor)
 
 
-def reopen_job(job_id: str) -> None:
-    _set_status(job_id, "open", "job_reopened")
+def reopen_job(job_id: str, actor: str = "scout") -> None:
+    _set_status(job_id, "open", "job_reopened", actor)
 
 
 def is_stale(job_id: str, evaluated_version: int) -> bool:

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Loading } from "@/components/ui";
+import { Loading } from "@/components/common";
 import { ProfileView } from "./profile-view";
 
 export default function ApplicationPage({ params }: PageProps<"/applications/[id]">) {

@@ -1,10 +1,17 @@
 "use client";
-import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, Compass, Download, Inbox, LayoutDashboard, Mail, MailCheck, MessagesSquare, ScrollText } from "lucide-react";
+import {
+  Bot, Briefcase, Compass, Download, FileText, Inbox, LayoutDashboard, Mail, MailCheck, MessagesSquare, Scale, ScrollText,
+} from "lucide-react";
+import {
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
+  SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail,
+} from "@/components/ui/sidebar";
+import { useIsRecruiter } from "@/lib/auth";
 
-const NAV = [
+type Item = { href: string; label: string; icon: typeof Inbox; recruiter?: boolean };
+const WORK: Item[] = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/inbox", label: "Inbox", icon: Inbox },
   { href: "/jobs", label: "Jobs", icon: Briefcase },
@@ -12,47 +19,62 @@ const NAV = [
   { href: "/approvals", label: "Approvals", icon: MailCheck },
   { href: "/export", label: "Export", icon: Download },
   { href: "/audit", label: "Audit", icon: ScrollText },
+  { href: "/bias", label: "Bias check", icon: Scale, recruiter: true },
+];
+const SETTINGS: Item[] = [
+  { href: "/settings/models", label: "Models & keys", icon: Bot, recruiter: true },
+  { href: "/settings/templates", label: "Email templates", icon: FileText, recruiter: true },
   { href: "/settings/gmail", label: "Gmail", icon: Mail },
 ];
+export const PAGES = [...WORK, ...SETTINGS];
 
-function Links({ path }: { path: string | null }) {
-  const active = (href: string) => path !== null && (href === "/" ? path === "/" : path.startsWith(href));
+function Group({ label, items, path }: { label: string; items: Item[]; path: string }) {
+  const recruiter = useIsRecruiter();
+  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
-    <ul className="flex flex-col gap-1">
-      {NAV.map(({ href, label, icon: Icon }) => (
-        <li key={href}>
-          <Link
-            href={href}
-            aria-current={active(href) ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition ${
-              active(href) ? "bg-accent-soft text-accent" : "text-slate-700 hover:bg-slate-100"
-            }`}
-          >
-            <Icon size={20} aria-hidden /> {label}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <SidebarGroup>
+      <SidebarGroupLabel className="text-sm">{label}</SidebarGroupLabel>
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {items.filter((i) => recruiter || !i.recruiter).map(({ href, label, icon: Icon }) => (
+            <SidebarMenuItem key={href}>
+              <SidebarMenuButton asChild isActive={active(href)} tooltip={label} size="lg" className="text-base">
+                <Link href={href} aria-current={active(href) ? "page" : undefined}>
+                  <Icon aria-hidden /> <span>{label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
   );
 }
 
-// The path is runtime data under Cache Components: the links prerender without a highlight, then it streams in.
-function ActiveLinks() {
-  return <Links path={usePathname()} />;
-}
-
-export function Sidebar() {
+/** The collapsible main navigation (Ctrl/⌘+B, or the button in the header). Recruiter-only pages are hidden for others. */
+export function AppSidebar() {
+  const path = usePathname();
   return (
-    <nav aria-label="Main" className="sticky top-0 flex h-screen w-60 flex-col px-3 py-5">
-      <Link href="/" className="mb-6 flex items-center gap-2 px-3 text-2xl font-bold tracking-tight">
-        <Compass className="text-accent" size={28} aria-hidden /> Scout
-      </Link>
-      <Suspense fallback={<Links path={null} />}>
-        <ActiveLinks />
-      </Suspense>
-      <p className="mt-auto px-3 text-sm leading-snug text-muted">
+    <Sidebar collapsible="icon" aria-label="Main">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild size="lg" tooltip="Scout">
+              <Link href="/" className="font-bold tracking-tight">
+                <Compass className="size-7! text-primary" aria-hidden /> <span className="text-2xl">Scout</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <Group label="Hiring" items={WORK} path={path} />
+        <Group label="Settings" items={SETTINGS} path={path} />
+      </SidebarContent>
+      <SidebarFooter className="px-4 pb-4 text-sm leading-snug text-muted-foreground group-data-[collapsible=icon]:hidden">
         Code ranks. The model reads and scores. A person approves every email.
-      </p>
-    </nav>
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
   );
 }

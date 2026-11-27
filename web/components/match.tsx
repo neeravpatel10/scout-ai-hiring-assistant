@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 import type { Breakdown } from "@/lib/types";
-import { Bar } from "./ui";
+import { Bar } from "./common";
 
 export const MATCH_DEFINITION =
   "Match % = points from requirements met WITH a checked quote ÷ all requirement points. Must-haves weigh 3, " +
@@ -17,7 +17,7 @@ export function breakdownText(b: Breakdown): string {
 export function Explained({ label, tip }: { label: string; tip: string }) {
   return (
     <span className="inline-flex cursor-help items-center gap-1" title={tip}>
-      {label} <Info size={15} className="text-muted" aria-label={tip} />
+      {label} <Info size={15} className="text-muted-foreground" aria-label={tip} />
     </span>
   );
 }
@@ -26,7 +26,7 @@ export function MatchCell({ c }: { c: Breakdown & { score: number | null } }) {
   return (
     <div className="min-w-40">
       <Bar value={c.score} max={100} label="Match %" />
-      {c.score !== null && <div className="mt-0.5 text-sm text-muted" data-testid="breakdown">{breakdownText(c)}</div>}
+      {c.score !== null && <div className="mt-0.5 text-sm text-muted-foreground" data-testid="breakdown">{breakdownText(c)}</div>}
     </div>
   );
 }

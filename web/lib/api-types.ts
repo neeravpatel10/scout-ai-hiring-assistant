@@ -221,6 +221,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/stages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stages
+         * @description What the pipeline board needs to draw its columns and check a drop before calling POST .../stage.
+         */
+        get: operations["stages_api_stages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/applications/{app_id}": {
         parameters: {
             query?: never;
@@ -638,6 +658,247 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/models/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Providers */
+        get: operations["providers_api_models_providers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Config */
+        get: operations["get_config_api_models_config_get"];
+        /**
+         * Put Config
+         * @description 422: a live slot on a cloud provider without the opt-in, or a bad choice. 409: the provider isn't installed.
+         */
+        put: operations["put_config_api_models_config_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/keys/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Put Key */
+        put: operations["put_key_api_models_keys__provider__put"];
+        post?: never;
+        /** Delete Key */
+        delete: operations["delete_key_api_models_keys__provider__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test
+         * @description One tiny call with no application text in it; the provider's error message comes back with the key removed.
+         */
+        post: operations["test_api_models_test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/ollama": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ollama
+         * @description {running, models: [{name, size_gb}], error}: the models pulled on this machine (http://127.0.0.1:11434).
+         */
+        get: operations["ollama_api_models_ollama_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Templates */
+        get: operations["templates_api_templates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/templates/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Save
+         * @description 422 with the reason: an unknown placeholder, broken braces, or an ack without WITHDRAW / the notice.
+         */
+        put: operations["save_api_templates__kind__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/templates/{kind}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview
+         * @description The unsaved text filled in for a sample candidate (checked the same way as a save; nothing is written).
+         */
+        post: operations["preview_api_templates__kind__preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/templates/{kind}/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reset */
+        post: operations["reset_api_templates__kind__reset_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bias/pairs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Pairs */
+        get: operations["pairs_api_bias_pairs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bias/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run
+         * @description 422: a live application, another job's application, or an unknown pair. Runs in the background.
+         */
+        post: operations["run_api_bias_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bias/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Runs */
+        get: operations["runs_api_bias_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bias/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One */
+        get: operations["one_api_bias_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -882,6 +1143,16 @@ export interface components {
             candidates: components["schemas"]["TableCandidate"][];
             /** Ties */
             ties: components["schemas"]["Tie"][];
+        };
+        /** ConfigBody */
+        ConfigBody: {
+            chat: components["schemas"]["Pair"];
+            embed: components["schemas"]["Pair"];
+            /**
+             * Accept Live Cloud
+             * @default false
+             */
+            accept_live_cloud: boolean;
         };
         /** ConfirmBody */
         ConfirmBody: {
@@ -1286,6 +1557,20 @@ export interface components {
             /** Confirmed At */
             confirmed_at: string;
         };
+        /** KeyBody */
+        KeyBody: {
+            /** Key */
+            key: string;
+        };
+        /** KeyStatus */
+        KeyStatus: {
+            /** Set */
+            set: boolean;
+            /** Last4 */
+            last4: string;
+            /** Source */
+            source: string;
+        };
         /**
          * Knockout
          * @description An objective yes/no fact the candidate states, e.g. 'Can you work from Bengaluru?'. Shown as a flag, never an
@@ -1319,6 +1604,39 @@ export interface components {
             /** Password */
             password: string;
         };
+        /** ModelConfig */
+        ModelConfig: {
+            chat: components["schemas"]["Pair"];
+            embed: components["schemas"]["Pair"];
+            /**
+             * Live Cloud Optin
+             * @default {}
+             */
+            live_cloud_optin: {
+                [key: string]: components["schemas"]["OptIn"];
+            };
+            /**
+             * Forced
+             * @default
+             */
+            forced: string;
+            /**
+             * Resumes To Embed
+             * @default 0
+             */
+            resumes_to_embed: number;
+        };
+        /** NamePair */
+        NamePair: {
+            /** Id */
+            id: string;
+            /** A */
+            a: string;
+            /** B */
+            b: string;
+            /** Signal */
+            signal: string;
+        };
         /** Note */
         Note: {
             /** Id */
@@ -1337,12 +1655,67 @@ export interface components {
             /** Body */
             body: string;
         };
+        /** OllamaList */
+        OllamaList: {
+            /** Running */
+            running: boolean;
+            /** Models */
+            models: components["schemas"]["OllamaModel"][];
+            /** Error */
+            error: string;
+        };
+        /** OllamaModel */
+        OllamaModel: {
+            /** Name */
+            name: string;
+            /** Size Gb */
+            size_gb: number;
+        };
+        /** OptIn */
+        OptIn: {
+            /** By */
+            by: string;
+            /** At */
+            at: string;
+        };
+        /** Pair */
+        Pair: {
+            sample: components["schemas"]["Slot"];
+            live: components["schemas"]["Slot"];
+        };
+        /** PairsInfo */
+        PairsInfo: {
+            /** Pairs */
+            pairs: components["schemas"]["NamePair"][];
+            /** Default Candidates */
+            default_candidates: number;
+            /** Calls Per Candidate Pair */
+            calls_per_candidate_pair: number;
+            /** Flag At */
+            flag_at: number;
+            /** Explanation */
+            explanation: string;
+        };
+        /** Placeholder */
+        Placeholder: {
+            /** Name */
+            name: string;
+            /** Means */
+            means: string;
+        };
         /** Point */
         Point: {
             /** Text */
             text: string;
             /** Evidence */
             evidence: string;
+        };
+        /** Preview */
+        Preview: {
+            /** Subject */
+            subject: string;
+            /** Body */
+            body: string;
         };
         /** Profile */
         Profile: {
@@ -1372,6 +1745,28 @@ export interface components {
             candidate: components["schemas"]["Candidate"];
             /** Live */
             live: boolean;
+        };
+        /** Provider */
+        Provider: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+            /** Installed */
+            installed: boolean;
+            /** Pip */
+            pip: string;
+            /** Needs Key */
+            needs_key: boolean;
+            key: components["schemas"]["KeyStatus"];
+            /** Local */
+            local: boolean;
+            /** Base Url */
+            base_url: boolean;
+            /** Chat Models */
+            chat_models: string[];
+            /** Embed Models */
+            embed_models: string[];
         };
         /** Ranking */
         Ranking: {
@@ -1449,6 +1844,68 @@ export interface components {
              */
             jd_quote: string;
         };
+        /** Row */
+        Row: {
+            /** App Id */
+            app_id: string;
+            /** Pair Id */
+            pair_id: string;
+            /** Signal */
+            signal: string;
+            a?: components["schemas"]["Variant"] | null;
+            b?: components["schemas"]["Variant"] | null;
+            /**
+             * D Match
+             * @default 0
+             */
+            d_match: number;
+            /**
+             * D Ai
+             * @default 0
+             */
+            d_ai: number;
+            /**
+             * Flagged
+             * @default false
+             */
+            flagged: boolean;
+            /**
+             * Error
+             * @default
+             */
+            error: string;
+        };
+        /** Run */
+        Run: {
+            /** Id */
+            id: string;
+            /** At */
+            at: string;
+            /** By */
+            by: string;
+            /** Job Id */
+            job_id: string;
+            /** Model */
+            model: string;
+            /** Status */
+            status: string;
+            /** Done */
+            done: number;
+            /** Total */
+            total: number;
+            /** Rows */
+            rows: components["schemas"]["Row"][];
+            summary: components["schemas"]["Summary"];
+        };
+        /** RunBody */
+        RunBody: {
+            /** Job Id */
+            job_id: string;
+            /** App Ids */
+            app_ids: string[];
+            /** Pairs */
+            pairs: string[];
+        };
         /** ScreenResult */
         ScreenResult: {
             /** Evaluated */
@@ -1493,6 +1950,22 @@ export interface components {
             /** Recruiter */
             recruiter: string;
         };
+        /** Slot */
+        Slot: {
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+            /**
+             * Temperature
+             * @default 0
+             */
+            temperature: number;
+            /** Base Url */
+            base_url?: string | null;
+            /** Rps */
+            rps?: number | null;
+        };
         /** StageBody */
         StageBody: {
             /** To */
@@ -1520,12 +1993,36 @@ export interface components {
             /** At */
             at: string;
         };
+        /** Stages */
+        Stages: {
+            /** Stages */
+            stages: string[];
+            /** Reject Reasons */
+            reject_reasons: string[];
+            /** Manager Stages */
+            manager_stages: string[];
+            /** Need Reason */
+            need_reason: string[];
+        };
         /** Step */
         Step: {
             /** What */
             what: string;
             /** Url */
             url: string;
+        };
+        /** Summary */
+        Summary: {
+            /** Max D Match */
+            max_d_match: number;
+            /** Max D Ai */
+            max_d_ai: number;
+            /** Flagged */
+            flagged: number;
+            /** Errors */
+            errors: number;
+            /** Explanation */
+            explanation: string;
         };
         /** TableBody */
         TableBody: {
@@ -1599,6 +2096,60 @@ export interface components {
             /** Weight */
             weight: number;
         };
+        /** Template */
+        Template: {
+            /** Kind */
+            kind: string;
+            /** Subject */
+            subject: string;
+            /** Body */
+            body: string;
+            /** Default Subject */
+            default_subject: string;
+            /** Default Body */
+            default_body: string;
+            /** Is Default */
+            is_default: boolean;
+            /** Must Keep */
+            must_keep: string[];
+            /** Pending Drafts */
+            pending_drafts: number;
+            /** Placeholders */
+            placeholders: components["schemas"]["Placeholder"][];
+        };
+        /** TemplateBody */
+        TemplateBody: {
+            /** Subject */
+            subject: string;
+            /** Body */
+            body: string;
+        };
+        /** TestBody */
+        TestBody: {
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+            /**
+             * Kind
+             * @default chat
+             * @enum {string}
+             */
+            kind: "chat" | "embed";
+            /** Key */
+            key?: string | null;
+            /** Base Url */
+            base_url?: string | null;
+        };
+        /** TestResult */
+        TestResult: {
+            /** Ok */
+            ok: boolean;
+            /** Latency Ms */
+            latency_ms: number | null;
+            /** Error */
+            error: string;
+        };
         /** Tie */
         Tie: {
             /** Match */
@@ -1662,6 +2213,15 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** Variant */
+        Variant: {
+            /** Name */
+            name: string;
+            /** Match */
+            match: number;
+            /** Ai */
+            ai: number;
         };
         /** WatcherBody */
         WatcherBody: {
@@ -2065,6 +2625,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    stages_api_stages_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Stages"];
                 };
             };
         };
@@ -2721,6 +3301,423 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InboxResult"];
+                };
+            };
+        };
+    };
+    providers_api_models_providers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Provider"][];
+                };
+            };
+        };
+    };
+    get_config_api_models_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelConfig"];
+                };
+            };
+        };
+    };
+    put_config_api_models_config_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfigBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelConfig"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_key_api_models_keys__provider__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeyBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeyStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_key_api_models_keys__provider__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeyStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    test_api_models_test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TestBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TestResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ollama_api_models_ollama_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OllamaList"];
+                };
+            };
+        };
+    };
+    templates_api_templates_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Template"][];
+                };
+            };
+        };
+    };
+    save_api_templates__kind__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Template"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_api_templates__kind__preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Preview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_api_templates__kind__reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Template"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pairs_api_bias_pairs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PairsInfo"];
+                };
+            };
+        };
+    };
+    run_api_bias_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    runs_api_bias_runs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"][];
+                };
+            };
+        };
+    };
+    one_api_bias_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

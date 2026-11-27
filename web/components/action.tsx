@@ -1,9 +1,12 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { RECRUITER_ONLY, useIsRecruiter } from "@/lib/auth";
 import { message } from "@/lib/use-api";
-import { ErrorBox, Loading } from "./ui";
+import { ErrorBox, Loading } from "./common";
 
 type Query<R> = { data?: R; error?: string; loading: boolean; reload: () => void };
 
@@ -18,15 +21,12 @@ export function Async<R>({ q, what, children }: { q: Query<R>; what?: string; ch
   );
 }
 
-const STYLES = {
-  primary: "bg-accent text-white hover:bg-indigo-700 border-accent",
-  secondary: "bg-white text-ink hover:bg-slate-50 border-slate-300",
-  danger: "bg-red-600 text-white hover:bg-red-700 border-red-600",
-};
-export type Variant = keyof typeof STYLES;
+const VARIANT = { primary: "default", secondary: "outline", danger: "destructive" } as const;
+export type Variant = keyof typeof VARIANT;
 
+/** shadcn/ui's button, one size up for the projector (18px base). */
 export function buttonClass(variant: Variant = "secondary") {
-  return `inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 font-medium shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${STYLES[variant]}`;
+  return cn(buttonVariants({ variant: VARIANT[variant], size: "lg" }), "h-10 gap-2 px-4 text-base");
 }
 
 /** A button that runs an API call: a spinner while it runs, the API's error text if it fails, an optional result line. */
@@ -59,14 +59,23 @@ export function ActionButton({ label, busyLabel, run, variant = "secondary", dis
     }
   }
 
+  const button = (
+    <button type="button" className={buttonClass(variant)} onClick={click} disabled={disabled || busy || locked}>
+      {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : icon}
+      {busy && busyLabel ? busyLabel : label}
+    </button>
+  );
   return (
-    <span className="inline-flex flex-col gap-1" title={locked ? RECRUITER_ONLY : undefined}>
-      <button type="button" className={buttonClass(variant)} onClick={click} disabled={disabled || busy || locked}>
-        {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : icon}
-        {busy && busyLabel ? busyLabel : label}
-      </button>
+    <span className="inline-flex flex-col gap-1">
+      {locked ? (
+        <Tooltip>
+          {/* a disabled button gets no pointer events: the tooltip hangs on its wrapper */}
+          <TooltipTrigger asChild><span tabIndex={0} title={RECRUITER_ONLY}>{button}</span></TooltipTrigger>
+          <TooltipContent>{RECRUITER_ONLY}</TooltipContent>
+        </Tooltip>
+      ) : button}
       {result && (
-        <span role={result.ok ? "status" : "alert"} className={`max-w-md text-sm ${result.ok ? "text-emerald-700" : "text-red-700"}`}>
+        <span role={result.ok ? "status" : "alert"} className={`max-w-md text-sm ${result.ok ? "text-success" : "text-destructive"}`}>
           {result.text}
         </span>
       )}
@@ -77,5 +86,5 @@ export function ActionButton({ label, busyLabel, run, variant = "secondary", dis
 /** A page-level result line that outlives the button that caused it (an approved draft leaves the list). */
 export function Flash({ text }: { text?: string }) {
   if (!text) return null;
-  return <p role="status" className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900">{text}</p>;
+  return <p role="status" className="mb-4 rounded-lg border border-success/30 bg-success/10 px-4 py-3">{text}</p>;
 }

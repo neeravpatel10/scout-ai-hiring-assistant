@@ -29,8 +29,17 @@ evaluations saved in `tests/fixtures/`.*
   - risk and reward (0-10, with a reason);
   - three interview questions.
 - **Blind by default.** The model sees `A-07`, never the name, college or personal details.
-- **A recruiter's web app.** Overview, inbox, jobs, ranking, candidate profile (stages, notes, emails), compare
-  chat, approvals, export, audit log and Gmail settings.
+- **A recruiter's web app** (Next.js + shadcn/ui, light and dark):
+  - overview, inbox, jobs, ranking, a **pipeline board** (drag candidates between stages), candidate profile
+    (stages, notes, emails), compare (side-by-side table + grounded chat), approvals, export, audit log;
+  - **Ctrl/⌘+K** jumps to any candidate, job or page;
+  - **logins** with two roles (recruiter, hiring manager).
+- **Bring your own model.** Settings → Models: pick the provider and model for sample data and for live resumes
+  (Gemini, OpenAI, Anthropic, Groq, Mistral, or local Ollama, through LangChain's `init_chat_model`), paste your own
+  API key (stored only on this machine, never shown again) and test the connection.
+- **Email templates** you can edit in the app (Settings → Templates), with a live preview.
+- **A bias check.** The name-swap test: the same resume with names that differ only in gender or region signal,
+  scored again, and any difference of 5 points or more flagged.
 - **Approvals.** Invites, rejections and resend requests come from templates and wait for **Approve / Reject**.
 - **Privacy built in.**
   - Live applications stay on local models.
@@ -123,7 +132,7 @@ Example (Data Analyst: 3 must-haves × 3 + 2 nice-to-haves × 1 = 11): all must-
 
 | Path | What it holds |
 |---|---|
-| `web/` | the web app: Next.js 16 (App Router), TypeScript, Tailwind CSS 4; 11 pages; Playwright e2e tests (`web/tests/`) |
+| `web/` | the web app: Next.js 16 (App Router), TypeScript, Tailwind CSS 4, shadcn/ui; 15 pages; Playwright e2e tests (`web/tests/`); `web/CREDITS.md` lists every UI component and licence |
 | `api/` | the FastAPI backend: `main.py` (CORS, redaction of every response), `routers/` (inbox, jobs, people, ops, gmail), `models*.py`, `convert.py`, `state.py` |
 | `start.ps1`, `start.sh` | start the API and the web app together; Ctrl+C stops both |
 | `cli.py` | every feature from the terminal |
@@ -137,6 +146,9 @@ Example (Data Analyst: 3 must-haves × 3 + 2 nice-to-haves × 1 = 11): all must-
 | `scout/scoring.py` | `Evaluation`, blind mode, quote checks, the Match % (and its breakdown), the ranking |
 | `scout/compare.py` | the side-by-side table (code), rank and "what's missing" answers (code, 0 calls), the chat grounded on the table with every quote checked |
 | `scout/auth.py` | demo logins, roles (recruiter / hiring manager), sessions |
+| `scout/providers.py` | the model providers, the two-slot config, API keys (`scout_keys.json`), test connection |
+| `scout/bias.py` | the name-swap bias check (stored runs) |
+| `requirements-providers.txt` | optional provider packages (OpenAI, Anthropic, Groq, Mistral) |
 | `scout/export.py` | shortlist CSV + Markdown per job |
 | `scout/guardrails.py` | data wrapping, contact redaction, email templates, drafts, Approve/Reject, sending |
 | `scout/storage.py` | every read and write: SQLite `workspace/scout.db` |
@@ -251,6 +263,25 @@ restart the API. Set `SCOUT_DEMO_LOGINS=0` to hide the one-click buttons (always
 ones: the buttons show them). Passwords are stored only as salted scrypt hashes; sessions last 8 hours. The web app
 calls the API on its own origin (`/api`, rewritten by Next.js), so the session cookie is httpOnly and same-site.
 
+## Bring your own model
+
+Settings → Models (recruiter only) has four slots: chat and embeddings, each for **sample data** and for **live
+resumes**.
+
+- **Providers:** `google_genai` (Gemini), `openai` (and any OpenAI-compatible `base_url`, e.g. OpenRouter),
+  `anthropic`, `groq`, `mistralai`, `ollama` (local). Scout calls LangChain's `init_chat_model` / `init_embeddings`,
+  so a provider is one setting.
+- **Packages:** Gemini and Ollama are in `requirements.txt`. The others are optional:
+  `pip install -r requirements-providers.txt` (versions checked against this project's pins). The page says which
+  ones are missing.
+- **Keys:** paste a key per provider. It is saved only in `scout_keys.json` next to the project (gitignored) and is
+  never sent back to the browser (only its last 4 characters). An environment variable with the provider's usual
+  name wins if set. "Test connection" makes one tiny call.
+- **Live resumes stay local** (Ollama) unless a recruiter ticks "I accept that real applicants' resumes are sent to
+  <provider>". The opt-in is stored with who and when, and audited; the privacy guard enforces it.
+- A change takes effect at once (no restart). Changing the embedding model rebuilds the resume search on the next
+  screen; the page shows how many resumes that is.
+
 ## Tests and results
 
 **Python** (`python -m pytest -q`): no network and no model. A fake Gmail (read and send), a fake embedder and
@@ -259,10 +290,12 @@ scripted models stand in for the real ones; everything else is the real code.
 | File | Tests | What they prove |
 |---|---|---|
 | `tests/test_offline.py` | 33 | See the list below. |
-| `tests/test_api.py` | 13 | the API with the fake model: jobs, draft → confirm, screen, ranking, profile, stages, approve, erase, export, the watcher, Gmail connect; CORS only for the web app; redaction keeps ids |
+| `tests/test_api.py` | 18 | the API with the fake model: jobs, draft → confirm, screen, ranking, profile, stages, approve, erase, export, the watcher, Gmail connect; CORS only for the web app; redaction keeps ids |
 | `tests/test_privacy.py` | 11 | live applications never reach a cloud model (chat, embeddings, handbook search); `is_local` fails closed |
 | `tests/test_storage.py` | 14 | SQLite: dedupe by normalised email, stage history, redacted notes, an audit log with no names, erase, funnel, two writers |
 | `tests/test_jobs.py` | 8 | invented JD quotes and age / native-speaker / IIT requirements flagged; confirm, version, close |
+| `tests/test_auth.py` | 6 | logins, roles (401 / 403), sessions, the audit actor |
+| `tests/test_v4.py` | 11 | model config and keys (a key never appears in any response or log), the live opt-in, templates, the bias check, roles |
 
 What `tests/test_offline.py` covers:
 - **Nine kinds of mail:** PDF, Word, scanned PDF, Word table, old `.doc`, untagged, broken PDF, broken Word, and a
@@ -276,9 +309,15 @@ What `tests/test_offline.py` covers:
 - **The rest:** the acknowledgement; WITHDRAW; purge; templates; closed jobs; `add-job`.
 
 **Web** (in `web/`): `npm run lint`, `npm run typecheck` and `npm run build` pass, and `npm run test:e2e`
-(Playwright, against the API with `SCOUT_MODEL=fake`) passes 15/15.
+(Playwright, against the API with `SCOUT_MODEL=fake`) passes 30/30: every page loads with no console error and no
+full email or phone, logins and roles, Match %, compare, approvals, the board's drag and drop, Ctrl+K, templates,
+models and the bias check.
 
-Result on 2026-11-27 (Windows 11, Python 3.13): **79 Python tests passed**, plus the web checks above.
+Result on 2026-11-27 (Windows 11, Python 3.13): **101 Python tests passed**, plus the web checks above.
+
+**Bias check, live** (Gemini, Data Analyst, 2 candidates × 2 name pairs): the Match % and the AI's own estimate did
+not move with the name in the 3 pairs measured (a 4th call failed with a temporary Gemini 503). A very small sample:
+run it again on your own model before relying on it.
 
 **Live runs on the sample data** (gemini-3.5-flash-lite, 2026-11-27):
 

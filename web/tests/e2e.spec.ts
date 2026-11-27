@@ -6,7 +6,7 @@ test.beforeAll(async ({ request }) => seed(request));
 test.beforeEach(async ({ page }) => login(page, "Recruiter"));
 
 const PAGES = ["/", "/inbox", "/jobs", "/jobs/new", "/jobs/data_analyst", "/applications/A-01", "/compare",
-  "/approvals", "/export", "/audit", "/settings/gmail"];
+  "/approvals", "/export", "/audit", "/settings/gmail", "/jobs/data_analyst/board", "/settings/models", "/settings/templates", "/bias"];
 
 for (const path of PAGES) {
   test(`${path} loads with no console errors and no full email or phone`, async ({ page }) => {

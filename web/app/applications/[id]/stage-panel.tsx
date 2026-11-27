@@ -2,13 +2,13 @@
 import { useState } from "react";
 import { ActionButton } from "@/components/action";
 import { StageBadge } from "@/components/marks";
-import { Panel } from "@/components/ui";
+import { Panel } from "@/components/common";
 import { api } from "@/lib/api";
 import type { Profile } from "@/lib/types";
 import { MANAGER_STAGES, useIsRecruiter } from "@/lib/auth";
 import { REJECT_REASONS, STAGES } from "@/lib/use-api";
 
-const FIELD = "rounded-lg border border-slate-300 bg-white px-3 py-2";
+const FIELD = "rounded-lg border border-input bg-card px-3 py-2";
 
 /** Move a stage. Rejected and withdrawn need a reason (the API refuses without one, and so does this form). */
 export function StagePanel({ p, onDone }: { p: Profile; onDone: () => void }) {
@@ -22,7 +22,7 @@ export function StagePanel({ p, onDone }: { p: Profile; onDone: () => void }) {
   const ready = to !== p.stage && (!needsReason || (why && (why !== "other" || other.trim())));
 
   return (
-    <Panel title="Stage and history" action={<span className="flex items-center gap-2 text-muted">now <StageBadge stage={p.stage} /></span>}>
+    <Panel title="Stage and history" action={<span className="flex items-center gap-2 text-muted-foreground">now <StageBadge stage={p.stage} /></span>}>
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">Move to
           <select className={FIELD} value={to} onChange={(e) => setTo(e.target.value)}>
@@ -47,10 +47,10 @@ export function StagePanel({ p, onDone }: { p: Profile; onDone: () => void }) {
       </div>
       {p.history.length > 0 && (
         <table className="mt-5 w-full text-left text-sm">
-          <thead className="text-muted"><tr><th className="py-1 pr-3">When</th><th className="pr-3">From</th><th className="pr-3">To</th><th className="pr-3">Reason</th><th>By</th></tr></thead>
+          <thead className="text-muted-foreground"><tr><th className="py-1 pr-3">When</th><th className="pr-3">From</th><th className="pr-3">To</th><th className="pr-3">Reason</th><th>By</th></tr></thead>
           <tbody>
             {p.history.map((h, i) => (
-              <tr key={h.id ?? i} className="border-t border-line">
+              <tr key={h.id ?? i} className="border-t border-border">
                 <td className="py-1.5 pr-3 tabular-nums">{h.at}</td><td className="pr-3">{h.from_stage ?? "–"}</td>
                 <td className="pr-3">{h.to_stage}</td><td className="pr-3">{h.reason || "–"}</td><td>{h.actor}</td>
               </tr>

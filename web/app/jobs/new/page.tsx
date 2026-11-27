@@ -3,12 +3,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Sparkles } from "lucide-react";
 import { ActionButton } from "@/components/action";
-import { PageTitle, Panel } from "@/components/ui";
+import { PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";
 import type { DraftResult, Requirement } from "@/lib/types";
 import { ReqTable } from "./req-table";
 
-const FIELD = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2";
+const FIELD = "w-full rounded-lg border border-input bg-card px-3 py-2";
 
 /** Paste or upload a JD -> 1 model call drafts it -> code flags problems -> a person edits -> Confirm.
  *  Nothing the model drafted is used before Confirm. */
@@ -52,7 +52,7 @@ export default function NewJob() {
           ))}
           <label className="mb-1 block text-sm font-medium" htmlFor="title">Title</label>
           <input id="title" className={`${FIELD} mb-4 max-w-xl`} value={title} onChange={(e) => setTitle(e.target.value)} />
-          <p className="mb-2 text-muted"><b>Must</b> ticked = a gate: a candidate without it is not ranked. Weight 3 = most important.</p>
+          <p className="mb-2 text-muted-foreground"><b>Must</b> ticked = a gate: a candidate without it is not ranked. Weight 3 = most important.</p>
           <ReqTable key={round} rows={rows} flags={result.flags} onChange={setRows} />
           <div className="mt-6">
             <ActionButton recruiterOnly label="Confirm and open the job" variant="primary"

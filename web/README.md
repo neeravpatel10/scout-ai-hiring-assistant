@@ -1,6 +1,8 @@
 # Scout web
 
-The recruiter's dashboard for Scout: Next.js 16 (App Router), TypeScript (strict), Tailwind CSS 4 and lucide-react.
+The recruiter's dashboard for Scout: Next.js 16 (App Router), TypeScript (strict), Tailwind CSS 4, shadcn/ui (Radix)
+and lucide-react, with toasts (sonner), a Ctrl/⌘+K command palette (cmdk), drag and drop (dnd-kit) and a light/dark
+theme (light by default, for a projector). Every library and its licence: [CREDITS.md](CREDITS.md).
 It talks only to the Scout API (`../api`, FastAPI). Contact details are masked by the API, and nothing here un-masks them.
 
 ## Run
@@ -32,13 +34,20 @@ every call, and a hiring manager sees recruiter-only controls disabled ("Recruit
 | `/` | Jobs with applicant counts and pipeline bars, emails waiting for approval, the watcher, the models |
 | `/inbox` | The live watcher switch, check now (Gmail, sample mailbox, late folder), screen, upload, arrivals |
 | `/jobs`, `/jobs/new` | Jobs (close / reopen); add a job: JD → model draft → editable requirements with flags → confirm |
-| `/jobs/[id]` | The ranking (code score, model score, must-haves, risk, reward, notice, stage, flags) and who is not ranked, and why |
+| `/jobs/[id]` | The ranking as a sortable, filterable table (Match % with "3/3 must · 1/2 nice", must-haves, risk, reward, notice, stage, flags) and who is not ranked, and why |
+| `/jobs/[id]/board` | The pipeline board: drag a card between stages (rejected / withdrawn ask for a reason; a hiring manager only moves up to interview) |
 | `/applications/[id]` | Every requirement with its quote (checked or NOT found), strengths, gaps, stage moves, notes, emails, LaTeX, erase |
 | `/login` | Sign in, or one click as a demo user |
 | `/compare` | Picked candidates side by side (Match %, breakdown, checked quotes, built by code), then a chat that answers from that table |
 | `/approvals` | Approve or reject each drafted email |
 | `/export`, `/audit` | Shortlist downloads; the pipeline per job and the audit log |
+| `/bias` | The name-swap test (recruiter only): the call count first, then Match % and the AI's estimate per name, the differences, flags |
+| `/settings/models` | Models & keys (recruiter only): a provider and model per slot (sample / live; chat / embeddings), API keys (only the last 4 are ever shown), test connection. A cloud provider for live resumes needs an explicit opt-in |
+| `/settings/templates` | Email templates (recruiter only): placeholders as chips, a live preview, refused unknown placeholders, reset |
 | `/settings/gmail` | Google Cloud checklist, credentials upload, connect, status, the "really send" switch |
+
+**Ctrl/⌘+K** opens the command palette from any page: jump to a page, a job, a job's board or a candidate (by name or
+id), or run an action (check inbox, screen new, export shortlists, dark mode). Actions follow the role.
 
 ## Checks
 

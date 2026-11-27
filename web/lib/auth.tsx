@@ -1,13 +1,13 @@
 "use client";
 import { createContext, useContext, type ReactNode } from "react";
-import { ErrorBox, Loading } from "@/components/ui";
+import { ErrorBox, Loading } from "@/components/common";
 import { api } from "./api";
-import type { Role, User } from "./types";
+import type { User } from "./types";
 import { useApi } from "./use-api";
 
 /** What a hiring manager may NOT do is enforced by the API (403); the UI only hides or disables those controls. */
 export const MANAGER_STAGES = ["new", "screened", "shortlisted", "interview"];
-export const ROLE_LABEL: Record<Role, string> = { recruiter: "Recruiter", hiring_manager: "Hiring manager" };
+export const ROLE_LABEL: Record<string, string> = { recruiter: "Recruiter", hiring_manager: "Hiring manager" };
 export const RECRUITER_ONLY = "Recruiter only";
 
 const AuthContext = createContext<User | null>(null);

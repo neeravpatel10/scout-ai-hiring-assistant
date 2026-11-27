@@ -1,6 +1,6 @@
 import { Check, HelpCircle, X } from "lucide-react";
 import type { Req } from "@/lib/types";
-import { Badge, type Tone } from "./ui";
+import { Badge, type Tone } from "./common";
 
 /** ✓ = met with a quote found in the application, ? = unclear, ✗ = not met (or a quote code could not find). */
 type Markable = Pick<Req, "text" | "verified" | "verdict">;
@@ -25,7 +25,7 @@ export function Mark({ r, size = 20 }: { r: Markable; size?: number }) {
 }
 
 export function MustMarks({ must }: { must: Req[] }) {
-  if (!must.length) return <span className="text-muted">–</span>;
+  if (!must.length) return <span className="text-muted-foreground">–</span>;
   return <span className="inline-flex gap-0.5">{must.map((r) => <Mark key={r.id} r={r} />)}</span>;
 }
 

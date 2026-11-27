@@ -176,11 +176,49 @@ def _file_of(app_id: str) -> str:
     return bad[0] if bad else "the attachment"
 
 
+PLACEHOLDERS = {"name": "the candidate's name", "role": "the job title", "company": "the hiring company",
+                "recruiter": "the person who approves emails", "file": "the attachment Scout could not read",
+                "tag": "the subject tag that marks an application", "keep_days": "days a live application is kept"}
+ACK_MUST_KEEP = ("WITHDRAW", "{keep_days}", "AI assistant")    # the privacy notice and the way out can't be edited away
+
+
+def fill(name: str, role: str, file: str) -> dict:
+    return {"name": name, "role": role, "company": S.COMPANY, "recruiter": S.RECRUITER, "file": file, "tag": S.TAG,
+            "keep_days": S.KEEP_DAYS}
+
+
 def render(name: str, role: str, kind: str, file: str) -> tuple[str, str]:
     """(subject, body) from the template: the only text an email can have."""
-    fill = {"name": name, "role": role, "company": S.COMPANY, "recruiter": S.RECRUITER, "file": file, "tag": S.TAG,
-            "keep_days": S.KEEP_DAYS}
-    return tuple(t.format(**fill) for t in template(kind))
+    return tuple(t.format(**fill(name, role, file)) for t in template(kind))
+
+
+def check_template(kind: str, subject: str, body: str) -> None:
+    """ValueError with the reason: an unknown kind or placeholder, broken braces, an empty part, or an ack without
+    its privacy notice / WITHDRAW line."""
+    import string
+    if kind not in KINDS:
+        raise ValueError(f"unknown template {kind!r}: use one of {', '.join(KINDS)}")
+    if not subject.strip() or not body.strip() or "\n" in subject:
+        raise ValueError("a template needs a one-line subject and a body")
+    for part in (subject, body):
+        try:
+            names = {f for _, f, _, _ in string.Formatter().parse(part) if f is not None}
+        except ValueError as error:
+            raise ValueError(f"broken braces: {error} (write {{name}}; a literal brace is {{{{ or }}}})") from None
+        if unknown := sorted(names - set(PLACEHOLDERS)):
+            raise ValueError(f"unknown placeholder {{{unknown[0]}}}: use only {', '.join('{' + p + '}' for p in PLACEHOLDERS)}")
+    if kind == "ack" and (missing := [m for m in ACK_MUST_KEEP if m not in body]):
+        raise ValueError(f"the acknowledgement must keep the privacy notice and the WITHDRAW line (missing: {missing[0]})")
+
+
+def save_template(kind: str, subject: str, body: str) -> None:
+    check_template(kind, subject, body)
+    S.TEMPLATES.mkdir(parents=True, exist_ok=True)
+    (S.TEMPLATES / f"{kind}.txt").write_text(f"Subject: {subject.strip()}\n\n{body.strip()}\n", encoding="utf-8")
+
+
+def reset_template(kind: str) -> None:
+    save_template(kind, *DEFAULT_TEMPLATES[kind])
 
 
 def send_ack(app_id: str, send_service=None) -> str:
