@@ -403,3 +403,13 @@ def test_compare_gaps_are_answered_by_code():
     out = gaps_answer("Which important requirements are the top candidates missing?", t)
     assert "Riya (A-01): nothing missing" in out and "A/B testing (nice-to-have: not met)" in out
     assert gaps_answer("Who should we interview first?", t) is None
+
+
+def test_cards_carry_received_at(api):
+    """The Overview's "+N today" counts applications by when Scout took them in, not since the API started."""
+    from datetime import date
+    client, _, _ = api
+    screened(client)
+    cards = client.get("/api/jobs/data_analyst/ranking").json()
+    every = cards["ranked"] + cards["others"]
+    assert every and all((c["received_at"] or "").startswith(date.today().isoformat()) for c in every)

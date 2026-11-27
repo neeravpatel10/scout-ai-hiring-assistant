@@ -21,13 +21,18 @@ export function modelLabel(id: string): string {
 export const SETTINGS_CHANGED = "scout:settings";
 const WORDS: Record<string, string> = { new: "New job", board: "Board", applications: "Candidates", settings: "Settings" };
 
-/** "Jobs › data_analyst › Board": every segment links back up. */
+/** "Jobs › Data Analyst › Board": every segment links back up; a job id is shown as the job's title. */
 function Breadcrumb() {
   const parts = usePathname().split("/").filter(Boolean);
+  const jobs = useApi("jobs", api.jobs);
+  const titles = new Map((jobs.data ?? []).map((r) => [r.id, r.title]));
   const crumbs = parts.map((p, i) => {
     const href = "/" + parts.slice(0, i + 1).join("/");
     const page = PAGES.some((x) => x.href === href) || /^\/jobs\/[^/]+$/.test(href); // only real routes link (no 404 prefetch)
-    return { href, page, label: PAGES.find((x) => x.href === href)?.label ?? WORDS[p] ?? decodeURIComponent(p) };
+    const id = decodeURIComponent(p);
+    const label = PAGES.find((x) => x.href === href)?.label ?? WORDS[p]
+      ?? (parts[i - 1] === "jobs" ? titles.get(id) ?? id : id);
+    return { href, page, label };
   });
   return (
     <nav aria-label="Breadcrumb" className="min-w-0">

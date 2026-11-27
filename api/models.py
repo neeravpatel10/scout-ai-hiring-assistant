@@ -80,6 +80,7 @@ class Card(BaseModel):
     job_id: str
     role: str
     applied: str
+    received_at: str | None = None   # when Scout took it in (local ISO time); None for older records
     source: str
     rank: int | None
     reason: str | None          # why not ranked (None when ranked)

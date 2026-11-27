@@ -16,8 +16,10 @@ export default function Overview() {
   const people = rows.flatMap((r) => r.people);
   const waiting = pending.data?.length ?? 0;
   const human = people.filter((c) => c.stage === "needs_human").length;
-  // shortcut: "today" = arrivals the watcher feed saw since the API started (the feed lives in memory)
-  const arrivals = watcher.data?.events.filter((e) => e.kind === "new").length ?? 0;
+  // "today" = applications Scout took in since local midnight (received_at is the API's local ISO time)
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const arrivals = people.filter((c) => c.received_at?.startsWith(today)).length;
   const summary = jobs.data && pending.data
     ? [`${waiting} email${waiting === 1 ? "" : "s"} wait${waiting === 1 ? "s" : ""} for your approval`,
        `${human} application${human === 1 ? "" : "s"} need${human === 1 ? "s" : ""} a person`].join(" · ")

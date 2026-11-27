@@ -159,7 +159,7 @@ def check_inbox(messages: list[dict]) -> dict:
         for suffix, data in m["attachments"].items():
             (S.APPS / f"{app_id}_resume{suffix}").write_bytes(data)
         app = {"id": app_id, "name": match["name"].strip()[:80], "job_id": job.id, "role": job.title,
-               "applied": short_date(m["date"]) or "now", "source": m.get("source", "sample"), "msg_id": m["msg_id"],
+               "applied": short_date(m["date"]) or "now", "received_at": storage.now(), "source": m.get("source", "sample"), "msg_id": m["msg_id"],
                "sender": parseaddr(m["from"])[1], "resume": next((f"{app_id}_resume{x}" for x in m["attachments"]), "")}
         storage.save_application(app)       # also links the person (one candidate per normalised email)
         index.append(app)

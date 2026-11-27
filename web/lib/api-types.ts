@@ -1043,6 +1043,8 @@ export interface components {
             role: string;
             /** Applied */
             applied: string;
+            /** Received At */
+            received_at?: string | null;
             /** Source */
             source: string;
             /** Rank */

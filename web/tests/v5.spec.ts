@@ -53,3 +53,15 @@ test("no lucide import remains: Heroicons only", () => {
   expect(offenders).toEqual([]);
   expect(JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).dependencies).not.toHaveProperty("lucide-react");
 });
+
+test("the breadcrumb shows a job's title, and the Overview counts today's arrivals", async ({ page }) => {
+  await login(page);
+  await page.goto("/jobs/data_analyst");
+  await loaded(page);
+  const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(crumbs).toContainText("Data Analyst");
+  await expect(crumbs).not.toContainText("data_analyst");
+  await page.goto("/");
+  await loaded(page);
+  await expect(page.locator("main").getByText(/^\+\d+ today$/).first()).toBeVisible(); // the seed arrived today
+});

@@ -25,7 +25,7 @@ def masked(address: str) -> str:
 def to_card(c: dict) -> Card:
     app, ev = c["app"], c.get("ev")
     return Card(app_id=app["id"], name=clean(app["name"]), job_id=app["job_id"], role=app.get("role", ""),
-                applied=app.get("applied", ""), source=app.get("source", ""), rank=c.get("rank"),
+                applied=app.get("applied", ""), received_at=app.get("received_at"), source=app.get("source", ""), rank=c.get("rank"),
                 reason=clean(c["reason"]) if c.get("reason") else None, score=c.get("score"),
                 model_overall=c.get("model_overall"), must=[Req(**r) for r in c.get("must", [])],
                 risk=ev.risk.score if ev else None, reward=ev.reward.score if ev else None,
