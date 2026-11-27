@@ -1,6 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Compass, Loader2, LogIn, Quote, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Loader2, LogIn, Quote, ShieldCheck } from "@/components/icons";
+import { LogoMark } from "@/components/logo";
 import { buttonClass } from "@/components/action";
 import { ErrorBox } from "@/components/common";
 import { api } from "@/lib/api";
@@ -12,7 +13,7 @@ const POINTS = [
   { Icon: CheckCircle2, text: "Code ranks: a Match % you can recompute by hand" },
   { Icon: ShieldCheck, text: "Real resumes stay on a local model; a person approves every email" },
 ];
-const FIELD = "w-full rounded-lg border border-input bg-card px-3 py-2";
+const FIELD = "w-full rounded-xl border border-input bg-card px-3 py-2.5 focus-visible:border-primary";
 
 /** Back to where the person was going (only a path on this site, never another origin). */
 function afterLogin() {
@@ -41,32 +42,47 @@ export default function Login() {
   const submit = (e: FormEvent) => { e.preventDefault(); signIn(username.trim(), password); };
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[radial-gradient(ellipse_at_top_left,var(--primary-soft),transparent_60%)] px-6 py-12">
-     <div className="grid w-full max-w-5xl gap-8 lg:grid-cols-2">
-      <section>
-        <h1 className="mb-2 flex items-center gap-3 text-4xl font-bold tracking-tight">
-          <Compass className="text-primary" size={40} aria-hidden /> Scout
-        </h1>
-        <p className="mb-4 text-lg text-muted-foreground">The hiring assistant that shows its evidence.</p>
-        <ul className="mb-8 space-y-2">
-          {POINTS.map(({ Icon, text }) => (
-            <li key={text} className="flex items-center gap-2"><Icon size={18} className="text-primary" aria-hidden /> {text}</li>
-          ))}
-        </ul>
-        <form onSubmit={submit} className="rounded-xl bg-card p-6 shadow-md ring-1 ring-foreground/10">
-          <h2 className="mb-4 text-xl font-semibold">Sign in</h2>
-          <label className="mb-1 block text-sm font-medium" htmlFor="username">Username</label>
-          <input id="username" className={`${FIELD} mb-4`} autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
-          <label className="mb-1 block text-sm font-medium" htmlFor="password">Password</label>
-          <input id="password" type="password" className={`${FIELD} mb-5`} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          {error && <ErrorBox error={error} />}
-          <button type="submit" className={`${buttonClass("primary")} w-full`} disabled={busy || !username.trim() || !password}>
-            {busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <LogIn size={18} aria-hidden />} Sign in
-          </button>
-        </form>
+    <main className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      {/* left: a calm teal panel with the mark and the one-line value */}
+      <section className="flex flex-col justify-between bg-primary px-10 py-12 text-primary-foreground dark:bg-primary-soft dark:text-foreground">
+        <div className="flex items-center gap-3">
+          <span className="rounded-[11px] ring-2 ring-primary-foreground/40"><LogoMark size={40} /></span>
+          <span className="font-[family-name:var(--font-heading)] text-3xl font-extrabold tracking-tight">Scout</span>
+        </div>
+        <div className="my-12 max-w-md">
+          <h1 className="text-4xl font-bold leading-tight">Evidence-first hiring, with a human in charge.</h1>
+          <ul className="mt-8 space-y-4 text-lg">
+            {POINTS.map(({ Icon, text }) => (
+              <li key={text} className="flex items-start gap-3"><Icon size={24} className="mt-0.5 opacity-90" /> {text}</li>
+            ))}
+          </ul>
+        </div>
+        <p className="text-sm opacity-85">A demo with synthetic sample data. Real applicants&apos; resumes are scored on this machine only.</p>
       </section>
-      {demo.data && demo.data.length > 0 && <DemoLogins users={demo.data} busy={busy} onPick={(u) => signIn(u.username, u.password)} />}
-     </div>
+      {/* right: the form and the demo accounts */}
+      <div className="flex items-center justify-center px-6 py-12">
+        <div className="w-full max-w-xl space-y-8">
+          <form onSubmit={submit} className="space-y-4">
+            <div>
+              <h2 className="text-2xl font-bold">Sign in</h2>
+              <p className="text-muted-foreground">With your Scout account, or pick a demo account below.</p>
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-semibold" htmlFor="username">Username</label>
+              <input id="username" className={FIELD} autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-semibold" htmlFor="password">Password</label>
+              <input id="password" type="password" className={FIELD} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            </div>
+            {error && <ErrorBox error={error} />}
+            <button type="submit" className={`${buttonClass("primary")} w-full`} disabled={busy || !username.trim() || !password}>
+              {busy ? <Loader2 size={20} className="animate-spin" /> : <LogIn size={20} />} Sign in
+            </button>
+          </form>
+          {demo.data && demo.data.length > 0 && <DemoLogins users={demo.data} busy={busy} onPick={(u) => signIn(u.username, u.password)} />}
+        </div>
+      </div>
     </main>
   );
 }

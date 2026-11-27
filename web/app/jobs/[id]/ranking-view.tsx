@@ -7,6 +7,7 @@ import { Badge, Empty, ErrorBox, LiveBadge, PageTitle, Panel, Stat } from "@/com
 import { api } from "@/lib/api";
 import type { Card } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
+import { ChartBar, CheckCircle2, ChevronDown, ListOrdered, Users } from "@/components/icons";
 import { JobTabs } from "@/components/job-tabs";
 import { RankedTable } from "./ranked-table";
 
@@ -38,9 +39,9 @@ export function RankingView({ id }: { id: string }) {
       </PageTitle>
       {job.error && <ErrorBox error={job.error} onRetry={job.reload} />}
       <div className="mb-6 grid grid-cols-3 gap-4">
-        <Stat label="Ranked" value={ranking.data?.ranked.length} />
-        <Stat label="Not ranked (a person decides)" value={ranking.data?.others.length} />
-        <Stat label="Top Match %" value={ranking.data ? (top === undefined || top === null ? "–" : `${top}%`) : undefined} hint="requirement points met with a checked quote" />
+        <Stat label="Ranked" icon={<ListOrdered size={24} />} value={ranking.data?.ranked.length} hint="every must-have met with a checked quote" />
+        <Stat label="Not ranked (a person decides)" icon={<Users size={24} />} tone="amber" value={ranking.data?.others.length} hint="a must-have missing or unclear" />
+        <Stat label="Top Match %" icon={<ChartBar size={24} />} tone="green" value={ranking.data ? (top === undefined || top === null ? "–" : `${top}%`) : undefined} hint="requirement points met with a checked quote" />
       </div>
       <Async q={ranking} what="Loading the ranking">
         {({ ranked, others }) => (
@@ -49,7 +50,13 @@ export function RankingView({ id }: { id: string }) {
               {ranked.length ? <RankedTable ranked={ranked} />
                 : <Empty>Nobody ranked yet: load or screen applications in the Inbox.</Empty>}
             </Panel>
-            <Panel title="Not ranked (a person decides)">
+            <Panel>
+              <details open className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                  <h2 className="text-lg font-semibold">Not ranked (a person decides) <span className="text-muted-foreground">· {others.length}</span></h2>
+                  <ChevronDown size={20} className="text-muted-foreground transition group-open:rotate-180" />
+                </summary>
+                <div className="mt-4">
               {others.length ? (
                 <table className="w-full text-left" aria-label="Not ranked">
                   <thead className="text-sm text-muted-foreground">
@@ -57,7 +64,7 @@ export function RankingView({ id }: { id: string }) {
                   </thead>
                   <tbody>
                     {others.map((c) => (
-                      <tr key={c.app_id} className="border-t border-border">
+                      <tr key={c.app_id} className="border-t border-border even:bg-subtle/50">
                         <td className="py-3 pr-4"><Name c={c} /></td>
                         <td className="pr-4">{c.reason ?? c.flags.join("; ")}</td>
                         <td className="pr-4"><MatchCell c={c} /></td>
@@ -66,7 +73,9 @@ export function RankingView({ id }: { id: string }) {
                     ))}
                   </tbody>
                 </table>
-              ) : <Empty>Everyone who applied is ranked.</Empty>}
+              ) : <Empty icon={CheckCircle2}>Everyone who applied is ranked.</Empty>}
+                </div>
+              </details>
             </Panel>
           </>
         )}

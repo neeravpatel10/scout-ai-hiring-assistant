@@ -15,10 +15,10 @@ export function Shell({ children }: { children: ReactNode }) {
     <AuthProvider>
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset className="min-w-0">
+        <SidebarInset className="min-w-0 bg-background">
           <Header />
           {/* SidebarInset is the <main>; this is its content column */}
-          <div className="mx-auto w-full max-w-7xl flex-1 px-8 py-8">{children}</div>
+          <div className="mx-auto w-full max-w-[1400px] flex-1 px-8 py-8">{children}</div>
         </SidebarInset>
         <CommandPalette />
         <ArrivalToasts />

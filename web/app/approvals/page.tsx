@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, X } from "lucide-react";
+import { Check, X } from "@/components/icons";
 import { ActionButton, Async, Flash } from "@/components/action";
 import { Badge, Empty, PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";

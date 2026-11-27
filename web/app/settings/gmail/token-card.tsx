@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { CheckCircle2, LogIn } from "lucide-react";
+import { CheckCircle2, LogIn } from "@/components/icons";
 import { ActionButton } from "@/components/action";
 import { Panel } from "@/components/common";
 import { api } from "@/lib/api";
@@ -23,7 +23,7 @@ export function TokenCard({ kind, s, onDone }: { kind: "read" | "send"; s: Gmail
       <p className="mb-3 text-muted-foreground">{what}</p>
       {t ? (
         <div className="space-y-2">
-          <p className="flex items-center gap-2 font-medium text-emerald-700">
+          <p className="flex items-center gap-2 font-medium text-success-ink">
             <CheckCircle2 size={20} aria-hidden />
             {kind === "read" ? `Connected: ${s.account_masked ?? "(address hidden)"}` : t.sending_allowed ? "Sending allowed" : "This token has no gmail.send scope"}
           </p>

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ActionButton } from "@/components/action";
+import { ArrowRight } from "@/components/icons";
 import { StageBadge } from "@/components/marks";
 import { Panel } from "@/components/common";
 import { api } from "@/lib/api";
@@ -46,17 +47,18 @@ export function StagePanel({ p, onDone }: { p: Profile; onDone: () => void }) {
           run={async () => { await api.moveStage(p.card.app_id, to, reason); return `Moved to ${to}.`; }} onDone={onDone} />
       </div>
       {p.history.length > 0 && (
-        <table className="mt-5 w-full text-left text-sm">
-          <thead className="text-muted-foreground"><tr><th className="py-1 pr-3">When</th><th className="pr-3">From</th><th className="pr-3">To</th><th className="pr-3">Reason</th><th>By</th></tr></thead>
-          <tbody>
-            {p.history.map((h, i) => (
-              <tr key={h.id ?? i} className="border-t border-border">
-                <td className="py-1.5 pr-3 tabular-nums">{h.at}</td><td className="pr-3">{h.from_stage ?? "–"}</td>
-                <td className="pr-3">{h.to_stage}</td><td className="pr-3">{h.reason || "–"}</td><td>{h.actor}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ol className="mt-6 space-y-4 border-l-2 border-border pl-5" aria-label="Stage history">
+          {[...p.history].reverse().map((h, i) => (
+            <li key={h.id ?? i} className="relative">
+              <span className="absolute -left-[1.65rem] top-1.5 size-3 rounded-full bg-primary ring-4 ring-card" aria-hidden />
+              <div className="flex flex-wrap items-center gap-1.5 text-sm">
+                <StageBadge stage={h.from_stage ?? "new"} /> <ArrowRight size={16} className="text-muted-foreground" /> <StageBadge stage={h.to_stage} />
+              </div>
+              {h.reason && <p className="mt-1 text-sm">Reason: <b>{h.reason}</b></p>}
+              <p className="text-sm text-muted-foreground"><span className="font-semibold">{h.actor}</span> · <time className="tabular-nums">{h.at.replace("T", " ").slice(0, 16)}</time></p>
+            </li>
+          ))}
+        </ol>
       )}
     </Panel>
   );

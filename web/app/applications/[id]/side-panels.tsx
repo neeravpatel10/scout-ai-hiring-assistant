@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { FileDown, Trash2 } from "lucide-react";
+import { FileDown, Trash2 } from "@/components/icons";
 import { ActionButton } from "@/components/action";
 import { Badge, Panel } from "@/components/common";
 import { api, download } from "@/lib/api";
@@ -60,7 +60,7 @@ export function ErasePanel({ p }: { p: Profile }) {
   const router = useRouter();
   const word = p.card.app_id;
   return (
-    <Panel title="Erase this candidate" className="border-red-200">
+    <Panel title="Erase this candidate" className="border-destructive/30">
       <p className="mb-3">Deletes every application, file, note and vector of <b>{p.candidate.display_name}</b>. The audit log keeps one row saying it happened. This cannot be undone.</p>
       <label className="mb-2 block text-sm font-medium" htmlFor="erase">Type <code className="rounded bg-muted px-1">{word}</code> to confirm</label>
       <input id="erase" className={`${FIELD} mb-3 max-w-xs font-mono`} value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />

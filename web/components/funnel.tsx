@@ -3,14 +3,15 @@ import { api } from "@/lib/api";
 import { STAGES, useApi } from "@/lib/use-api";
 
 export const STAGE_COLOR: Record<string, string> = {
-  new: "bg-slate-400", screened: "bg-indigo-300", shortlisted: "bg-indigo-500", interview: "bg-indigo-700",
-  offer: "bg-emerald-400", hired: "bg-emerald-600", rejected: "bg-red-400", withdrawn: "bg-input", needs_human: "bg-amber-400",
+  // the calm sequential teal ramp for the forward stages; closed ones in their status colours
+  new: "bg-stage-1", screened: "bg-stage-2", shortlisted: "bg-stage-3", interview: "bg-stage-4",
+  offer: "bg-stage-5", hired: "bg-stage-6", rejected: "bg-destructive", withdrawn: "bg-input", needs_human: "bg-warning",
 };
 
 /** One job's pipeline as a stacked bar, every non-zero stage named with its count underneath. */
 export function FunnelBar({ jobId, big = false }: { jobId: string; big?: boolean }) {
   const q = useApi(`funnel:${jobId}`, () => api.funnel(jobId));
-  if (q.error) return <span className="text-sm text-red-700">funnel: {q.error}</span>;
+  if (q.error) return <span className="text-sm text-danger-ink">funnel: {q.error}</span>;
   if (!q.data) return <span className="text-sm text-muted-foreground">…</span>;
   const parts = STAGES.map((s) => [s, q.data?.[s] ?? 0] as const).filter(([, n]) => n > 0);
   const total = parts.reduce((a, [, n]) => a + n, 0);

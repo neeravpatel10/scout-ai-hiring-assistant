@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "@/components/icons";
 import { Badge, Panel } from "@/components/common";
 import type { BiasRun, BiasVariant, NamePair } from "@/lib/types";
 

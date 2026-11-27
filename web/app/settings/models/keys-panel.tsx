@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { KeyRound, Trash2 } from "lucide-react";
+import { KeyRound, Trash2 } from "@/components/icons";
 import { ActionButton } from "@/components/action";
 import { Badge, Panel } from "@/components/common";
 import { api } from "@/lib/api";
@@ -15,7 +15,7 @@ function KeyRow({ p, onDone }: { p: Provider; onDone: () => void }) {
       {p.key.set
         ? <Badge tone="green">set ••••{p.key.last4}{p.key.source === "env" ? " (environment variable)" : ""}</Badge>
         : <Badge tone="gray">no key</Badge>}
-      {!p.installed && <span className="text-sm text-amber-700 dark:text-amber-300">not installed: <code>{p.pip}</code></span>}
+      {!p.installed && <span className="text-sm text-warning-ink">not installed: <code>{p.pip}</code></span>}
       <label className="sr-only" htmlFor={`key-${p.id}`}>{p.label} API key</label>
       <input id={`key-${p.id}`} type="password" autoComplete="off" spellCheck={false} placeholder="Paste a new key"
         className="min-w-56 flex-1 rounded-lg border border-input bg-card px-3 py-2 font-mono" value={key} onChange={(e) => setKey(e.target.value)} />

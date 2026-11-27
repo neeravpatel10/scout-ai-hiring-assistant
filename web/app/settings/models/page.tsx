@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { AlertTriangle, Save } from "lucide-react";
+import { AlertTriangle, Save } from "@/components/icons";
 import { toast } from "sonner";
 import { ActionButton, Async } from "@/components/action";
 import { SETTINGS_CHANGED } from "@/components/header";
@@ -22,7 +22,7 @@ function Form({ saved, providers, ollama, onSaved }: { saved: ModelConfig; provi
   const reembed = embedChanged(embed.sample, saved.embed.sample) || embedChanged(embed.live, saved.embed.live);
 
   const optIn = liveCloud && (
-    <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+    <div className="mt-3 rounded-lg border border-warning/40 bg-warning-soft p-3 text-warning-ink">
       <p className="flex items-center gap-2 font-semibold"><AlertTriangle size={18} aria-hidden /> {liveCloud.label} is a cloud provider.</p>
       {needsOptIn ? (
         <label className="mt-2 flex items-start gap-2">
@@ -44,7 +44,7 @@ function Form({ saved, providers, ollama, onSaved }: { saved: ModelConfig; provi
       <Panel title="Chat model"><div className="grid gap-4 lg:grid-cols-2">{slot("chat", "sample", chat, setChat)}{slot("chat", "live", chat, setChat)}</div></Panel>
       <Panel title="Embeddings (resume search)">
         <div className="grid gap-4 lg:grid-cols-2">{slot("embed", "sample", embed, setEmbed)}{slot("embed", "live", embed, setEmbed)}</div>
-        {reembed && <p className="mt-3 text-amber-800 dark:text-amber-300">A new embedding model rebuilds the resume store: {saved.resumes_to_embed} resumes embedded again (batched calls).</p>}
+        {reembed && <p className="mt-3 text-warning-ink">A new embedding model rebuilds the resume store: {saved.resumes_to_embed} resumes embedded again (batched calls).</p>}
       </Panel>
       <ActionButton label="Save model settings" variant="primary" recruiterOnly icon={<Save size={18} aria-hidden />} disabled={!!needsOptIn && !accept}
         run={async () => { await api.saveModelConfig(chat, embed, accept); window.dispatchEvent(new Event(SETTINGS_CHANGED)); toast.success("Model settings saved: in use from the next call."); }}
@@ -65,7 +65,7 @@ export default function Models() {
     <>
       <PageTitle title="Models & keys" sub="Choose the provider and model for each job Scout does. Any LangChain provider that is installed works." />
       {config.data?.forced && <p className="mb-4 rounded-lg border border-border bg-muted px-4 py-3">{config.data.forced}</p>}
-      {ollama.data && !ollama.data.running && <p className="mb-4 text-amber-800 dark:text-amber-300">Ollama is not running on this machine: live resumes cannot be scored until it is ({ollama.data.error}).</p>}
+      {ollama.data && !ollama.data.running && <p className="mb-4 text-warning-ink">Ollama is not running on this machine: live resumes cannot be scored until it is ({ollama.data.error}).</p>}
       <Async q={config} what="Loading the model settings">
         {(saved) => (
           <Async q={providers} what="Loading the providers">

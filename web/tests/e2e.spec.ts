@@ -55,8 +55,9 @@ test("move a stage: rejected needs a reason", async ({ page }) => {
   await expect(move).toBeDisabled(); // no reason yet
   await page.getByLabel("Reason (required)").selectOption("weaker than shortlist");
   await move.click();
-  await expect(page.getByRole("row").filter({ hasText: "weaker than shortlist" })).toContainText("rejected");
-  await expect(page.getByRole("row").filter({ hasText: "weaker than shortlist" })).toContainText("ananya"); // the actor
+  const moved = page.getByRole("list", { name: "Stage history" }).getByRole("listitem").filter({ hasText: "weaker than shortlist" });
+  await expect(moved).toContainText("rejected");
+  await expect(moved).toContainText("ananya"); // the actor
 });
 
 test("add a job: draft, edit the requirements, confirm", async ({ page }) => {

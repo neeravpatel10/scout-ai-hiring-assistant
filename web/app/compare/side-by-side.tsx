@@ -37,12 +37,12 @@ export function SideBySide({ table }: { table: CompareTable }) {
           </tr>
         </thead>
         <tbody>
-          <Row head="Rank" cells={cell((c) => c.rank ? <span className="text-xl font-semibold">{c.rank}</span> : <span className="text-amber-800">not ranked: {c.reason}</span>)} />
+          <Row head="Rank" cells={cell((c) => c.rank ? <span className="text-xl font-semibold">{c.rank}</span> : <span className="text-warning-ink">not ranked: {c.reason}</span>)} />
           <Row head={<Explained label="Match %" tip={MATCH_DEFINITION} />} cells={cell((c) => <MatchCell c={{ ...c, score: c.match }} />)} />
           <Row head="Notice (days)" cells={cell((c) => c.notice_days ?? "not stated")} />
           <Row head={<Explained label="Risk" tip={RISK_TIP} />} cells={cell((c) => <Bar value={c.risk} max={10} label="Risk" tone="red" />)} />
           <Row head={<Explained label="Reward" tip={REWARD_TIP} />} cells={cell((c) => <Bar value={c.reward} max={10} label="Reward" tone="green" />)} />
-          <Row head="Flags" cells={cell((c) => c.flags.length ? <span className="text-sm text-amber-800">{c.flags.join("; ")}</span> : <span className="text-muted-foreground">none</span>)} />
+          <Row head="Flags" cells={cell((c) => c.flags.length ? <span className="text-sm text-warning-ink">{c.flags.join("; ")}</span> : <span className="text-muted-foreground">none</span>)} />
           {reqs.map((r) => (
             <Row key={r.id}
               head={<span className="text-foreground">{r.text}<span className="block text-sm font-normal text-muted-foreground">{r.must ? "must-have" : "nice-to-have"} · weight {r.weight}</span></span>}

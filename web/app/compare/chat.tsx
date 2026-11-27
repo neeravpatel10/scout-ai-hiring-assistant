@@ -1,6 +1,6 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { Code2, Cpu, Loader2, Send, Sparkles } from "lucide-react";
+import { Code2, Cpu, Loader2, Send, Sparkles } from "@/components/icons";
 import { buttonClass } from "@/components/action";
 import { modelLabel } from "@/components/header";
 import { Badge, ErrorBox, Empty } from "@/components/common";
@@ -17,7 +17,7 @@ function Answer({ text }: { text: string }) {
   return (
     <p className="whitespace-pre-wrap">
       {parts.map((p, i) => i % 2 ? (
-        <mark key={i} className="rounded bg-amber-100 px-1 text-amber-900 ring-1 ring-amber-300"
+        <mark key={i} className="rounded bg-warning-soft px-1 text-warning-ink ring-1 ring-warning/50"
           title="Not found in the checked quotes or the resume: the AI's words, not the candidate's">{p}</mark>
       ) : p)}
     </p>

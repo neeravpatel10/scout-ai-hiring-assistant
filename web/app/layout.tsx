@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import "@fontsource-variable/inter"; // self-hosted (OFL): builds and runs offline, no Google Fonts call
+import "@fontsource-variable/plus-jakarta-sans";
 import { Providers } from "@/components/providers";
 import { Shell } from "@/components/shell";
 import "./globals.css";

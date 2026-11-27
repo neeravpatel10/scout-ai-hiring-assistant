@@ -1,6 +1,6 @@
 "use client";
 import { useId } from "react";
-import { Plug } from "lucide-react";
+import { Plug } from "@/components/icons";
 import { ActionButton } from "@/components/action";
 import { Badge } from "@/components/common";
 import { api } from "@/lib/api";
@@ -52,7 +52,7 @@ export function SlotEditor({ title, hint, kind, slot, providers, ollama, onChang
           </label>
         )}
       </div>
-      {p && !p.installed && <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">Not installed: <code>{p.pip}</code></p>}
+      {p && !p.installed && <p className="mt-2 text-sm text-warning-ink">Not installed: <code>{p.pip}</code></p>}
       {cloudWarning}
       <div className="mt-3">
         <ActionButton label="Test connection" icon={<Plug size={18} aria-hidden />} disabled={!slot.model || !p?.installed}

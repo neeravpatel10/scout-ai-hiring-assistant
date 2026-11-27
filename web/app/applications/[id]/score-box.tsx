@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react";
+import { Check, X } from "@/components/icons";
 import { MATCH_DEFINITION } from "@/components/match";
 import { Panel } from "@/components/common";
 import type { Req } from "@/lib/types";
@@ -21,14 +21,14 @@ export function ScoreBox({ reqs, modelOverall }: { reqs: Req[]; modelOverall: nu
           {ordered.map((r) => (
             <tr key={r.id} className="border-t border-border">
               <td className="py-2 pr-4">{r.text}</td>
-              <td className="pr-4">{r.must ? "must-have" : "nice-to-have"}</td>
+              <td className="whitespace-nowrap pr-4">{r.must ? "must-have" : "nice-to-have"}</td>
               <td className="pr-4 text-right tabular-nums">{r.weight}</td>
               <td className="pr-4 text-center">
                 {r.verified
-                  ? <Check size={20} strokeWidth={3} className="inline text-emerald-600" aria-label="yes" />
-                  : <X size={20} strokeWidth={3} className="inline text-red-600" aria-label="no" />}
+                  ? <Check size={20} strokeWidth={3} className="inline text-success-ink" aria-label="yes" />
+                  : <X size={20} strokeWidth={3} className="inline text-danger-ink" aria-label="no" />}
               </td>
-              <td className="text-right tabular-nums">{r.verified ? r.weight : 0} of {r.weight}</td>
+              <td className="whitespace-nowrap text-right tabular-nums">{r.verified ? r.weight : 0} of {r.weight}</td>
             </tr>
           ))}
         </tbody>

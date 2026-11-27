@@ -1,5 +1,5 @@
 "use client";
-import { FileSpreadsheet, FileText, RefreshCw } from "lucide-react";
+import { FileSpreadsheet, FileText, RefreshCw } from "@/components/icons";
 import { ActionButton, Async } from "@/components/action";
 import { Badge, Empty, PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { CheckCircle2, Circle, ExternalLink, Upload } from "lucide-react";
+import { CheckCircle2, Circle, ExternalLink, Upload } from "@/components/icons";
 import { ActionButton, Async } from "@/components/action";
 import { SETTINGS_CHANGED } from "@/components/header";
 import { PageTitle, Panel } from "@/components/common";
@@ -11,7 +11,7 @@ import { SendToggle } from "./send-toggle";
 import { TokenCard } from "./token-card";
 
 function Tick({ done }: { done: boolean | null }) {
-  return done ? <CheckCircle2 size={20} className="shrink-0 text-emerald-600" aria-label="done" /> : <Circle size={20} className="shrink-0 text-muted-foreground" aria-hidden />;
+  return done ? <CheckCircle2 size={20} className="shrink-0 text-success-ink" aria-label="done" /> : <Circle size={20} className="shrink-0 text-muted-foreground" aria-hidden />;
 }
 
 export default function GmailSettings() {
@@ -42,7 +42,7 @@ export default function GmailSettings() {
               </ol>
             </Panel>
             <Panel title="2. Upload credentials.json">
-              {s.credentials && <p className="mb-3 font-medium text-emerald-700">credentials.json is saved (a Desktop-app client). Upload again to replace it.</p>}
+              {s.credentials && <p className="mb-3 font-medium text-success-ink">credentials.json is saved (a Desktop-app client). Upload again to replace it.</p>}
               <div className="flex flex-wrap items-start gap-3">
                 <label className="sr-only" htmlFor="creds">credentials.json</label>
                 <input id="creds" type="file" accept=".json,application/json" className="rounded-lg border border-input bg-card px-3 py-2"

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
-import { Briefcase, Download, Inbox, Moon, ScanSearch, UserRound } from "lucide-react";
+import { Briefcase, Download, Inbox, Moon, ScanSearch, UserRound } from "@/components/icons";
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { api } from "@/lib/api";
 import { useIsRecruiter } from "@/lib/auth";

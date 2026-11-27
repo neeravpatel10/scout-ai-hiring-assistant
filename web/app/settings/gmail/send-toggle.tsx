@@ -30,7 +30,7 @@ export function SendToggle({ onChange }: { onChange: () => void }) {
     <div>
       <div className="flex items-center gap-4">
         <button type="button" role="switch" aria-checked={on} aria-label="Really send approved replies" onClick={flip} disabled={busy || !q.data || !recruiter} title={recruiter ? undefined : RECRUITER_ONLY}
-          className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-50 ${on ? "bg-amber-500" : "bg-input"}`}>
+          className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-50 ${on ? "bg-warning" : "bg-input"}`}>
           <span className={`absolute top-1 size-6 rounded-full bg-card shadow transition-all ${on ? "left-7" : "left-1"}`} />
         </button>
         <span className="text-lg font-semibold">Really send approved replies: {on ? "On" : "Off"}</span>
@@ -39,7 +39,7 @@ export function SendToggle({ onChange }: { onChange: () => void }) {
         Off = approved emails are only written to workspace/outbox/. On = they are also emailed through Gmail (only to
         applications that came from Gmail). It lasts until the API restarts; to make it the default, put SCOUT_SEND=gmail in .env.
       </p>
-      {(error || q.error) && <p role="alert" className="mt-2 text-red-700">{error ?? q.error}</p>}
+      {(error || q.error) && <p role="alert" className="mt-2 text-danger-ink">{error ?? q.error}</p>}
     </div>
   );
 }

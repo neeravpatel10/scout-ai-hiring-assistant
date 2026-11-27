@@ -2,13 +2,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Bot, Briefcase, Compass, Download, FileText, Inbox, LayoutDashboard, Mail, MailCheck, MessagesSquare, Scale, ScrollText,
-} from "lucide-react";
+  Bot, Briefcase, Download, FileText, Inbox, LayoutDashboard, Mail, MailCheck, MessagesSquare, Scale, ScrollText,
+} from "@/components/icons";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail,
 } from "@/components/ui/sidebar";
 import { useIsRecruiter } from "@/lib/auth";
+import { LogoMark } from "./logo";
+import { UserCard } from "./user-card";
 
 type Item = { href: string; label: string; icon: typeof Inbox; recruiter?: boolean };
 const WORK: Item[] = [
@@ -33,14 +35,15 @@ function Group({ label, items, path }: { label: string; items: Item[]; path: str
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
   return (
     <SidebarGroup>
-      <SidebarGroupLabel className="text-sm">{label}</SidebarGroupLabel>
+      <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
           {items.filter((i) => recruiter || !i.recruiter).map(({ href, label, icon: Icon }) => (
             <SidebarMenuItem key={href}>
-              <SidebarMenuButton asChild isActive={active(href)} tooltip={label} size="lg" className="text-base">
+              <SidebarMenuButton asChild isActive={active(href)} tooltip={label} size="lg"
+                className="text-base font-medium text-foreground/85 data-[active=true]:font-semibold data-[active=true]:text-sidebar-accent-foreground [&[data-active=true]_svg]:text-primary">
                 <Link href={href} aria-current={active(href) ? "page" : undefined}>
-                  <Icon aria-hidden /> <span>{label}</span>
+                  <Icon size={24} className="size-5!" /> <span>{label}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -51,7 +54,7 @@ function Group({ label, items, path }: { label: string; items: Item[]; path: str
   );
 }
 
-/** The collapsible main navigation (Ctrl/⌘+B, or the button in the header). Recruiter-only pages are hidden for others. */
+/** The collapsible main navigation (Ctrl/⌘+B, or the button in the top bar), the user card at the bottom. Recruiter-only pages are hidden for others. */
 export function AppSidebar() {
   const path = usePathname();
   return (
@@ -60,8 +63,8 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg" tooltip="Scout">
-              <Link href="/" className="font-bold tracking-tight">
-                <Compass className="size-7! text-primary" aria-hidden /> <span className="text-2xl">Scout</span>
+              <Link href="/" className="gap-2.5">
+                <LogoMark size={30} /> <span className="font-[family-name:var(--font-heading)] text-2xl font-extrabold tracking-tight">Scout</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -71,8 +74,8 @@ export function AppSidebar() {
         <Group label="Hiring" items={WORK} path={path} />
         <Group label="Settings" items={SETTINGS} path={path} />
       </SidebarContent>
-      <SidebarFooter className="px-4 pb-4 text-sm leading-snug text-muted-foreground group-data-[collapsible=icon]:hidden">
-        Code ranks. The model reads and scores. A person approves every email.
+      <SidebarFooter className="p-3">
+        <UserCard />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Search } from "@/components/icons";
 import { Badge, Bar, LiveBadge } from "@/components/common";
 import { MustMarks, StageBadge } from "@/components/marks";
 import { Explained, MATCH_DEFINITION, MatchCell, REWARD_TIP, RISK_TIP } from "@/components/match";
@@ -14,11 +14,11 @@ type Sort = { key: Key; up: boolean };
 
 /** A column heading; with a key it sorts (click again to reverse). */
 function Head({ k, sort, setSort, children }: { k?: Key; sort: Sort; setSort: (s: Sort) => void; children: ReactNode }) {
-  if (!k) return <th className="py-2 pr-4 font-medium">{children}</th>;
+  if (!k) return <th className="py-3 pr-4 font-semibold first:pl-4">{children}</th>;
   const on = sort.key === k;
   const Icon = on ? (sort.up ? ArrowUp : ArrowDown) : ArrowUpDown;
   return (
-    <th className="py-2 pr-4 font-medium" aria-sort={on ? (sort.up ? "ascending" : "descending") : "none"}>
+    <th className="py-3 pr-4 font-semibold first:pl-4" aria-sort={on ? (sort.up ? "ascending" : "descending") : "none"}>
       <button type="button" className="inline-flex items-center gap-1 hover:text-foreground" onClick={() => setSort({ key: k, up: on ? !sort.up : true })}>
         {children} <Icon size={14} aria-hidden />
       </button>
@@ -42,14 +42,14 @@ export function RankedTable({ ranked }: { ranked: Card[] }) {
 
   return (
     <>
-      <label className="mb-3 flex max-w-sm items-center gap-2 rounded-lg border border-input bg-card px-3 py-1.5">
+      <label className="mb-4 flex max-w-sm items-center gap-2 rounded-xl border border-input bg-card px-3 py-2 focus-within:border-primary">
         <Search size={16} className="text-muted-foreground" aria-hidden />
         <span className="sr-only">Filter candidates</span>
         <input className="w-full bg-transparent outline-none" placeholder="Filter by name, id or stage" value={filter} onChange={(e) => setFilter(e.target.value)} />
       </label>
-      <div className="overflow-x-auto">
+      <div className="max-h-[70vh] overflow-auto rounded-xl border border-border">
         <table className="w-full text-left" aria-label="Ranked candidates">
-          <thead className="text-sm text-muted-foreground">
+          <thead className="sticky top-0 z-10 bg-subtle text-sm text-muted-foreground">
             <tr>
               <Head k="rank" {...h}>Rank</Head><Head k="name" {...h}>Candidate</Head>
               <Head k="score" {...h}><Explained label="Match %" tip={MATCH_DEFINITION} /></Head><Head {...h}>Must-haves</Head>
@@ -59,11 +59,11 @@ export function RankedTable({ ranked }: { ranked: Card[] }) {
           </thead>
           <tbody>
             {rows.map((c) => (
-              <tr key={c.app_id} className="border-t border-border align-middle hover:bg-muted/40">
-                <td className="py-3 pr-4 text-xl font-semibold tabular-nums">{c.rank}</td>
+              <tr key={c.app_id} className="border-t border-border align-middle even:bg-subtle/50 hover:bg-primary-soft/50">
+                <td className="py-3 pl-4 pr-4"><span className="grid size-9 place-items-center rounded-full bg-primary-soft font-bold text-primary tabular-nums">{c.rank}</span></td>
                 <td className="pr-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Link href={`/applications/${c.app_id}`} className="font-medium text-primary hover:underline">{c.name}</Link>
+                    <Link href={`/applications/${c.app_id}`} className="font-semibold hover:text-primary hover:underline">{c.name}</Link>
                     {c.live && <LiveBadge />}
                     <span className="font-mono text-sm text-muted-foreground">{c.app_id}</span>
                   </div>
@@ -74,15 +74,17 @@ export function RankedTable({ ranked }: { ranked: Card[] }) {
                 <td className="pr-4"><Bar value={c.reward} max={10} label="Reward" tone="green" /></td>
                 <td className="pr-4 tabular-nums">{c.notice_days ?? "not stated"}</td>
                 <td className="pr-4"><StageBadge stage={c.stage} /></td>
-                <td className="py-2 text-sm">
-                  {c.stale && <Badge tone="amber">stale: re-screen</Badge>}
-                  {c.flags.filter((x) => !x.startsWith("stale")).map((x) => <div key={x} className="text-amber-800 dark:text-amber-300">{x}</div>)}
+                <td className="py-2 pr-4 text-sm">
+                  <div className="flex flex-wrap gap-1">
+                    {c.stale && <Badge tone="amber">stale: re-screen</Badge>}
+                    {c.flags.filter((x) => !x.startsWith("stale")).map((x) => <Badge key={x} tone="amber">{x}</Badge>)}
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {!rows.length && <p className="py-4 text-muted-foreground">No one matches “{filter}”.</p>}
+        {!rows.length && <p className="px-4 py-6 text-center text-muted-foreground">No one matches “{filter}”.</p>}
       </div>
     </>
   );

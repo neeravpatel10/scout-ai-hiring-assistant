@@ -1,5 +1,5 @@
 "use client";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "@/components/icons";
 import { buttonClass } from "@/components/action";
 import type { Flag, Requirement } from "@/lib/types";
 
@@ -52,11 +52,11 @@ export function ReqTable({ rows, flags, onChange }: { rows: Requirement[]; flags
                 </td>
                 <td className="max-w-72 py-2 pr-2 text-sm">
                   {mine.map((f) => (
-                    <div key={f.message} className={f.level === "error" ? "text-red-700" : "text-amber-800"}>{f.level}: {f.message}</div>
+                    <div key={f.message} className={f.level === "error" ? "text-danger-ink" : "text-warning-ink"}>{f.level}: {f.message}</div>
                   ))}
                 </td>
                 <td className="py-2">
-                  <button type="button" aria-label={`Delete requirement ${i + 1}`} className="rounded-md p-2 text-muted-foreground hover:bg-red-50 hover:text-red-700"
+                  <button type="button" aria-label={`Delete requirement ${i + 1}`} className="rounded-md p-2 text-muted-foreground hover:bg-danger-soft hover:text-danger-ink"
                     onClick={() => onChange(rows.filter((_, k) => k !== i))}>
                     <Trash2 size={18} aria-hidden />
                   </button>

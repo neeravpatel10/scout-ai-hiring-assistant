@@ -16,6 +16,7 @@ async function drag(page: Page, from: Locator, to: Locator) {
 }
 
 test("board: drag a card to another stage; rejected asks for a reason first", async ({ page }) => {
+  await page.setViewportSize({ width: 2600, height: 1300 }); // all 9 columns on screen, so the mouse can reach them
   await login(page);
   await page.goto("/jobs/support_lead/board");
   await loaded(page);

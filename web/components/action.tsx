@@ -1,6 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "@/components/icons";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -26,7 +26,9 @@ export type Variant = keyof typeof VARIANT;
 
 /** shadcn/ui's button, one size up for the projector (18px base). */
 export function buttonClass(variant: Variant = "secondary") {
-  return cn(buttonVariants({ variant: VARIANT[variant], size: "lg" }), "h-10 gap-2 px-4 text-base");
+  return cn(buttonVariants({ variant: VARIANT[variant], size: "lg" }), "h-10 gap-2 rounded-xl px-4 text-base font-semibold",
+    variant === "primary" && "hover:bg-primary-hover", variant === "secondary" && "border-input bg-card hover:bg-subtle",
+    variant === "danger" && "bg-danger-soft text-danger-ink hover:bg-destructive hover:text-card");
 }
 
 /** A button that runs an API call: a spinner while it runs, the API's error text if it fails, an optional result line. */
@@ -75,7 +77,7 @@ export function ActionButton({ label, busyLabel, run, variant = "secondary", dis
         </Tooltip>
       ) : button}
       {result && (
-        <span role={result.ok ? "status" : "alert"} className={`max-w-md text-sm ${result.ok ? "text-success" : "text-destructive"}`}>
+        <span role={result.ok ? "status" : "alert"} className={`max-w-md text-sm ${result.ok ? "text-success-ink" : "text-danger-ink"}`}>
           {result.text}
         </span>
       )}
@@ -86,5 +88,5 @@ export function ActionButton({ label, busyLabel, run, variant = "secondary", dis
 /** A page-level result line that outlives the button that caused it (an approved draft leaves the list). */
 export function Flash({ text }: { text?: string }) {
   if (!text) return null;
-  return <p role="status" className="mb-4 rounded-lg border border-success/30 bg-success/10 px-4 py-3">{text}</p>;
+  return <p role="status" className="mb-4 rounded-xl border border-success/30 bg-success-soft px-4 py-3 font-medium text-success-ink">{text}</p>;
 }

@@ -1,4 +1,4 @@
-import { Info } from "lucide-react";
+import { Info } from "@/components/icons";
 import type { Breakdown } from "@/lib/types";
 import { Bar } from "./common";
 

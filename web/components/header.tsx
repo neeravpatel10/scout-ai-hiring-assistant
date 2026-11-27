@@ -1,14 +1,14 @@
 "use client";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { Bot, Cpu, LogOut, Mail, Search, UserRound } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bot, ChevronRight, Cpu, Mail, Search } from "@/components/icons";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { OPEN_PALETTE } from "./command-palette";
-import { ThemeToggle } from "./theme-toggle";
 import { api } from "@/lib/api";
-import { ROLE_LABEL, useUser } from "@/lib/auth";
 import { useApi } from "@/lib/use-api";
+import { OPEN_PALETTE } from "./command-palette";
 import { Badge } from "./common";
+import { PAGES } from "./sidebar";
 
 /** Model ids in words a class reads at a glance; the exact id stays in the tooltip. */
 export function modelLabel(id: string): string {
@@ -19,7 +19,35 @@ export function modelLabel(id: string): string {
 }
 
 export const SETTINGS_CHANGED = "scout:settings";
+const WORDS: Record<string, string> = { new: "New job", board: "Board", applications: "Candidates", settings: "Settings" };
 
+/** "Jobs › data_analyst › Board": every segment links back up. */
+function Breadcrumb() {
+  const parts = usePathname().split("/").filter(Boolean);
+  const crumbs = parts.map((p, i) => {
+    const href = "/" + parts.slice(0, i + 1).join("/");
+    const page = PAGES.some((x) => x.href === href) || /^\/jobs\/[^/]+$/.test(href); // only real routes link (no 404 prefetch)
+    return { href, page, label: PAGES.find((x) => x.href === href)?.label ?? WORDS[p] ?? decodeURIComponent(p) };
+  });
+  return (
+    <nav aria-label="Breadcrumb" className="min-w-0">
+      <ol className="flex items-center gap-1.5 truncate text-sm">
+        <li><Link href="/" className="font-semibold text-muted-foreground hover:text-foreground">Overview</Link></li>
+        {crumbs.map((c, i) => (
+          <li key={c.href} className="flex items-center gap-1.5">
+            <ChevronRight size={16} className="text-muted-foreground" />
+            {i === crumbs.length - 1
+              ? <span aria-current="page" className="font-semibold">{c.label}</span>
+              : c.page ? <Link href={c.href} className="text-muted-foreground hover:text-foreground">{c.label}</Link>
+              : <span className="text-muted-foreground">{c.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/** The slim top bar: breadcrumb, a search field that opens Ctrl+K, and the models + send mode as small pills. */
 export function Header() {
   const q = useApi("settings", api.settings);
   const { reload } = q;
@@ -28,55 +56,32 @@ export function Header() {
     return () => window.removeEventListener(SETTINGS_CHANGED, reload);
   }, [reload]);
   const s = q.data;
-  const user = useUser();
-  const router = useRouter();
-  async function logOut() {
-    await api.logout().catch(() => {}); // the cookie is gone either way after the login page
-    router.replace("/login");
-  }
 
   return (
-    <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card/95 px-6 py-3 backdrop-blur">
-      <div className="flex items-center gap-3">
-        <SidebarTrigger className="size-9" aria-label="Collapse or expand the sidebar" />
-        <span className="text-lg font-semibold">{s ? `${s.company} hiring` : "Scout"}</span>
-      </div>
-      <div className="flex flex-wrap items-center gap-2" aria-label="Models and send mode">
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-border bg-background/90 px-6 backdrop-blur">
+      <SidebarTrigger className="size-9 text-muted-foreground" aria-label="Collapse or expand the sidebar" />
+      <Breadcrumb />
+      <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
+        className="ml-auto flex h-10 w-72 items-center gap-2 rounded-xl border border-input bg-card px-3 text-left text-muted-foreground hover:border-primary"
+        aria-label="Search and commands (Ctrl+K)" title="Search and commands (Ctrl+K)">
+        <Search size={20} />
+        <span className="flex-1 truncate">Search candidates, jobs…</span>
+        <kbd className="rounded-md border border-border bg-subtle px-1.5 font-mono text-xs">Ctrl K</kbd>
+      </button>
+      <div className="flex shrink-0 items-center gap-1.5" aria-label="Models and send mode">
         {q.error && <Badge tone="red">API offline</Badge>}
         {s && (
           <>
             <Badge tone="accent" title={`Sample (synthetic) applications are scored by ${s.model}`}>
-              <Bot size={15} aria-hidden /> Sample data: {modelLabel(s.model)}
+              <Bot size={16} /> Sample: {modelLabel(s.model)}
             </Badge>
             <Badge tone="green" title={`Real applicants' resumes never leave this machine: ${s.live_model}`}>
-              <Cpu size={15} aria-hidden /> Live resumes: {modelLabel(s.live_model)}
+              <Cpu size={16} /> Live: {modelLabel(s.live_model)}
             </Badge>
             <Badge tone={s.send_mode === "gmail" ? "amber" : "gray"} title="Send mode for approved replies (change it in Gmail settings)">
-              <Mail size={15} aria-hidden /> {s.send_mode === "gmail" ? "Gmail: really sends" : "Outbox: files only"}
+              <Mail size={16} /> {s.send_mode === "gmail" ? "Gmail sends" : "Outbox"}
             </Badge>
           </>
-        )}
-        <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE))}
-          className="ml-1 inline-flex h-9 items-center gap-2 rounded-lg border border-input px-2.5 text-sm text-muted-foreground hover:bg-muted"
-          aria-label="Search and commands (Ctrl+K)" title="Search and commands (Ctrl+K)">
-          <Search size={16} aria-hidden />
-          <kbd className="rounded border border-border bg-muted px-1.5 font-mono text-xs">Ctrl K</kbd>
-        </button>
-        <ThemeToggle />
-        {user && (
-          <span className="ml-1 flex items-center gap-3 border-l border-border pl-4">
-            <span className="flex items-center gap-2" data-testid="current-user">
-              <UserRound size={20} className="text-muted-foreground" aria-hidden />
-              <span className="leading-tight">
-                <span className="block font-semibold">{user.display_name}</span>
-                <span className="block text-sm text-muted-foreground">{ROLE_LABEL[user.role] ?? user.role}</span>
-              </span>
-            </span>
-            <button type="button" onClick={logOut} aria-label="Log out" title="Log out"
-              className="inline-flex size-9 items-center justify-center rounded-lg border border-input hover:bg-muted">
-              <LogOut size={16} aria-hidden />
-            </button>
-          </span>
         )}
       </div>
     </header>

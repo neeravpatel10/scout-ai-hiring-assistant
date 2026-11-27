@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, Sparkles } from "lucide-react";
+import { AlertTriangle, Sparkles } from "@/components/icons";
 import { ActionButton } from "@/components/action";
 import { PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";
@@ -46,7 +46,7 @@ export default function NewJob() {
       {result && (
         <Panel title="2. Check and edit" className="mb-6">
           {jobFlags.map((f) => (
-            <p key={f.message} className="mb-2 flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900">
+            <p key={f.message} className="mb-2 flex items-center gap-2 rounded-lg bg-warning-soft px-3 py-2 text-warning-ink">
               <AlertTriangle size={18} aria-hidden /> {f.req_id ? `${f.req_id}: ` : ""}{f.level}: {f.message}
             </p>
           ))}

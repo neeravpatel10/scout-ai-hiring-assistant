@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/icons";
 import { ActionButton, Async, buttonClass } from "@/components/action";
 import { Badge, Empty, PageTitle, Panel } from "@/components/common";
 import { api } from "@/lib/api";

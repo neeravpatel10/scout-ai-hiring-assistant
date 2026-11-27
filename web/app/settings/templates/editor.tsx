@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw, Save } from "lucide-react";
+import { RotateCcw, Save } from "@/components/icons";
 import { toast } from "sonner";
 import { ActionButton } from "@/components/action";
 import { Badge, Panel } from "@/components/common";
@@ -54,7 +54,7 @@ export function Editor({ t, onSaved }: { t: Template; onSaved: () => void }) {
         )}
         {problem && <p role="alert" className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive">{problem}</p>}
         {t.pending_drafts > 0 && changed && (
-          <p className="mt-3 text-amber-800 dark:text-amber-300">{t.pending_drafts} pending {t.kind} draft(s) were made from the old text: after saving, draft them again.</p>
+          <p className="mt-3 text-warning-ink">{t.pending_drafts} pending {t.kind} draft(s) were made from the old text: after saving, draft them again.</p>
         )}
         <div className="mt-4 flex flex-wrap gap-3">
           <ActionButton label="Save template" variant="primary" icon={<Save size={18} aria-hidden />} disabled={!changed || !!problem}

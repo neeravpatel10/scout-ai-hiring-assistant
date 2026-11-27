@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { KanbanSquare, ListOrdered } from "lucide-react";
+import { KanbanSquare, ListOrdered } from "@/components/icons";
 
 /** Ranking | Board for one job. */
 export function JobTabs({ id, on }: { id: string; on: "ranking" | "board" }) {
