@@ -1,0 +1,26 @@
+# Scout's dependencies, pinned. Tested on Python 3.13 (Windows 11), 2026-11-27.
+#   uv venv && uv pip install -r requirements.txt      (or: python -m pip install -r requirements.txt)
+# Models: Gemini (google-genai + langchain-google-genai); live resumes ALWAYS go to local Ollama (langchain-ollama).
+google-genai==2.24.0
+langchain==1.4.8
+langchain-core==1.7.4
+langgraph==1.2.19
+langchain-google-genai==4.4.2
+langchain-ollama==1.1.0
+pydantic==2.13.5
+python-dotenv==1.2.3
+chromadb==1.5.9
+# reading resumes
+pypdf==6.19.0
+python-docx==1.2.0
+# Gmail API (two tokens: gmail.readonly for intake, gmail.send for approved replies)
+google-api-python-client==2.201.0
+google-auth==2.58.0
+google-auth-oauthlib==1.5.0
+# the API between the core and the Next.js web app (web/)
+fastapi==0.143.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+# tests (httpx: FastAPI's TestClient)
+httpx==0.28.1
+pytest==9.0.1

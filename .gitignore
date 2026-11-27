@@ -1,0 +1,21 @@
+# Secrets: never committed
+.env
+*.env
+credentials.json
+client_secret*.json
+token.json
+token_read.json
+token_send.json
+
+# Everything Scout takes in or makes at run time (real resumes, emails, scores): never committed
+workspace/
+outbox/
+inbox/
+chroma_db/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/

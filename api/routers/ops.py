@@ -1,0 +1,104 @@
+"""Settings, the compare chat, approvals, export and the audit log."""
+import re
+import uuid
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
+
+from scout import export as E, pipeline, settings as S, storage
+from scout.guardrails import approve, load_drafts, reject
+
+from .. import state
+from ..convert import draft_out, need_job
+from ..models import SendMode, Settings
+from ..models_ops import AuditRow, CompareAnswer, CompareBody, Decision, Draft, Exported
+
+router = APIRouter(tags=["ops"])
+
+
+@router.get("/settings")
+def settings() -> Settings:
+    return Settings(company=S.COMPANY, model=S.MODEL_NAME, live_model=S.LIVE_MODEL_NAME,
+                    send_mode=S.SEND_MODE, blind=S.BLIND, poll_seconds=S.POLL_SECONDS, tag=S.TAG,
+                    recruiter=S.RECRUITER)
+
+
+@router.put("/settings/send-mode")
+def send_mode(body: SendMode) -> Settings:
+    """Process-wide until the API restarts (like the dashboard toggle). Default: SCOUT_SEND in .env, else outbox."""
+    S.SEND_MODE = body.mode
+    return settings()
+
+
+@router.post("/compare")
+def compare(body: CompareBody) -> CompareAnswer:
+    """One chat per session_id (made on the first question). Local model if ANY application of the job is live."""
+    from scout.compare import CompareChat
+    need_job(body.job_id)
+    local = any(state.is_live(a) for a in storage.load_index() if a["job_id"] == body.job_id)
+    sid = body.session_id if body.session_id in state.SESSIONS else uuid.uuid4().hex[:12]
+    chat = state.SESSIONS.get(sid)
+    if chat is None or chat.job_id != body.job_id:
+        chat = state.SESSIONS[sid] = CompareChat(state.llm(local), body.job_id)
+    return CompareAnswer(answer=chat.ask(body.question), session_id=sid, local=local)
+
+
+@router.get("/drafts")
+def drafts(status: str = "pending") -> list[Draft]:
+    """status=pending (default) or all. The recipient is masked."""
+    return [draft_out(d) for d in load_drafts() if status == "all" or d["status"] == status]
+
+
+def decided(draft_id: str, result: str) -> Decision:
+    d = next((d for d in load_drafts() if d["id"] == draft_id), None)
+    if d is None:
+        raise HTTPException(404, f"no draft {draft_id}")
+    return Decision(result=result, draft=draft_out(d))
+
+
+@router.post("/drafts/{draft_id}/approve")
+def approve_draft(draft_id: str) -> Decision:
+    """Deliver exactly this one email if every rule holds: the outbox always, Gmail too in gmail send mode."""
+    decided(draft_id, "")                                                   # 404 first
+    service = None
+    if S.SEND_MODE == "gmail":
+        try:
+            service = state.gmail("send")
+        except Exception:           # no send token: sample drafts still go to the outbox; a Gmail one says why
+            service = None
+    return decided(draft_id, approve(draft_id, send_service=service))
+
+
+@router.post("/drafts/{draft_id}/reject")
+def reject_draft(draft_id: str) -> Decision:
+    decided(draft_id, "")
+    return decided(draft_id, reject(draft_id))
+
+
+@router.post("/export")
+def export_all() -> Exported:
+    """Write <job_id>_shortlist.csv and .md for every open job; download them from GET /export/<job_id>.csv|.md."""
+    return Exported(files=[p.name for p in E.export_all()])
+
+
+def exported(job_id: str, ext: str) -> FileResponse:
+    path = S.EXPORTS / f"{job_id}_shortlist.{ext}"
+    if not re.fullmatch(r"[\w-]+", job_id) or not path.is_file():         # an id, never a path
+        raise HTTPException(404, f"no {ext} export for {job_id}: POST /api/export first")
+    return FileResponse(path, filename=path.name, media_type="text/csv" if ext == "csv" else "text/markdown")
+
+
+@router.get("/export/{job_id}.csv", response_class=FileResponse)
+def export_csv(job_id: str):
+    return exported(job_id, "csv")
+
+
+@router.get("/export/{job_id}.md", response_class=FileResponse)
+def export_md(job_id: str):
+    return exported(job_id, "md")
+
+
+@router.get("/audit")
+def audit(limit: int = 200) -> list[AuditRow]:
+    """Newest first: {id, at, actor, action, entity, detail}. Ids and numbers only, by construction."""
+    return pipeline.audit_log(max(1, min(limit, 1000)))

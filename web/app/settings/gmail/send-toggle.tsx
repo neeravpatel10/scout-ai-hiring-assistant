@@ -1,0 +1,43 @@
+"use client";
+import { useState } from "react";
+import { api } from "@/lib/api";
+import { message, useApi } from "@/lib/use-api";
+
+/** "Really send approved replies": off = outbox files only. Process-wide in the API, until it restarts. */
+export function SendToggle({ onChange }: { onChange: () => void }) {
+  const q = useApi("settings", api.settings);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  const on = q.data?.send_mode === "gmail";
+
+  async function flip() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await api.setSendMode(on ? "outbox" : "gmail");
+      q.reload();
+      onChange();
+    } catch (e) {
+      setError(message(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <button type="button" role="switch" aria-checked={on} aria-label="Really send approved replies" onClick={flip} disabled={busy || !q.data}
+          className={`relative h-8 w-14 shrink-0 rounded-full transition disabled:opacity-50 ${on ? "bg-amber-500" : "bg-slate-300"}`}>
+          <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${on ? "left-7" : "left-1"}`} />
+        </button>
+        <span className="text-lg font-semibold">Really send approved replies: {on ? "On" : "Off"}</span>
+      </div>
+      <p className="mt-2 text-muted">
+        Off = approved emails are only written to workspace/outbox/. On = they are also emailed through Gmail (only to
+        applications that came from Gmail). It lasts until the API restarts; to make it the default, put SCOUT_SEND=gmail in .env.
+      </p>
+      {(error || q.error) && <p role="alert" className="mt-2 text-red-700">{error ?? q.error}</p>}
+    </div>
+  );
+}
